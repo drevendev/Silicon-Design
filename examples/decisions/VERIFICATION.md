@@ -1,5 +1,15 @@
 # Performed verification — 17 November 2026
 
+## 29 November follow-up
+
+The unchanged EN/RU [controls](controls.html) were served from the local computer and opened in Windows Chromium 151.0.7922.34 using Playwright 1.62.1. An isolated profile set and read actual whole-tab zoom using the Chrome tab API. The viewport reached 314 CSS pixels at 400% while the root font remained 16 CSS pixels. At that width the expanded record and long error reflowed without page-wide horizontal scrolling. Enter opened the exact-source reader, Escape restored its opener, and keyboard copying retained the full original. In a separate check at 100% tab zoom, CSS text enlargement set the root to 32 CSS pixels. The earlier responsive, forced-colors, reduced-motion and other control checks below retain their original scope.
+
+Same-state captures at [100%](evidence/inspection/browser-zoom-100.png), [200%](evidence/inspection/browser-zoom-200.png) and [400%](evidence/inspection/browser-zoom-400.png), with the expanded record and error. [Metrics, input checks and source hashes](evidence/inspection/native-zoom.json). Reproduce with `node tests/native-zoom.browser.mjs <output-directory>` and Playwright's full Chromium binary. Physical devices, native-platform scaling and AT remain untested.
+
+The [inspection bench receipt](transition-review.md) records the checks on the new material and game transitions.
+
+## 17 November evidence
+
 Scope: original Nightjar exchange, document desk and controls; three complete material artifacts. Exact reviewed source identities and runtime are in [browser.json](evidence/browser.json); complete artifact hashes and costs are in [material-costs.json](material-costs.json). These receipts identify bytes rather than pretending a pre-commit working tree was a released revision.
 
 Environment: Windows, Node 24.19.0, Playwright 1.62.1 / Chromium 151.0.7922.34, DPR 1, default 100% browser scale. The browser opened actual file URLs offline because loopback access was denied in the sandbox. No HTTP/service/model call or physical device was involved. The harness also supports HTTP for CI; that transport is not substituted for this run's file-URL receipt.

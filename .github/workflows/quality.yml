@@ -61,3 +61,4 @@ jobs:
           node tests/craft.browser.mjs "$RUNNER_TEMP/craft-evidence"
           node tests/capacity.browser.mjs
           node tests/decisions.browser.mjs "$RUNNER_TEMP/decision-evidence"
+          node tests/transition-review.browser.mjs "$RUNNER_TEMP/transition-evidence"

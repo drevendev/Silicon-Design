@@ -30,7 +30,9 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.11.17.1:** game composition, material and feedback before extra read-outs; stable native targets, physical-copy Inspect and truthful temporal readers. [Specification and all 31 open issues](research/release-2026-11-17.md) · [New offline decision examples](examples/decisions/README.md) · [Later owner evidence](research/game-practice-2026-11-17.md) · [Adoption](docs/adoption.md) · [Release identity](skills-release.json). Earlier [craft corrections and whole-site comparisons](research/release-2026-11-15.md) remain available. This release demonstrates original teaching flows; better generations, measured cost and owner acceptance are separate, unperformed outcomes.
+**Skill release 2026.11.29.1.** The inspection bench demonstrates glass compositing, guided movement, focus return and save choice. The offline EN/RU controls were checked at 400% browser zoom. [Release and issue status](research/release-2026-11-29.md) · [Inspection bench](examples/decisions/transition-review.html) · [Adoption](docs/adoption.md) · [Release identity](skills-release.json).
+
+Earlier releases cover [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 
 **14 November feedback revision:** the five skills make subtraction, object hierarchy and the final craft correction explicit; exact action totals stay visible and reference inspection must show actual task UI. [Feedback, changes and remaining acceptance](research/feedback-revision-2026-11-14.md) · [Subtraction and craft](docs/subtraction-and-craft.md) · [Product practice](research/product-practice-2026-11-14.md). Technical passes and relative wins remain separate from owner acceptance.
 

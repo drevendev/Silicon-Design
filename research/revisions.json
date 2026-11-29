@@ -438,6 +438,17 @@
       "source_manifest": "research/release-2026-11-17.sources.json",
       "practice_record": "research/game-practice-2026-11-17.md",
       "scope": "All open issues/comments reconciled; original teaching/runtime examples and bounded portable changes. No consumer redesign, model activation/generation or new human comparison; prior results unchanged."
+    },
+    "inspection_release_implementation": {
+      "base_revision": "db1f25df31747d3ad17347c429003ed84b8eedea",
+      "reviewed_at": "2026-11-29",
+      "release": "2026.11.29.1",
+      "issues": [7, 57, 58, 59, 60],
+      "record": "research/release-2026-11-29.md",
+      "guidance_sources": [
+        "https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom"
+      ],
+      "scope": "Archived open issue dispositions and original offline game review and web typography evidence."
     }
   }
 ]
