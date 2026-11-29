@@ -32,6 +32,8 @@ Inspect resource, weather, route and action symbols within their actual surround
 
 Compare placed scenery, objects, icons and controls for edge, lighting, perspective and material coherence. An asset sheet helps a reusable-family change; it is not required for an isolated icon fix. Resolve and measure actual foreground/background roles in changed themes and overlays, especially quantities.
 
+When translucent art leaves a straight seam, freeze the view and capture with and without that layer in the same renderer. Compare an unpainted patch inside its bounds and a painted patch. The first should match, and the second should change. Declare the extent of any intentional shadow or glow before choosing the patches. The [inspection bench](../../examples/decisions/transition-review.md) shows both a rectangular backing and missing art.
+
 For consequential flows use the [behavioral contracts](../behavioral-contracts.md): cards, help and semantic/search surfaces agree on facts and knowledge; drafts preview before commitment, stale confirmation refuses without partial effects, and required choices remain required. Where teaching exists, targets must be achievable and completion/resume follows lasting product evidence. Expressive feedback consumes accepted outcomes; recovery distinguishes original evidence, valid backup, diagnostic and observed transport. Apply only the relevant contracts; no universal tutorial, undo or command runtime.
 
 ## Input, motion and audio
@@ -42,12 +44,18 @@ When cleared art is available, choose the identity-bearing object rather than tr
 
 Make focus visible on controller/keyboard paths and map navigation explicitly in spatial menus. Provide a suitable non-drag route for drag interactions when feasible. Address UI scaling, safe areas, subtitles and input remapping according to the game's platform and audience.
 
+Review the primary action with touch and with Enter and Space. Tap artwork and its linked caption during first and repeated use, and verify each activates once. If you override native tap feedback, scope the change to the affected target and retain visible keyboard focus. Let a focused temporary action expire, then activate from the useful control that receives focus. Repeat through pause and resume. Record emulated touch and observations on a phone separately.
+
 Feedback should be immediate and truthful: animate authoritative cycle/route progress without restarting easing on each sample; cancel/rebase for pause, new cycle or visibility changes. Presentation never advances simulation or RNG. Celebration cannot conceal failure. Keep readable timing and distinguish refresh, event end and next check where those differ. Offer reduced motion, screen-shake adjustment and audio controls where relevant; essential events need more than sound or color.
 
 Connect world identity to what the player does and what changes afterward. An object, mark, sound or transition can help express a game's character when it belongs to the event. Keep comparisons and costs precise while expressive feedback fits the moment. Inspect frequently repeated actions; celebration should not become an input delay. Do not change gameplay or invent a world response outside the authorized implementation scope.
 
+For an upgrade chain, write the rule changed, the change visible on the currently playable object and the next beat that demonstrates it. For example, a courier lantern's first lens expands its usable signal and adds a fixed ring to the existing lens. Its next flash reaches the far post, even with audio off and reduced motion. Reload shows the earned lens without replaying the purchase. If the fully upgraded object leads into a finale, let the player use it before a deliberate start and keep the result and replay reachable on a short screen. Ask a player what they noticed when that study is in scope.
+
 ## Review in play
 
 For affected interactive work, exercise relevant normal/adverse states, large quantities, long translations and supported input paths at the intended UI scale. Check interruption/return and switching/reload/restart only where the persistence contract is promised and affected. Inspect changing backgrounds in the actual runtime when available; a static assignment needs its complete frame and cannot establish runtime operability. Do not add purchases, inventory or save behaviour solely to populate a review.
+
+For guided scrolling, nested records or a choice between saves, exercise the transitions in order. The [inspection bench](../../examples/decisions/transition-review.md) covers press before release while a target moves, a return to the visible opener and correct next Tab, and a save comparison with original exports, a pending write and reload.
 
 Example: [Mosslight brief](../../examples/mosslight.DESIGN.md). External starting point: [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/).

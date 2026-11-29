@@ -25,6 +25,8 @@ Use available cleared art deliberately; identify the object carrying a screen's 
 
 For affected expressive work, consider offered-object entrance, card/button hover and focus, committed-action feedback and an appropriate outcome accent; choose what fits the loop. Animate artwork within stationary native hit rectangles. Feedback cannot delay legal input, intercept actions, replay on reload or advance simulation. Inspect actual motion, pause/cycle/hidden/reduced/off states. Silence preserves outcomes; playback/file names do not establish listening acceptance. Keep required credits; optional provenance stays outside player copy when the brief requires that.
 
+For progression, show the changed rule on the currently playable object and give the player a beat to use it. Expose earned changes after reload and keep the completed object playable before any player-started finale.
+
 ## Preserve truth and verify
 
 Show exact payable totals visibly at commitment; secondary precision may use reachable detail. Preserve economy, knowledge/unlocks and distinct zero/unknown/not-applicable. Draft/preview/commit stay separate; stale refusal retains input without partial effects. Existing teaching follows lasting completion evidence; recovery distinguishes original, backup, diagnostic and observed transport.
@@ -35,4 +37,4 @@ Inspect minimum supported viewport with long locale as a delivery check, not pro
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/a5245988effc870b5ae7d72afd2181b9d82d7255/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/products/games.md).

@@ -8,6 +8,10 @@ The first version contains principles, typography/color/layout/interaction/acces
 
 The [release record](research/release-2026-11-15.md) distinguishes already-merged guidance from working corrections and acceptance still unverified. [Fictional before/after cases](examples/craft/README.md) now exercise composition, actual controls, exact totals, glyphs, charts and contextual link preferences. The [synthetic runner](examples/blind-test-demo/README.md) supports whole websites without route ballots, selected pairs and early stopping. PR #4’s missing contracts and PR #24’s attributed fixtures were incorporated through PR #50; the [reconciliation audit](research/pr4-pr24-reconciliation-2026-11-15.md) checks the remaining differences. Better future generations, cost, learning and real-product/owner acceptance remain open; no new model or human study was launched.
 
+## 2026.11.29.1 inspection bench and browser zoom
+
+The [release record](research/release-2026-11-29.md) covers artwork seams, moving tutorials, nested return and save choices in original teaching fixtures. The existing EN/RU control specimen now has a separate 400% browser-zoom receipt. Real-product application remains a separate milestone.
+
 ## Next: apply it to a real product
 
 Release [2026.11.17.1](research/release-2026-11-17.md) adds original transaction, material, asynchronous-work and offline-control teaching cases. It incorporates later BJH/IdleShop text evidence without revising their results. The open-issue matrix distinguishes completed specimen/guidance work from actual product, zoom, activation and held comparison acceptance. These examples do not complete the real-product trial below.

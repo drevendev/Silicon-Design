@@ -16,6 +16,8 @@ Use hit-testing to diagnose interception, not certify behaviour: an elementFromP
 
 For animated controls, repeat real unforced edge clicks while artwork enters, hovers and settles. Keep native hit rectangles stationary; child artwork may move inside them. Check affected button skins; a bitmap plate need not respond like a flat fill. Reduced/off feedback preserves the accepted result and available next command.
 
+For a moving tutorial, press while guided scroll is in progress, then release at that same point while it would still be moving. Verify one activation and the promised next state. Repeat relevant Skip and Continue commands with keyboard and touch. For a game action with scoped tap styling, compare the art and caption, first and repeated taps, and visible keyboard focus after a timed target expires or play resumes. Record physical and emulated touch separately.
+
 ## Clipping and overlays
 
 Inspect important labels, opened menus and popovers in their actual scrolling and overflow context. Width/height checks suggest candidates but cannot settle deliberate truncation, multiline text or available detail.
@@ -35,6 +37,8 @@ For affected close/removal/undo paths, exercise the real controls, including las
 Check repeated input and declared switching/reload persistence only where that contract is affected. Do not invent a notes field or save mechanism to supply a recovery example. Inspect pending/blocked/error/success states as applicable, without treating unknown data as zero or a partial result as success.
 
 Inspect/zoom is an authored screen. Verify selected physical record/copy, saved revision, trigger/capture time and remaining uses across compact, full, help/search and accessible readers. Back/Escape restores a mounted owner, unresolved choice, reading position and visible focus; a destroyed popup button cannot own return. Settings/locale must not replace a chosen reward. Reuse authoritative facts instead of a second resolver or regex number patches.
+
+Compare closing a detail directly with closing it after returning from a nested view. Check that the same opener is visibly in its scroll region and that the next Tab reaches the same control, even with a long locale at narrow width. For a choice between same-name saves, compare progress, retain both original exports and require explicit confirmation. Observe the pending write, cancel when supported and verify the selected save after a confirmed write and reload.
 
 ## Evidence and stopping
 

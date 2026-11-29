@@ -1,0 +1,67 @@
+{
+  "node": "v24.19.0",
+  "platform": "win32",
+  "chromium": "151.0.7922.34",
+  "zooms": [
+    {
+      "browserZoom": 1,
+      "width": 1258,
+      "clientWidth": 1258,
+      "documentWidth": 1258,
+      "outer": 1280,
+      "dpr": 1,
+      "rootFont": "16px",
+      "pinchScale": 1,
+      "screenshot": {
+        "width": 1258,
+        "height": 1760
+      }
+    },
+    {
+      "browserZoom": 2,
+      "width": 629,
+      "clientWidth": 629,
+      "documentWidth": 629,
+      "outer": 1280,
+      "dpr": 2,
+      "rootFont": "16px",
+      "pinchScale": 1,
+      "screenshot": {
+        "width": 1258,
+        "height": 4212
+      }
+    },
+    {
+      "browserZoom": 3.9999999999999996,
+      "width": 314,
+      "clientWidth": 314,
+      "documentWidth": 314,
+      "outer": 1280,
+      "dpr": 4,
+      "rootFont": "16px",
+      "pinchScale": 1,
+      "screenshot": {
+        "width": 1258,
+        "height": 11080
+      }
+    }
+  ],
+  "cssTextEnlargement": {
+    "width": 1258,
+    "clientWidth": 1258,
+    "documentWidth": 1258,
+    "outer": 1280,
+    "dpr": 1,
+    "rootFont": "32px",
+    "pinchScale": 1
+  },
+  "at400Percent": [
+    "expanded original and error shown",
+    "keyboard copy preserves full original",
+    "record opens with Enter and Escape restores opener"
+  ],
+  "sourceSha256": {
+    "controls.html": "680b1c01519322b20114d93c9b84d69b95497c2558f3902cbf8c29f02f26fc62",
+    "decisions.css": "9582d49d80b9e60547698a8e39b09166af1e886ecaabcc06a8bce71cf7b58786"
+  }
+}

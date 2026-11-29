@@ -1,0 +1,27 @@
+{
+  "node": "v24.19.0",
+  "platform": "win32",
+  "chromium": "151.0.7922.34",
+  "transport": "file URLs",
+  "viewportWidths": [
+    1280,
+    390
+  ],
+  "emulatedTouch": [
+    390,
+    844
+  ],
+  "checks": [
+    "two screenshot patches distinguish seam and missing-art controls",
+    "stationary Skip receives one activation during scrolling; moving target receives none",
+    "keyboard Skip and Continue, emulated touch, reduced motion and Skip reload",
+    "direct and nested Escape restore a visible opener and the same next Tab; buttons restore focus too",
+    "both original exports, pending cancel, and confirmed selection after reload"
+  ],
+  "sourceSha256": {
+    "transition-review.html": "60fd06daa119592960a0354228ee982fc3766804ed094efc7d9d67ce5a57c25a",
+    "transition-review.css": "91fb7fa75074802587c7f3d05529203b53ffcde76ef7c582f8fe5e080b18ec99",
+    "transition-review.js": "8aaf2bf7bc1f788861711fff6f552f20d6d55a0a6b50408c828332c8be37ad44",
+    "decisions.css": "9582d49d80b9e60547698a8e39b09166af1e886ecaabcc06a8bce71cf7b58786"
+  }
+}

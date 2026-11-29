@@ -1,0 +1,33 @@
+.inspection { max-width: 60rem; }
+.inspection section { margin-block: 2.5rem; border-top: 1px solid var(--line, #65708d); }
+.inspection h1 { margin-bottom: .25em; }
+.inspection h2 { margin-bottom: .75em; }
+.inspection footer { padding-inline: 0; }
+.inspection select { display: block; margin-top: .35rem; }
+.inspection [hidden] { display: none; }
+.material-grid, .save-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+#ornament { display: block; max-width: 100%; height: auto; }
+#guide-window { height: 8rem; overflow: auto; border: 1px solid var(--line, #65708d); }
+.guide-step { min-height: 6rem; padding: .6rem; margin: 0; }
+.guide-step:last-child { min-height: 24rem; }
+#moving-dock { padding-inline: .6rem; }
+#fixed-dock:has(.toolbar:not([hidden])), #open-settings { margin-top: .65rem; }
+#record-rail { display: flex; gap: .5rem; padding: .4rem; overflow: auto; }
+#record-rail button {
+  flex: 0 0 min(70%, 12rem);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.save-grid > div { padding: .75rem; border: 1px solid var(--line, #65708d); }
+.save-grid h3 { margin-top: .25rem; }
+.save-grid input { min-height: 1.1rem; accent-color: var(--gold); }
+.save-grid a { display: inline-block; margin-top: .6rem; }
+.save-grid + .toolbar { margin-top: .75rem; }
+#save-status, #guide-status { min-height: 1.5em; }
+.dialog-close { display: block; margin-top: .75rem; }
