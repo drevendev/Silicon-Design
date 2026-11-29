@@ -30,4 +30,4 @@
 .save-grid a { display: inline-block; margin-top: .6rem; }
 .save-grid + .toolbar { margin-top: .75rem; }
 #save-status, #guide-status { min-height: 1.5em; }
-#record-panel form { margin-top: .75rem; }
+.dialog-close { display: block; margin-top: .75rem; }

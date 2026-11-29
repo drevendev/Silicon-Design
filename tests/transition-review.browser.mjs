@@ -136,9 +136,15 @@ try {
         return bounds.left >= rail.left && bounds.right <= rail.right;
       }), { message: `Opener must be visible at ${width}px` }).toBe(true);
       await page.keyboard.press('Tab');
-      await expect(next).toBeFocused();
+      await expect(next, `Next Tab after ${nested ? 'nested' : 'direct'} close at ${width}px`).toBeFocused();
     }
   }
+  await page.locator('#record-opener').press('Enter');
+  await page.locator('#open-rules').press('Enter');
+  await page.getByRole('button', { name: 'Back to record' }).click();
+  await expect(page.locator('#open-rules')).toBeFocused();
+  await page.getByRole('button', { name: 'Close record' }).click();
+  await expect(page.locator('#record-opener')).toBeFocused();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
 
   const active = page.locator('#active-save');
@@ -182,7 +188,7 @@ try {
     checks: ['two screenshot patches distinguish seam and missing-art controls',
       'stationary Skip receives one activation during scrolling; moving target receives none',
       'keyboard Skip and Continue, emulated touch, reduced motion and Skip reload',
-      'direct and nested Escape restore a visible opener and the same next Tab',
+      'direct and nested Escape restore a visible opener and the same next Tab; buttons restore focus too',
       'both original exports, pending cancel, and confirmed selection after reload'],
     sourceSha256: hashes,
   }, null, 2) + '\n');

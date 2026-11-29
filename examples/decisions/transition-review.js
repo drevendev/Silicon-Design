@@ -130,8 +130,20 @@ for (const button of document.querySelectorAll('#record-rail button')) {
   });
 }
 byId('open-rules').addEventListener('click', () => rulesPanel.showModal());
-rulesPanel.addEventListener('close', () => byId('open-rules').focus());
-recordPanel.addEventListener('close', () => {
+
+function onDismiss(panel, closeButton, restoreFocus) {
+  const dismiss = (event) => {
+    event.preventDefault();
+    panel.close();
+    restoreFocus();
+  };
+  // Restore focus in the same event as dismissal, before another Tab can run.
+  panel.addEventListener('cancel', dismiss);
+  closeButton.addEventListener('click', dismiss);
+}
+
+onDismiss(rulesPanel, byId('close-rules'), () => byId('open-rules').focus());
+onDismiss(recordPanel, byId('close-record'), () => {
   recordOpener.scrollIntoView({ block: 'nearest', inline: 'center' });
   recordOpener.focus({ preventScroll: true });
 });
