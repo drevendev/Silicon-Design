@@ -254,11 +254,13 @@ def check_html(root):
 def main():
     if __package__:
         from .skill_release import check_release
+        from .ui_copy import check_ui_copy
     else:
         from skill_release import check_release
+        from ui_copy import check_ui_copy
     root = Path(__file__).resolve().parents[1]
     issues = []
-    for check in (check_markdown, check_skills, check_portable_skills, check_release, check_revisions, check_html):
+    for check in (check_markdown, check_skills, check_portable_skills, check_release, check_revisions, check_html, check_ui_copy):
         try:
             issues.extend(check(root))
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -273,7 +275,7 @@ def main():
         print(f'ERROR: {issue}')
     if issues:
         return 1
-    print('OK: local links, YAML metadata, isolated skill packages, source revisions and declared palette contracts')
+    print('OK: local links, YAML metadata, isolated skill packages, source revisions, UI copy and declared palette contracts')
     return 0
 
 

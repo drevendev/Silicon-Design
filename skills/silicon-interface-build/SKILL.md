@@ -7,6 +7,8 @@ description: Implement or refine website and application interfaces within their
 
 Inspect revision/UI, DESIGN.md, content/components, accepted changes and supplied arrangement/capacity/growth. Separate requirements from speculation; preserve scope/brand and explicit brief/DESIGN.md owner preferences across shared branding, navigation, content and pseudo-elements. Local fixes need one direction.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+
 ## Compose the work
 
 Before composing, find and visually inspect comparable category/task UI; prefer first-party. A page without that screen does not count: replace it or disclose the gap before using product evidence. Distinguish shipped/promotion/concept/unknown provenance. Reuse inspected material for local fixes; transfer grouping/density/action relationships, not skins/capabilities.
@@ -29,4 +31,4 @@ Extend/remap colours coherently within scope. Trace text/icon SVG fill/stroke/cu
 
 Check capacity, minimum width/long translations, themes, growth/live values, actual zoom and reduced motion; recheck consumers. Before delivery compare same-state original/result for noise, hierarchy and action clarity when available; otherwise inspect the result and disclose the missing baseline. Correct within budget; record removals/justified retentions. Report task-relevant shared defects outside edit scope. Separate technical coverage, unresolved craft and owner acceptance; source checks prove neither rendering/input nor compliance/audience effects.
 
-Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/checklists/design-review.md).
+Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/checklists/design-review.md).

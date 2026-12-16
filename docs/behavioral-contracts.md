@@ -18,6 +18,19 @@ For undiscovered content, decide which facts are intentionally public. Apply tha
 
 Compact wording needs a time model. Name saved revision, trigger, capture time and physical remaining uses when they change the meaning. A later resource tier must not rewrite an already captured bonus; a public keyword must not bypass current limits. Use one product fact projection for face, Inspect, help, glossary/search and accessible text. It can omit redundant prefixes on a face while retaining exact conditions in reachable detail; avoid a duplicate resolver or text-number patches. Inspect identifies the selected physical record, not merely its template. Return restores the mounted caller, unresolved choice, reading position and focus; locale/settings must not silently exchange a reward.
 
+### Reconstruct a recorded payout
+
+Fictional snapshot for the [workshop example](products/games.md#who-earns-the-supplies). W4 at B2 pays +2 supplies to the hold. A helper at B1 or B3 adds +1, capped at one, with B1 taking priority. The stored event identifies the contributor as well as its original cell.
+
+| Recorded positions | Accepted terms | Change to the hold |
+| --- | --- | --- |
+| H1 at B1, H2 at B3 | W4 +2, H1 +1 | +3 supplies |
+| H2 at B1, H1 at B3 | W4 +2, H2 +1 | +3 supplies |
+| Both helpers away | W4 +2 | +2 supplies |
+| First arrangement, three payouts, one fee | 3 × (W4 +2 and H1 +1), then −1 | +8 supplies |
+
+With 5 in the hold the last record ends at 13. Check the fee occurs once. Move H2, remove H1 and upgrade W4. Reopen the first event and locate H1 at B1, still worth +1. Retain the recorded IDs, amounts, count, fee and old positions in history when the game supports it. A live board query can explain a future turn. Only the accepted snapshot explains this one. This table supplies test cases for a reader, never a second production resolver.
+
 ## Separate a draft, a preview and a commitment
 
 Explain whether someone is editing a local plan, viewing an estimate, confirming an action or resolving an already required choice. Canceling a pre-action draft should leave committed state intact. Closing a required-choice panel must not silently resolve or discard the choice.

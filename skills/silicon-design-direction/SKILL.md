@@ -7,6 +7,8 @@ description: Establish or change a product's visual direction. Use for new ident
 
 Respect scope, brand and useful decisions. Carry explicit brief/DESIGN.md owner preferences into the chosen hierarchy, shared treatments and acceptance context; distinguish them from standards. A local fix needs one direction.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
 ## Choose the work
 
 Inspect revision, content/assets/components, accepted changes and capacity/growth. Identify person/task/environment/intended feeling; separate requirements/plans/speculation. Ask only about consequential gaps.
@@ -31,4 +33,4 @@ Subtract redundant labels/help/frames within scope only when meaning stays visua
 
 Before delivery compare original/selected composition for noise and hierarchy when a baseline exists; otherwise inspect the selected frame and disclose the missing comparison. Record removals/justified retentions, changed roles and tradeoffs in DESIGN.md when needed. Sheets/states are conditional. Separate proposal/implementation, technical checks, craft judgment and owner acceptance. Invent no audience effects/checks; continue authorized reversible work without another approval sequence.
 
-Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/workflow.md).
+Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/workflow.md).

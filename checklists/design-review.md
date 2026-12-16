@@ -11,6 +11,7 @@ Select applicable checks for the requested frame or flow; this is an inspection 
 - [ ] Composition, imagery, voice and behaviour support subject-specific character without requiring decorative novelty.
 - [ ] Density, bounded widths and grouped actions support the task; quantities do not dwarf necessary costs/units. Authorized simplification removes redundant framing while preserving useful summaries, names, legends and state explanations.
 - [ ] Within authorized copy/DOM scope, a subtraction pass removes labels/badges/help already conveyed by values, meters, position or selection only when meaning stays visually clear; necessary visible labels/instructions, accessible names/context, deficits, blocked reasons and reachable help survive. Effects stay by the affected choice.
+- [ ] UI labels and values use spacing and alignment in every locale. No middle-dot or bullet separators, including entities and generated CSS. Inspect narrow and wide variants, deadline priority and redundant states. Preserve mathematical notation.
 - [ ] Actual wrapping, crops, small symbols, selected states and supported scripts remain understandable.
 - [ ] Palette roles are coherent, allowing an authorized whole-palette change. Actual text and glyph paths (SVG/mask/filter/image), adjacent surfaces, bounds/crops and applicable contrast pairs were inspected; selected swatches alone are insufficient.
 - [ ] For multiple screens/reusable changes, equivalent components share an authoritative contract and implementation across affected consumers; meaningful exceptions are explained. Local corrections do not require a new kit.
@@ -19,6 +20,7 @@ Select applicable checks for the requested frame or flow; this is an inspection 
 ## Interactive work — where present or affected
 
 - [ ] Changed decisions and relevant failure/recovery preserve useful input, state truth and context.
+- [ ] In short games the first choice, reveal, reader return, reward and retry fit at play size. Check entrance, impact and settlement, final-action loss, signed gains and actual contributing copies across motion modes. Locate clipping separately from command success and preference.
 - [ ] Composite controls activate from labels, icons and usable padding, with supported keyboard paths.
 - [ ] Important text and overlays are not accidentally clipped; necessary full values remain reachable.
 - [ ] Exact action totals are visible at commitment, not only in accessible names; long names/translations and large/live values work at minimum supported width.

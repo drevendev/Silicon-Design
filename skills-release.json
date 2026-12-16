@@ -1,42 +1,42 @@
 {
   "format": "silicon-skill-release-1",
-  "version": "2026.11.29.1",
-  "depth_revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
+  "version": "2026.12.16.1",
+  "depth_revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
   "optional_depth": [
     {
       "skill": "silicon-design-direction",
       "document": "docs/workflow.md",
-      "revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
+      "revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
       "sha256_lf_utf8": "89a1a068bb74354ec170f4c43f1c7c10da54ff1455a9e90207e99f28d802fcef",
-      "url": "https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/workflow.md"
+      "url": "https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/workflow.md"
     },
     {
       "skill": "silicon-design-review",
       "document": "templates/REVIEW.md",
-      "revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
-      "sha256_lf_utf8": "48e46124be69c3358441cf52998fdb2a0c7524f3e5adff9d656a410be75d4151",
-      "url": "https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/templates/REVIEW.md"
+      "revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
+      "sha256_lf_utf8": "c990f23f45c72fecaa8265f69f4675def001ec9211079811d1dc070ec9ea15b8",
+      "url": "https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/templates/REVIEW.md"
     },
     {
       "skill": "silicon-design-system",
       "document": "docs/foundations/color.md",
-      "revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
+      "revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
       "sha256_lf_utf8": "d149ccbd5cf9b701fa7e80c75498a014e91903f5186078642d7e0e0b37ff48fa",
-      "url": "https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/foundations/color.md"
+      "url": "https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/foundations/color.md"
     },
     {
       "skill": "silicon-game-ui",
       "document": "docs/products/games.md",
-      "revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
-      "sha256_lf_utf8": "81237e7bc75f4e779d6c83431cf75b5c2b89d490e0528a414eb11537e304b7a3",
-      "url": "https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/products/games.md"
+      "revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
+      "sha256_lf_utf8": "03aae7cef9891376cafb29e4728b64c4cf2fa1111643ae0146ab6dc09f88eb18",
+      "url": "https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/products/games.md"
     },
     {
       "skill": "silicon-interface-build",
       "document": "checklists/design-review.md",
-      "revision": "66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c",
-      "sha256_lf_utf8": "aca05eb4ed31f8c1d0201dfe94f2724dc684bc65cb838c4b3b81e18889ee5a91",
-      "url": "https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/checklists/design-review.md"
+      "revision": "bbd4185fc571f18156b53f37b0086b0203725c6b",
+      "sha256_lf_utf8": "a1afe603a62d0666740fe2b93df7545d29b7919f0a941af8b01946cca797d588",
+      "url": "https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/checklists/design-review.md"
     }
   ]
 }

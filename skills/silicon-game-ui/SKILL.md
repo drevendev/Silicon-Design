@@ -7,6 +7,8 @@ description: Design or refine game HUDs, menus and feedback where playfield hier
 
 Inspect current revision, loop/world, contracts, accepted changes, text/assets and capacity/growth. Carry brief/DESIGN.md owner preferences through shared controls. Separate speculation; static work needs no invented flows/saves.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
 ## Compose the play decision
 
 Before substantive composition, visually inspect a comparable genre/task screen; prefer first-party shipped UI. Bound research to the task and budget, reusing suitable inspected references for local fixes. An article header is not inspection. If unavailable, disclose the specific gap before composing; do not discover the omission only in the final report. Transfer grouping, density and action relationships, not skins/features. Distinguish shipped, promotion, concept and unknown provenance.
@@ -19,11 +21,15 @@ Name the dominant object/decision. Shelf goods lead their frames; actions stay n
 
 Entry/resume needs deliberate scene/type and a clear returning-run object when applicable. Inspect unreadable-save/storage failure states too. Edit weak copy when authorized; otherwise locate the limit. A short visual explanation can teach the loop without another paragraph. Offers need concise faces and discoverable, deliberately designed Inspect; per-offer disclosures need a decision benefit. Keep exact conditions reachable without enlarging every face.
 
+Keep the objective readable from opening through settlement. Put a last action's actual lost alternative and simultaneous risk by its control. On hover, focus or safe touch inspection, identify eligible physical partners and placement conditions from allowed hints. Preview preserves selection, resources, knowledge and randomness.
+
 ## Material and feedback
 
 Use available cleared art deliberately; identify the object carrying a screen's identity and verify imported files actually exist and render. Disclose missing material instead of claiming a CSS fallback completed the pass. Inspect scene/object/control edges, light, perspective, glyph bounds and SVG fill/stroke/currentColor on actual surfaces; swatches cannot pass dark-on-dark symbols. Preserve semantic status colours plus other cues. Compact interactive glyphs need usable targets without automatically gaining large visible frames. Include secondary settings in the product kit.
 
 For affected expressive work, consider offered-object entrance, card/button hover and focus, committed-action feedback and an appropriate outcome accent; choose what fits the loop. Animate artwork within stationary native hit rectangles. Feedback cannot delay legal input, intercept actions, replay on reload or advance simulation. Inspect actual motion, pause/cycle/hidden/reduced/off states. Silence preserves outcomes; playback/file names do not establish listening acceptance. Keep required credits; optional provenance stays outside player copy when the brief requires that.
+
+Trace signed gains to recorded copies, triggers, caps, repeats and fees. Separate gain from total. Anchor simultaneous changes to inputs and distinguish replacement from rank. Preserve who paid, what changed and when new results qualify through skip, silence, reduced motion and reload.
 
 For progression, show the changed rule on the currently playable object and give the player a beat to use it. Expose earned changes after reload and keep the completed object playable before any player-started finale.
 
@@ -35,6 +41,8 @@ Compact/full/help/accessible readers share authoritative revision, trigger, capt
 
 Inspect minimum supported viewport with long locale as a delivery check, not proof of craft. Exercise relevant normal/adverse states, large/live values, capacity/detail, supported native input, real unforced clicks, focus, scaling and non-colour cues. Popups must leave the actual command reachable in fixed, sticky and in-flow modes. Check promised reload/interruption contracts and affected consumers.
 
+At play size check the first decision and consequence, long names, compact reveal, reader return, reward and retry. Compare contextual behaviour wording with disclosures. Watch entrance, hit response and settlement at speed. Record the exact failing state apart from preference.
+
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/products/games.md).

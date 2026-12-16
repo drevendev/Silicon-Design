@@ -2,6 +2,12 @@
 
 Choose type for the content, language, device and reading distance. These are Silicon Design starting points, not universal standards or prescriptions for every product.
 
+## Separate facts by role
+
+Across all generated UI and locales, never join labels or values with a middle dot (U+00B7) or a similar bullet. This Silicon Design convention covers HUDs, controls, cards, tooltips, navigation and responsive variants. Group related facts with spacing and alignment. For example, put “Wave 1 / 8” by the progress meter and give “3 turns left” its own emphasis near the action. Name the farm once. Omit “Always active” when it explains no rule. Preserve mathematical operators and meaningful units.
+
+Check source strings, translations, HTML entities and CSS generated content, then inspect the rendered states at desktop and mobile widths. [Local copy checks](../../CONTRIBUTING.md) cover literal forms.
+
 ## Choose and test the family
 
 Start with the actual interface text. Test body paragraphs, the longest heading, prices, dates, keyboard shortcuts, `Il1 / O0`, and the scripts the product supports. For EN/RU include `Ёжик, съешь ещё этих мягких французских булок. ₽ 1 234,50` and a long translated action. Check every required weight and italic, fallback substitution, font-loading behavior and the font's actual license.

@@ -23,4 +23,4 @@ Tests cover insufficient resources, duplicate craft, hanging preconditions and i
 
 The two-action loop is deliberately small. A larger game needs inventory/navigation/input/scale tests in its runtime. Phone cropping preserves bridge/hook while costs and controls stack beneath. Web captures cannot establish controller or couch-distance legibility.
 
-[Working example](specimen.html?example=mosslight) · [State sheet](STATE-SHEET.md) · [Review](REVIEW.md) · [Verification](VERIFICATION.md).
+[Working example](specimen.html?example=mosslight) &nbsp; [State sheet](STATE-SHEET.md) &nbsp; [Review](REVIEW.md) &nbsp; [Verification](VERIFICATION.md).

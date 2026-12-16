@@ -14,11 +14,11 @@ The nearest peer is another illustrated street journal. A photograph and a serif
 
 | Direction | Dominant object / attention | Tradeoff |
 | --- | --- | --- |
-| [A · Street atlas](field-notes-directions.html?direction=atlas) | Schematic street → selected crop → observation → keep | Selective exploration; extra step before reading, especially on a phone. Explicitly schematic, not geographic. |
-| [B · Contact sheet](field-notes-directions.html?direction=contact) | Three details together → compare → collect | Dense wide view; long phone sequence. Frame heights follow shutter/chair/waterline framing. |
-| [C · Reading room](field-notes-directions.html?direction=reading) | Full photograph → continuous prose → pause in the margin | Author's sequence and larger body type; quieter controls and more scrolling. |
+| [A. Street atlas](field-notes-directions.html?direction=atlas) | Schematic street → selected crop → observation → keep | Selective exploration; extra step before reading, especially on a phone. Explicitly schematic, not geographic. |
+| [B. Contact sheet](field-notes-directions.html?direction=contact) | Three details together → compare → collect | Dense wide view; long phone sequence. Frame heights follow shutter/chair/waterline framing. |
+| [C. Reading room](field-notes-directions.html?direction=reading) | Full photograph → continuous prose → pause in the margin | Author's sequence and larger body type; quieter controls and more scrolling. |
 
-A · Street atlas was selected for the main gallery on 2026-11-03 after the three working alternatives were shown. B/C remain available for comparison. This direction choice is not an audience usability, attachment or benchmark result.
+A. Street atlas was selected for the main gallery on 2026-11-03 after the three working alternatives were shown. B/C remain available for comparison. This direction choice is not an audience usability, attachment or benchmark result.
 
 ## Grammar and behavior
 
@@ -26,4 +26,4 @@ Reading type is Georgia at 17–23px depending on density; UI labels use Arial, 
 
 Direction and book switching preserve this page visit's selection, keeps, draft and saved note. An empty edit focuses the textarea and preserves the previous saved note. Markup-like input is rendered as text. Reload clears the book. Leaving for Dispatch/Mosslight starts a separate page visit; no shared account/archive/persistence service exists.
 
-[State sheet](STATE-SHEET.md) · [Review](REVIEW.md) · [Verification](VERIFICATION.md) · [Image provenance](assets/PROVENANCE.md). No attachment, recall or superiority over Anti Slop has been measured.
+[State sheet](STATE-SHEET.md) &nbsp; [Review](REVIEW.md) &nbsp; [Verification](VERIFICATION.md) &nbsp; [Image provenance](assets/PROVENANCE.md). No attachment, recall or superiority over Anti Slop has been measured.

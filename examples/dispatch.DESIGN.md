@@ -22,4 +22,4 @@ Work-order, bench/handovers and Mosslight switching retain local state. Reload o
 
 The explanatory drawing and customer note take space a high-volume queue could use for more rows. Phone layouts use full-width job rows to preserve names and reasons. Three fixtures do not test workshop load.
 
-[Working example](specimen.html?example=dispatch) · [State sheet](STATE-SHEET.md) · [Review](REVIEW.md) · [Verification](VERIFICATION.md). State tests check behavior; operational density and character still need operator observation.
+[Working example](specimen.html?example=dispatch) &nbsp; [State sheet](STATE-SHEET.md) &nbsp; [Review](REVIEW.md) &nbsp; [Verification](VERIFICATION.md). State tests check behavior; operational density and character still need operator observation.

@@ -9,6 +9,8 @@ Review revision/direction, constraints, content/growth and explicit brief/DESIGN
 
 Review-only work reports findings without editing. Apply authorized fixes and recheck; routine reversible repairs need no renewed approval.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+
 ## Select checks
 
 Inspect dominant object, hierarchy, type/units/status and character. References must show task UI, not article headers; disclose gaps and reading-model/count rationale. Verify bounded-set fit/reflow without tiny text, clipping or needless pagination. Allow coherent palette changes within scope; no hue/font/pattern blacklist.
@@ -33,4 +35,4 @@ Compare same-state original/result for noise, hierarchy and action clarity when 
 
 Winners' criticism still matters: QA/preference is not acceptance. Separate input/asset/capture/adapter defects from implementation, source/native input, palette math/rendering, resize/zoom and screenshots/AT. Separate craft from operation/access; audience/compliance/superiority claims need evidence.
 
-Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/templates/REVIEW.md).
+Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/templates/REVIEW.md).

@@ -13,6 +13,7 @@ Use this record when actual direction decisions need documenting; reuse the exis
 - Inspected task/category references: [source/date/provenance, useful relationship, differences; reuse existing inspection or record unavailable evidence].
 - Reading model and capacity: [fixed/growing count, recognition/comparison/sorting, usable viewport after chrome, base-set fit and narrow/enlargement fallback].
 - Chosen hierarchy and useful action: [first attention, critical information, next step].
+- Grouping in all locales — [spacing, alignment and deadline emphasis, no middle dot or bullet between UI facts].
 - Subtraction and framing: [dominant object, duplicate labels/help removed or retained, nested-boundary reasons, corner-action alignment].
 - Character and intended feeling: [subject-specific choices; efficiency may carry character in operational work].
 - Rationale, tradeoff and unresolved questions: [brief, inspectable decisions].

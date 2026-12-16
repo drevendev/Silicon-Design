@@ -7,10 +7,10 @@
     {
       "variant": "plain",
       "file": "exchange-plain.html",
-      "sha256": "eec7994c1f7181451faaec63344679960f68e926ecb6e8c2545a39f47a3f9022",
-      "raw_bytes": 31496,
-      "gzip_bytes": 11477,
-      "brotli_bytes": 9568,
+      "sha256": "f419bafa05c39da54207f380835158ef59fc9361248cd45a0d869aaab82c82d7",
+      "raw_bytes": 31474,
+      "gzip_bytes": 11478,
+      "brotli_bytes": 9603,
       "net_vs_plain": {
         "raw_bytes": 0,
         "gzip_bytes": 0,
@@ -20,27 +20,27 @@
     {
       "variant": "engraved",
       "file": "exchange-engraved.html",
-      "sha256": "3072a238fa075ee472a9f1dd5d273bf04ff14c7a7cce0be5fc385d28ade4c424",
-      "raw_bytes": 31499,
-      "gzip_bytes": 11477,
-      "brotli_bytes": 9572,
+      "sha256": "c8f2c8fc5fed1856255503cb9591c24deb02b8ac091b393a81a7d33abcf2bf40",
+      "raw_bytes": 31477,
+      "gzip_bytes": 11478,
+      "brotli_bytes": 9604,
       "net_vs_plain": {
         "raw_bytes": 3,
         "gzip_bytes": 0,
-        "brotli_bytes": 4
+        "brotli_bytes": 1
       }
     },
     {
       "variant": "luminous",
       "file": "exchange-luminous.html",
-      "sha256": "fedaa8790470f7c2c55df2c8bd78cbf68efd02d36266031b275581017c70c4d1",
-      "raw_bytes": 31499,
-      "gzip_bytes": 11477,
-      "brotli_bytes": 9570,
+      "sha256": "b9eed4929d7f23dad26e5f148d8ef9f8913f22a2d7ba0702d5ba28b3a009856e",
+      "raw_bytes": 31477,
+      "gzip_bytes": 11478,
+      "brotli_bytes": 9604,
       "net_vs_plain": {
         "raw_bytes": 3,
         "gzip_bytes": 0,
-        "brotli_bytes": 2
+        "brotli_bytes": 1
       }
     }
   ]

@@ -40,4 +40,4 @@ Use zero, one and many items; a multi-line title; unbroken identifiers; localize
 
 On canvas and game HUDs, specify safe areas, UI scale and draw order relative to the playfield. Those constraints require runtime inspection beyond web breakpoint checks.
 
-[Reflow requirements and exceptions](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [Apps](../products/apps.md) · [Games](../products/games.md)
+[Reflow requirements and exceptions](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) &nbsp; [Apps](../products/apps.md) &nbsp; [Games](../products/games.md)

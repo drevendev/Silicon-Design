@@ -7,6 +7,8 @@ description: Define typography, semantic roles, tokens and component contracts f
 
 Reuse current direction, token format and sound components, including explicit brief/DESIGN.md owner preferences in shared roles and states. Across screens share semantic roles, type/numbers, icons, density, chrome and control/state implementations; explain task exceptions. Local fixes need no kit/framework/specimen.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
 ## Meaning and roles
 
 Test scripts, long labels, quantities, weights, fallback/loading and licenses. Define reading, UI, display, supporting and numeric roles as needed. Inspect at use size/enlargement; oversized counts must not make important costs or units unreadable.
@@ -31,4 +33,4 @@ Compact interactive glyphs may use larger unframed hit areas; interaction need n
 
 Report contracts, measured pairs and checked/failed/untested. Readability defects remain unresolved; technical passes establish neither craft quality, owner acceptance nor compliance.
 
-Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/docs/foundations/color.md).
+Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/foundations/color.md).

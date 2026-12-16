@@ -114,3 +114,7 @@ The locally bundled skill-creator informs lean self-contained instructions and s
 ## 29 November 2026 inspection release
 
 Public issue reports [#57](https://github.com/drevendev/Silicon-Design/issues/57), [#58](https://github.com/drevendev/Silicon-Design/issues/58), [#59](https://github.com/drevendev/Silicon-Design/issues/59) and [#60](https://github.com/drevendev/Silicon-Design/issues/60) describe progression, touch/focus, artwork seams and guided transitions. They informed the handbook and the original fictional inspection bench. The [release record](release-2026-11-29.md) gives the disposition and scope of each open issue. The zoom harness uses the [Chrome tab zoom API](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom), reviewed 29 November 2026.
+
+## 16 December 2026
+
+The [issue inventory](release-2026-12-16.issues.json) and [release record](release-2026-12-16.md) trace the changes to public reports #62–#69 and the two-action comment on #31. The reports describe trade geometry, generated copy, board attribution, opportunity cost, simultaneous changes, short-loop review, partner cues and objective continuity. We translated the failure cases into original fictional data, SVG illustrations and checks. No external game code, art or raw votes were used. The #67 observations concern one owner's bracket and supply review questions for a future trial.

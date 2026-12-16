@@ -40,6 +40,12 @@ Inspect/zoom is an authored screen. Verify selected physical record/copy, saved 
 
 Compare closing a detail directly with closing it after returning from a nested view. Check that the same opener is visibly in its scroll region and that the next Tab reaches the same control, even with a long locale at narrow width. For a choice between same-name saves, compare progress, retain both original exports and require explicit confirmation. Observe the pending write, cancel when supported and verify the selected save after a confirmed write and reload.
 
+## Repeated trades and short game loops
+
+For repeated purchases, compare neighbouring bounds, scroll and focus after each activation. Reconcile one history event per accepted action, plus unchanged stock and balance on refusal. Activate the neighbour too. Return to the exact vendor and lot. Expire both in either order. Check the final visible owner and next Tab after removal, including unrelated outside focus.
+
+Review the first decision, compact reveal, long-name reader open and closed, reward and retry in the playable frame. Inspect overlays and nested scroll in each locale. Follow entrance, impact and settlement through repeated and reduced motion. For a changing board distinguish preview, paid inputs, replacements, ranks and next eligibility. Preserve the objective and any real last-action loss alongside competing warnings. Reopen the receipt after a board change.
+
 ## Evidence and stopping
 
 Retain action/state, selector or region, observation, consequence, proposed correction and same-state recheck. A source harness's assertion count is separate from native input/focus/rendering evidence. Correct a mistaken test path and retain its diagnostic; do not score the adapter mistake as a product defect.

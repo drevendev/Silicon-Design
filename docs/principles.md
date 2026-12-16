@@ -83,4 +83,4 @@ These are Silicon Design working conventions from [issue #8](https://github.com/
 
 The [first matched trial](../benchmarks/2026-11-03/PROTOCOL.md) added narrower corrections: compare alternatives on phones too; inspect resolved theme inheritance; exercise last-item undo from the actual secondary surface; and keep character within the requested capabilities. Source-test counts are not browser evidence. These are responses to observed cases, not new universal style bans or a claim of comparative superiority.
 
-[Workflow](workflow.md) · [Character & attachment](character.md) · [Diagnostics](anti-generic.md) · [Current specimen critique](../research/specimen-critique.md)
+[Workflow](workflow.md) &nbsp; [Character & attachment](character.md) &nbsp; [Diagnostics](anti-generic.md) &nbsp; [Current specimen critique](../research/specimen-critique.md)

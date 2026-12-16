@@ -20,6 +20,8 @@ Entry screens are not spare operational dashboards. Deliberately compose scene, 
 
 Use an expressive face for short world-building titles if desired; use a readable face for inventory, instructions and quantities. Check text against the darkest and brightest relevant scenes, with stable panels or outlines when necessary.
 
+Across locales, group facts with spacing and alignment. Never join labels or values with middle dots or bullet lookalikes, including narrow HUDs, controls and tooltips. Give the deadline a separate role. Omit a permanent state label if it conveys no rule. See [typography](../foundations/typography.md).
+
 For a purchase, show the effect, owned/required amounts and a plain unavailable reason. The exact payable total must be visible at commitment, including large amounts; an accessible name alone is insufficient. Secondary quotes/history may use reachable exact detail. Put price effects beside price; distinguish quote, unit price, quantity and total. A deficit uses both text and color. Do not reveal hidden content through a tooltip, placeholder or accessible label before the game's knowledge rules allow it.
 
 Separate presentation from balance: formatting, help, focus or hover cannot change resources, coefficients, unlocks or progression. Keep zero, unknown and not-applicable distinct. [Earlier wireframes](../../research/our-practice.md) remain specifications; the [later owner-playtested practice report](../../research/product-practice-2026-11-14.md) is separate evidence.
@@ -36,6 +38,38 @@ When translucent art leaves a straight seam, freeze the view and capture with an
 
 For consequential flows use the [behavioral contracts](../behavioral-contracts.md): cards, help and semantic/search surfaces agree on facts and knowledge; drafts preview before commitment, stale confirmation refuses without partial effects, and required choices remain required. Where teaching exists, targets must be achievable and completion/resume follows lasting product evidence. Expressive feedback consumes accepted outcomes; recovery distinguishes original evidence, valid backup, diagnostic and observed transport. Apply only the relevant contracts; no universal tutorial, undo or command runtime.
 
+## Trace a turn from offer to receipt
+
+Use the relevant part of these fictional exercises. A review of a static card can stop at its visible terms.
+
+### Who earns the supplies?
+
+**Workshop W4** (production building)
+
+**Gain 2 supplies per shift. Gain 1 more if a helper is adjacent. Limit one helper.**
+
+Keep its recipe elsewhere. In the [crossing](../../examples/decisions/harbour.html), W4 earns +2 and H1 adds +1. The second helper H2 gets no credit. The first shift takes the hold from 2 to 5. Ask who receives the bonus, what triggers it and which physical copy helped. [Swap the helpers and repeat the payout](../behavioral-contracts.md#reconstruct-a-recorded-payout) to catch a display that reads today's neighbours into yesterday's result.
+
+### What can this offer become?
+
+Resolve turn 4 in [Dry dock](../../examples/decisions/drydock.html). Hover or focus Twine, or tap Inspect. The dashed outlines connect three **old** positions to **one** current partner, Reed II R8 in storage. R9 at C3 shares its artwork but has the wrong rank. Ask which copy can make mooring rope and what remains to do. Placement together next turn is still required. The nearby hint names R8 and its origins even when the board is off screen. Oil instead identifies the stored lamp. Paint has no known partner.
+
+Use the game's allowed hint, including knowledge limits. Distinguish the preview outline from paid amounts and committed choice. Switch offers, exit Inspect, refresh, skip and take. Only Take or Skip records the decision. Compare resources, selection, command log and any random state before and after preview. This deterministic fixture has no random draw.
+
+### What does the last shift cost?
+
+In [The last crossing](../../examples/decisions/harbour.html), the ship leaves in three turns. Compare the full scene with the compact red sail and persistent objective after the first shift. Ask for the deadline, both prices, current shortfall and early reward. Inspect the focal point, any supporting icons on the actual sky and sea, and primary-action contrast. Keep secondary rules reachable while comparing the three fittings.
+
+| Turns left | Hold | Decision beside the action |
+| --- | --- | --- |
+| 2 | 5 supplies | Work for +3. Passage costs 7, repair costs 8. |
+| 1 | 8 supplies | Pay now for a workshop visit, or work the **final shift** and lose it. The outlined exclamation mark reinforces the verb. The separate oil warning still matters. |
+| 0 | 11 supplies | Work is over. Pay for passage or repair without the visit. The beacon has gone dark. |
+
+With **Empty hold**, the last shift starts at 6. This is the last chance to afford passage. With **Workshop closed**, extra supplies are the only gain. Check the real alternatives before warning about a loss. Commit by keyboard and touch, reload at the boundary and compare balances and legal actions. This decision needs no extra confirmation.
+
+Inspect a fitting, open its terms and return to the same selection, scroll and visible caller. Check the result heading below sticky chrome and the bottom of the first target after automatic scrolling. Settle early with Storm glass. Trace the payment and spent visit to lantern L2 and the spare S9 received and used before placement. S3 remains aboard. Compare the illustrated next objective with **Final port**, which ends the voyage. Keep opening, settled turn and completion at the same scale, plus one motion observation. Record clipped regions by exact state, locale and viewport.
+
 ## Input, motion and audio
 
 For substantial expressive work, choose useful object entrance, hover/focus on every affected skin, feedback for committed actions and a suitable outcome accent. These are craft decisions, not an animation quota for each game. Animate artwork within stationary native targets. Review resting and interacting states with repeated edge clicks, including long text and changed action-panel layout. Popups must protect the actual command in fixed, sticky and in-flow modes, not merely stay inside the viewport. Inspect returns to the selected physical copy's mounted caller with choice, reading position and focus.
@@ -50,6 +84,10 @@ Feedback should be immediate and truthful: animate authoritative cycle/route pro
 
 Connect world identity to what the player does and what changes afterward. An object, mark, sound or transition can help express a game's character when it belongs to the event. Keep comparisons and costs precise while expressive feedback fits the moment. Inspect frequently repeated actions; celebration should not become an input delay. Do not change gameplay or invent a world response outside the authorized implementation scope.
 
+In the crossing, watch W4 and H1 light in sequence before the signed breakdown. Check normal, skip, reduced and silent presentation. Keep the action still during the reveal. Separate a gain of 3 from the new total of 5.
+
+In Dry dock, interrupt the reveal with reload. Glass G2 at B2 and Wick W4 at C2 each pay +1, then become Lamp L7. At the left edge, three reeds at A1–A3 pay +3 together and rank up to Reed II R8. Both results first contribute on turn 5. Ask which inputs formed each output and who already paid. Check centre and edge labels after the glow ends. Repeat with motion reduced and sound off. The durable turn record and next decision must survive without another payout or reroll. A same-object upgrade has a different history.
+
 For an upgrade chain, write the rule changed, the change visible on the currently playable object and the next beat that demonstrates it. For example, a courier lantern's first lens expands its usable signal and adds a fixed ring to the existing lens. Its next flash reaches the far post, even with audio off and reduced motion. Reload shows the earned lens without replaying the purchase. If the fully upgraded object leads into a finale, let the player use it before a deliberate start and keep the result and replay reachable on a short screen. Ask a player what they noticed when that study is in scope.
 
 ## Review in play
@@ -57,5 +95,7 @@ For an upgrade chain, write the rule changed, the change visible on the currentl
 For affected interactive work, exercise relevant normal/adverse states, large quantities, long translations and supported input paths at the intended UI scale. Check interruption/return and switching/reload/restart only where the persistence contract is promised and affected. Inspect changing backgrounds in the actual runtime when available; a static assignment needs its complete frame and cannot establish runtime operability. Do not add purchases, inventory or save behaviour solely to populate a review.
 
 For guided scrolling, nested records or a choice between saves, exercise the transitions in order. The [inspection bench](../../examples/decisions/transition-review.md) covers press before release while a target moves, a return to the visible opener and correct next Tab, and a save comparison with original exports, a pending write and reload.
+
+For a short encounter, try the [800 × 600 handoff exercise](../../examples/decisions/transition-review.md#short-encounter-handoff). Review the first decision, Peek, the reader and both exit paths in the same frame. Record operation, visible fit and owner preference separately.
 
 Example: [Mosslight brief](../../examples/mosslight.DESIGN.md). External starting point: [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/).
