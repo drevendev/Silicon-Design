@@ -1,8 +1,10 @@
 # Three small worlds, three ways into one street
 
-**[Live gallery](https://drevendev.github.io/Silicon-Design/)** · **[Field Notes direction comparison](https://drevendev.github.io/Silicon-Design/examples/field-notes-directions.html)**
+**[Live gallery](https://drevendev.github.io/Silicon-Design/)** &nbsp; **[Field Notes direction comparison](https://drevendev.github.io/Silicon-Design/examples/field-notes-directions.html)**
 
 [Issue #8](https://github.com/drevendev/Silicon-Design/issues/8) showed why category styling was insufficient. The [application notes](../research/issue-8-application.md) connect research to revised principles, all five skills and these prototypes.
+
+The [Nightjar inspection bench](decisions/transition-review.md) now includes two timed shops, a board with simultaneous changes and a three-turn harbour crossing.
 
 ## One brief, three working alternatives
 
@@ -10,11 +12,11 @@ Same photograph, three exact observation texts, select/keep/remove, margin note 
 
 | Direction | Read it as | Try |
 | --- | --- | --- |
-| A · Street atlas | A place to explore, one observation at a time | [Atlas](field-notes-directions.html?direction=atlas) |
-| B · Contact sheet | Three details to compare and collect | [Contact sheet](field-notes-directions.html?direction=contact) |
-| C · Reading room | A continuous material with marginal keeps | [Reading room](field-notes-directions.html?direction=reading) |
+| A. Street atlas | A place to explore, one observation at a time | [Atlas](field-notes-directions.html?direction=atlas) |
+| B. Contact sheet | Three details to compare and collect | [Contact sheet](field-notes-directions.html?direction=contact) |
+| C. Reading room | A continuous material with marginal keeps | [Reading room](field-notes-directions.html?direction=reading) |
 
-**A · Street atlas is the selected gallery direction.** All alternatives remain available. The choice is recorded separately from unrun audience testing. [Decisions and tradeoffs](field-notes.DESIGN.md).
+**A. Street atlas is the selected gallery direction.** All alternatives remain available. The choice is recorded separately from unrun audience testing. [Decisions and tradeoffs](field-notes.DESIGN.md).
 
 ## Operate and experience
 
@@ -61,7 +63,7 @@ Real browser captures of the implementation:
 
 ![Mosslight completed](previews/mosslight.jpg)
 
-[Use-size/state sheet](STATE-SHEET.md) · [Review](REVIEW.md) · [Checks and limits](VERIFICATION.md) · [Anti Slop benchmark target](../research/benchmark.md). A comparative victory and reader attachment remain untested.
+[Use-size/state sheet](STATE-SHEET.md) &nbsp; [Review](REVIEW.md) &nbsp; [Checks and limits](VERIFICATION.md) &nbsp; [Anti Slop benchmark target](../research/benchmark.md). A comparative victory and reader attachment remain untested.
 
 ## Working corrections — 2026.11.15.1
 

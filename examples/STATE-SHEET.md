@@ -26,4 +26,4 @@ Three initial direction captures at 1280×900. Dispatch/Mosslight at 1280×720. 
 
 ![Mosslight completed scene](previews/mosslight.jpg)
 
-[Checks and limits](VERIFICATION.md) · [Correction log](REVIEW.md).
+[Checks and limits](VERIFICATION.md) &nbsp; [Correction log](REVIEW.md).

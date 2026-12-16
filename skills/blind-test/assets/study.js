@@ -10,12 +10,12 @@ function initialize(){Object.assign(names,corpus.screen_labels??{});for(const x 
  index=Math.min(Math.max(0,Number(session.cursor)||0),tasks.length-1);({locale='ru',view='desktop',zoom='fit'}=session.preferences??{});
  $('#locale').replaceChildren(...(corpus.supported_locales??['ru','en']).map(x=>new Option(x.toUpperCase(),x)));$('#view').replaceChildren(...(corpus.supported_views??['desktop','mobile','full']).map(x=>new Option(x,x)));locale=(corpus.supported_locales??['ru','en']).includes(locale)?locale:(corpus.supported_locales??['ru'])[0];view=(corpus.supported_views??['desktop','mobile','full']).includes(view)?view:(corpus.supported_views??['desktop'])[0];$('#locale').value=locale;$('#view').value=view;$('#zoom').value=zoom;
  const setCount=tasks.filter(t=>t.block==='set').length,siteCount=tasks.filter(t=>t.block==='whole_site').length;
- $('#corpus-note').textContent=`${corpus.artifacts.length} вариантов · ${corpus.comparison?.format==='selected_pairs'?'выбранные пары':'полный круг'} · ${tasks.length} заданий: ${siteCount} сайтов целиком, ${tasks.length-setCount-siteCount} поверхностей, ${setCount} комплектов · корпус ${corpus.corpus_id.slice(0,12)}`;
+ $('#corpus-note').textContent=`${corpus.artifacts.length} вариантов, ${corpus.comparison?.format==='selected_pairs'?'выбранные пары':'полный круг'}, ${tasks.length} заданий: ${siteCount} сайтов целиком, ${tasks.length-setCount-siteCount} поверхностей, ${setCount} комплектов. Корпус ${corpus.corpus_id.slice(0,12)}`;
  $('#unit-note').textContent=siteCount?'Два рабочих сайта. Навигация внутри каждой стороны независима; переходы и дополнительные снимки не добавляют голосов. Можно остановиться досрочно. Локальный HTTP-сервер обязателен; ничего не публикуется.':'Оценивайте объявленную поверхность. Только отдельный протокол целостности требует показать все поверхности с обеих сторон. Можно остановиться досрочно.';
  $('#candidates').textContent='Нейтральные варианты: '+corpus.artifacts.map(a=>a.id).join(', ');
  $('#fixture').replaceChildren(...(corpus.fixtures??['main']).map(id=>new Option(id==='main'?'Основные данные':id,id)));
  $$('button,input[type="file"]').forEach(x=>x.disabled=false);$('#confirm-next').disabled=true;updateStatus();}
-function updateStatus(){const all=tasks.length,done=session.answers.length;$('#status').textContent=`${session.qa?'Синтетическая QA-сессия · ':''}Ответов: ${done} / ${all}`;}
+function updateStatus(){const all=tasks.length,done=session.answers.length;$('#status').textContent=`${session.qa?'Синтетическая QA-сессия. ':''}Ответов: ${done} / ${all}`;}
 function current(){return tasks[index];}
 function artifact(side){return corpus.artifacts.find(a=>a.id===current()[side]);}
 function selectedScreen(side){return current().block==='whole_site'?null:($(`.pane[data-side="${side}"] .screen-choice`).value||(corpus.screens??['market'])[0]);}
@@ -28,13 +28,13 @@ function measureSite(side){
   if(route.origin!==prefix.origin||!route.pathname.startsWith(prefix.pathname))return;
   const d={route:route.pathname.slice(prefix.pathname.length)+route.search+route.hash,width:frame.contentWindow.innerWidth,height:frame.contentWindow.innerHeight,document_lang:frame.contentDocument.documentElement.lang};
   runtimeDisplay[side]=d;
-  pane.querySelector('.runtime-metrics').textContent=`Рабочая область: ${d.width} × ${d.height} CSS px · язык документа: ${d.document_lang||'не указан'}`;
+  pane.querySelector('.runtime-metrics').textContent=`Рабочая область: ${d.width} × ${d.height} CSS px, язык документа: ${d.document_lang||'не указан'}`;
  }catch{runtimeDisplay[side]=null;}
 }
 function render(){
  $('#intro').hidden=true;$('#done').hidden=true;$('#workspace').hidden=false;
  const t=current(),a=session.answers.find(a=>a.pair_id===t.pair_id);$('#task-title').textContent=names[t.block];$('#task-count').textContent=`Задание ${index+1} из ${tasks.length}`;$('#comment').value=session.drafts?.[t.pair_id]??a?.comment??'';
- $$('.pane').forEach(p=>{const choice=p.querySelector('.screen-choice');choice.replaceChildren(...(t.block==='set'?(corpus.screens??['market','management','shop']):t.screen?[t.screen]:[]).map(s=>new Option(names[s],s)));choice.hidden=t.block!=='set';p.querySelector('h2').textContent=(p.dataset.side==='left'?'Левая':'Правая')+' · '+t[p.dataset.side];});
+ $$('.pane').forEach(p=>{const choice=p.querySelector('.screen-choice');choice.replaceChildren(...(t.block==='set'?(corpus.screens??['market','management','shop']):t.screen?[t.screen]:[]).map(s=>new Option(names[s],s)));choice.hidden=t.block!=='set';p.querySelector('h2').textContent=(p.dataset.side==='left'?'Левая':'Правая')+', '+t[p.dataset.side];});
  $$('[data-vote]').forEach(b=>{b.classList.toggle('selected',(session.pending_votes?.[t.pair_id]??a?.winner)===b.dataset.vote);b.setAttribute('aria-pressed',String((session.pending_votes?.[t.pair_id]??a?.winner)===b.dataset.vote));});
  $('#previous').disabled=index===0;paint();updateStatus();persist();
 }
@@ -72,7 +72,7 @@ function loadRuntime(){
  const html=new TextDecoder().decode(bytes).replace('<head>','<head>'+policy);
  runtimeURL=URL.createObjectURL(new Blob([html],{type:'text/html'}));
  const frame=$('#runtime-dialog iframe'),screen=selectedScreen(runtimeSide),params=new URLSearchParams({screen,locale,fixture:$('#fixture').value});
- frame.width=view==='mobile'?390:1280;frame.height=view==='mobile'?844:800;frame.style.width=frame.width+'px';frame.style.height=frame.height+'px';frame.src=runtimeURL+'#'+params;$$('#fixture,#play,#pause,#step').forEach(x=>x.hidden=corpus.runtime_protocol!=='idle-review');$('#runtime-title').textContent=(runtimeSide==='left'?'Левая':'Правая')+' · '+names[screen]+' · '+locale.toUpperCase();
+ frame.width=view==='mobile'?390:1280;frame.height=view==='mobile'?844:800;frame.style.width=frame.width+'px';frame.style.height=frame.height+'px';frame.src=runtimeURL+'#'+params;$$('#fixture,#play,#pause,#step').forEach(x=>x.hidden=corpus.runtime_protocol!=='idle-review');$('#runtime-title').textContent=(runtimeSide==='left'?'Левая':'Правая')+', '+names[screen]+', '+locale.toUpperCase();
 }
 function message(action,extra={}){$('#runtime-dialog iframe').contentWindow?.postMessage({type:'idle-review',action,...extra},'*');}
 function closeRuntime(){message('pause');$('#runtime-dialog iframe').src='about:blank';if(runtimeURL)URL.revokeObjectURL(runtimeURL);runtimeURL=null;runtimeSide=null;}

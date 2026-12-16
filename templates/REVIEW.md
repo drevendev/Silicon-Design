@@ -11,6 +11,7 @@ For a local fix, a concise finding and affected recheck may suffice. Keep only s
 
 [Important findings first; what works, what needs correction and what remains unknown.]
 
+- UI copy — [check translations and generated text at wide and narrow widths for middle-dot or bullet separators, deadline visibility and filler].
 - Operation/access: [readable information, task and input/recovery evidence].
 - Character/care: [specific composition, imagery, voice or behaviour; label taste and emotional-effect hypotheses].
 - Owner acceptance: [explicit decision / untested; relative preference and technical PASS are separate].

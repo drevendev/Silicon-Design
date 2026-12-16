@@ -7,6 +7,8 @@ description: Define typography, semantic roles, tokens and component contracts f
 
 Reuse current direction, token format and sound components, including explicit brief/DESIGN.md owner preferences in shared roles and states. Across screens share semantic roles, type/numbers, icons, density, chrome and control/state implementations; explain task exceptions. Local fixes need no kit/framework/specimen.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
 ## Meaning and roles
 
 Test scripts, long labels, quantities, weights, fallback/loading and licenses. Define reading, UI, display, supporting and numeric roles as needed. Inspect at use size/enlargement; oversized counts must not make important costs or units unreadable.

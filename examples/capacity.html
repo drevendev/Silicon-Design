@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assortment capacity · Silicon Design</title>
+  <title>Assortment capacity, Silicon Design</title>
   <style>
     :root { font: 16px/1.35 system-ui, sans-serif; color: #30291f; background: #eee9dd; }
     * { box-sizing: border-box; }
@@ -63,7 +63,7 @@
 </head>
 <body>
   <header class="toolbar">
-    <p id="fiction">Fictional teaching fixture · resets on reload</p>
+    <p id="fiction">Fictional teaching fixture. Resets on reload</p>
     <nav aria-label="Fixture cases">
       <a id="assortment-link" href="?case=assortment">9 offers</a>
       <a id="catalog-link" href="?case=catalog">Catalog</a>
@@ -88,8 +88,8 @@
     'use strict';
     const params = new URLSearchParams(location.search), lang = params.get('lang') === 'ru' ? 'ru' : 'en', catalog = params.get('case') === 'catalog';
     const copy = {
-      en: { fiction: 'Fictional teaching fixture · resets on reload', title: 'Quartermaster', offers: 'offers', gold: 'gold', stock: 'Stock', qty: 'Qty', buy: 'Buy', sold: 'Sold out', invalid: 'Check quantity', poor: 'Not enough gold', close: 'Close', rules: 'Pricing and rules', reference: 'Reference price', purchased: 'Purchased this visit', rulesText: 'Fictional fixed prices include a shared 20% supplier markup. Item names open exact reference prices and purchase counts. No refresh or saved progression is simulated.', receipt: 'Purchased', search: 'Search', sort: 'Sort', name: 'Name', price: 'Price: low first', empty: 'No matching offers.' },
-      ru: { fiction: 'Вымышленный учебный пример · сброс при перезагрузке', title: 'Снабженец', offers: 'предложений', gold: 'золота', stock: 'Остаток', qty: 'Кол-во', buy: 'Купить', sold: 'Распродано', invalid: 'Проверьте число', poor: 'Не хватает золота', close: 'Закрыть', rules: 'Цены и правила', reference: 'Базовая цена', purchased: 'Куплено за визит', rulesText: 'Вымышленные цены включают общую наценку поставщика 20%. Название предмета открывает точную базовую цену и число покупок. Обновление и сохранение прогресса не моделируются.', receipt: 'Куплено', search: 'Поиск', sort: 'Сортировка', name: 'Название', price: 'Цена: сначала ниже', empty: 'Подходящих предложений нет.' }
+      en: { fiction: 'Fictional teaching fixture. Resets on reload', title: 'Quartermaster', offers: 'offers', gold: 'gold', stock: 'Stock', qty: 'Qty', buy: 'Buy', sold: 'Sold out', invalid: 'Check quantity', poor: 'Not enough gold', close: 'Close', rules: 'Pricing and rules', reference: 'Reference price', purchased: 'Purchased this visit', rulesText: 'Fictional fixed prices include a shared 20% supplier markup. Item names open exact reference prices and purchase counts. No refresh or saved progression is simulated.', receipt: 'Purchased', search: 'Search', sort: 'Sort', name: 'Name', price: 'Price: low first', empty: 'No matching offers.' },
+      ru: { fiction: 'Вымышленный учебный пример. Сброс при перезагрузке', title: 'Снабженец', offers: 'предложений', gold: 'золота', stock: 'Остаток', qty: 'Кол-во', buy: 'Купить', sold: 'Распродано', invalid: 'Проверьте число', poor: 'Не хватает золота', close: 'Закрыть', rules: 'Цены и правила', reference: 'Базовая цена', purchased: 'Куплено за визит', rulesText: 'Вымышленные цены включают общую наценку поставщика 20%. Название предмета открывает точную базовую цену и число покупок. Обновление и сохранение прогресса не моделируются.', receipt: 'Куплено', search: 'Поиск', sort: 'Сортировка', name: 'Название', price: 'Цена: сначала ниже', empty: 'Подходящих предложений нет.' }
     }[lang];
     const names = lang === 'ru'
       ? ['Кедровая веточка', 'Стеклянная бусина', 'Пузырёк чернил', 'Катушка шерстяной нити', 'Медная булавка', 'Глиняная миска', 'Небольшой полотняный мешок', 'Обрывок старой карты', 'Латунная застёжка']
@@ -119,7 +119,7 @@
       const v = values(item), button = node.querySelector('.buy');
       node.querySelector('.stock').textContent = copy.stock + ': ' + number(item.stock);
       button.disabled = Boolean(v.reason);
-      button.textContent = v.reason || copy.buy + ' · ' + number(v.total);
+      button.textContent = v.reason || copy.buy + ' ' + number(v.total);
       button.setAttribute('aria-label', (v.reason || copy.buy + ': ' + item.name + ', ' + number(v.total) + ' ' + copy.gold));
       node.querySelector('input').max = item.stock;
     }
@@ -152,7 +152,7 @@
         node.querySelector('.buy').onclick = () => {
           const v = values(item); if (v.reason) return;
           gold -= v.total; item.stock -= v.qty; item.purchased += v.qty;
-          $('status').textContent = copy.receipt + ': ' + v.qty + ' × ' + item.name + ' · ' + number(v.total) + ' ' + copy.gold;
+          $('status').textContent = copy.receipt + ': ' + v.qty + ' × ' + item.name + ' = ' + number(v.total) + ' ' + copy.gold;
           updateAll();
         };
         $('offers').append(node);

@@ -8,7 +8,7 @@ AI already makes good interfaces. Too many of them feel interchangeable: familia
 
 Use it with your coding agent to choose a direction, carry it through real interactions, and critique the result. The aim is a product someone would miss when it is gone.
 
-[Live gallery](https://drevendev.github.io/Silicon-Design/) · [Principles](docs/principles.md) · [Character & attachment](docs/character.md) · [Skills](#skills) · [Sources](research/sources.md) · [Парадная](README.ru.md)
+[Live gallery](https://drevendev.github.io/Silicon-Design/) &nbsp; [Principles](docs/principles.md) &nbsp; [Character & attachment](docs/character.md) &nbsp; [Skills](#skills) &nbsp; [Sources](research/sources.md) &nbsp; [Парадная](README.ru.md)
 
 **[One street, three working directions](https://drevendev.github.io/Silicon-Design/examples/field-notes-directions.html)** — explore an atlas, compare a contact sheet, or read a continuous journal with the same photograph, observations and field book. See the [applied findings from #8](research/issue-8-application.md).
 
@@ -30,11 +30,11 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.11.29.1.** The inspection bench demonstrates glass compositing, guided movement, focus return and save choice. The offline EN/RU controls were checked at 400% browser zoom. [Release and issue status](research/release-2026-11-29.md) · [Inspection bench](examples/decisions/transition-review.html) · [Adoption](docs/adoption.md) · [Release identity](skills-release.json).
+**Skill release 2026.12.16.1.** Follow a purchase through vendor expiry, trace two simultaneous board changes and see what the last shift costs. The portable skills and checker also cover UI label grouping in every locale. [Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.16.1) &nbsp; [Issue status](research/release-2026-12-16.md) &nbsp; [Worked examples](examples/decisions/transition-review.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
 
-Earlier releases cover [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
+Earlier releases cover [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 
-**14 November feedback revision:** the five skills make subtraction, object hierarchy and the final craft correction explicit; exact action totals stay visible and reference inspection must show actual task UI. [Feedback, changes and remaining acceptance](research/feedback-revision-2026-11-14.md) · [Subtraction and craft](docs/subtraction-and-craft.md) · [Product practice](research/product-practice-2026-11-14.md). Technical passes and relative wins remain separate from owner acceptance.
+**14 November feedback revision:** the five skills make subtraction, object hierarchy and the final craft correction explicit; exact action totals stay visible and reference inspection must show actual task UI. [Feedback, changes and remaining acceptance](research/feedback-revision-2026-11-14.md) &nbsp; [Subtraction and craft](docs/subtraction-and-craft.md) &nbsp; [Product practice](research/product-practice-2026-11-14.md). Technical passes and relative wins remain separate from owner acceptance.
 
 Choose the skill for the actual job from the table below. Preserve an existing direction for a small fix or established-brand screen; no rendered alternatives are needed by default. For open identity work, compare inexpensive same-content compositions and develop the selected one.
 

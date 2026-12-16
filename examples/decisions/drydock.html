@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightjar dry dock</title>
+  <link rel="stylesheet" href="decisions.css">
+  <style>
+    main { max-width:48rem }
+    #board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; margin-block:1rem }
+    #board div { display:grid; text-align:center; place-items:center; padding:.4rem; border:1px solid var(--line); background:var(--paper); overflow-wrap:anywhere }
+    #board .blank { background:transparent; border-style:dashed }
+    #board small { font-size:1rem }
+    .match { outline:2px dashed var(--focus); outline-offset:1px }
+    #board b, #pack strong { color:var(--gold) }
+    .cue { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin-bottom:1rem }
+    #hint { border-inline-start:3px solid var(--focus); padding-inline-start:.6rem; min-height:4.5em }
+    #pack { line-height:1.75 }
+    #pack svg { vertical-align:middle; margin-right:.25rem }
+    #pack span { display:inline-block; margin:.25rem .4rem; padding:.12rem .25rem }
+    #board .rank { border-bottom:3px double var(--gold) }
+    @media(prefers-reduced-motion:no-preference) {
+      .show .replace { animation:join .6s ease-out }
+      .show .rank { animation:join .6s .6s ease-out }
+    }
+    @keyframes join { 40% { box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 24px #efd18d55 } }
+  </style>
+  <script src="drydock.js" defer></script>
+</head>
+<body>
+<header class="site"><a href="transition-review.html">Inspection bench</a><a href="harbour.html">Last crossing</a></header>
+<main>
+  <h1>Dry dock</h1>
+  <p>Fictional turn 4. Each marked input pays one supply before the two combinations. The board keeps its last positions for inspection.</p>
+  <div class="cue">
+    <button class="primary" id="resolve">Resolve turn</button>
+    <button id="restart">Restart</button>
+    <strong id="balance"></strong>
+  </div>
+  <div id="board" role="group" aria-label="Turn 4 positions"></div>
+  <section id="record" hidden>
+    <h2 tabindex="-1" id="heading">Turn 4 record</h2>
+    <p id="replacement"></p>
+    <p id="rank"></p>
+    <p id="pack"></p>
+    <h2>Choose for turn 5</h2>
+    <div id="offers"></div>
+    <p role="status" id="hint"></p>
+  </section>
+  <p class="muted">Silent exercise. Progress survives reload in this tab. The exercise ends with your choice.</p>
+</main>
+</body>
+</html>

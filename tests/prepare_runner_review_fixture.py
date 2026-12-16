@@ -31,7 +31,7 @@ def main(destination):
             site = source/identifier
             site.mkdir()
             for locale, title in [('en', 'Repair atlas'), ('ru', 'Атлас ремонта')]:
-                (site/(locale+'.html')).write_text(f'<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title></head><body><h1>{title}</h1><a href="{locale}.html?route=detail&amp;source=https://example.invalid">{title} detail</a><p>Original synthetic QA material · {identifier}</p></body></html>', encoding='utf8')
+                (site/(locale+'.html')).write_text(f'<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title></head><body><h1>{title}</h1><a href="{locale}.html?route=detail&amp;source=https://example.invalid">{title} detail</a><p>Original synthetic QA material, {identifier}</p></body></html>', encoding='utf8')
         whole = {**config, 'study_id': 'synthetic-review-locales', 'evaluation_unit': 'whole_site',
                  'screens': ['home'], 'supported_locales': ['en', 'ru'], 'supported_views': ['desktop', 'mobile'],
                  'artifacts': [{'id': x, 'site_dir': x, 'site_entry': 'en.html', 'site_entries': {'en': 'en.html', 'ru': 'ru.html'}} for x in ['a', 'b']]}

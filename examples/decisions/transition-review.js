@@ -162,7 +162,7 @@ let selectedSave = '';
 let pendingWrite;
 
 function progress(save) {
-  return `Day ${save.day} · ${save.station} · ${save.deliveries} deliveries`;
+  return `Day ${save.day} at ${save.station}, ${save.deliveries} deliveries`;
 }
 
 try {
@@ -199,7 +199,7 @@ const saveChoices = Object.entries(saves).map(([id, save]) => {
 
 function updateSaves() {
   const save = saves[activeSave];
-  byId('active-save').textContent = `Active save: ${save.name} · ${progress(save)}`;
+  byId('active-save').textContent = `Active save: ${save.name}, ${progress(save)}`;
   confirmSave.disabled = Boolean(pendingWrite) || !selectedSave || selectedSave === activeSave;
   cancelSave.disabled = !selectedSave;
   for (const input of saveChoices) {

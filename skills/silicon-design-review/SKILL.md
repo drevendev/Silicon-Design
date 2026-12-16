@@ -9,6 +9,8 @@ Review revision/direction, constraints, content/growth and explicit brief/DESIGN
 
 Review-only work reports findings without editing. Apply authorized fixes and recheck; routine reversible repairs need no renewed approval.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+
 ## Select checks
 
 Inspect dominant object, hierarchy, type/units/status and character. References must show task UI, not article headers; disclose gaps and reading-model/count rationale. Verify bounded-set fit/reflow without tiny text, clipping or needless pagination. Allow coherent palette changes within scope; no hue/font/pattern blacklist.

@@ -449,6 +449,15 @@
         "https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom"
       ],
       "scope": "Archived open issue dispositions and original offline game review and web typography evidence."
+    },
+    "ports_release_implementation": {
+      "base_revision": "2aff862e9ef9cae40ecf0769a97d57c729cdaa82",
+      "reviewed_at": "2026-12-16",
+      "release": "2026.12.16.1",
+      "issues": [31, 62, 63, 64, 65, 66, 67, 68, 69],
+      "record": "research/release-2026-12-16.md",
+      "source_manifest": "research/release-2026-12-16.issues.json",
+      "scope": "Public issue reports and comments, original fictional browser exercises and copy checks. No fresh user or model trial."
     }
   }
 ]

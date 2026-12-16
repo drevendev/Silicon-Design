@@ -15,7 +15,7 @@
     const effect = copy.revision === 1 ? 2 : 3;
     return {id: copy.id, revision: copy.revision, cost, effect, remaining: copy.remaining,
       name: names[copy.kind][ru ? 1 : 0],
-      short: ru ? `При подвешивании: +${effect} света · ${copy.remaining} примен.` : `When hung: +${effect} light · ${copy.remaining} uses`,
+      short: ru ? `При подвешивании: +${effect} света (${copy.remaining} примен.)` : `When hung: +${effect} light (${copy.remaining} uses)`,
       full: ru ? `Редакция ${copy.revision}. Эффект +${effect} света фиксируется при принятии заказа и срабатывает при подвешивании. Осталось применений у этого экземпляра: ${copy.remaining}. Цена: ${cost}.` : `Revision ${copy.revision}. The +${effect} light effect is captured when this order is accepted and triggers when hung. This physical copy has ${copy.remaining} uses remaining. Price: ${cost}.`};
   }
   function restoreGame(raw) {
@@ -69,7 +69,7 @@
       } else if (action.stopped) { /* An unsolicited stop acknowledgement is not a stage reply. */
       } else if (s.job.stage === 'saving' || s.job.scenario === 'no_inputs') {
         const hasDraft=['success','draft','save_error'].includes(s.job.scenario);
-        s.attempts.push({...s.job, result: s.job.scenario, draft:hasDraft?s.job.input+'\nReading copy · synthetic / Копия для чтения · симуляция':null, saved:s.job.scenario==='success'}); s.job = null; outcome = 'finished';
+        s.attempts.push({...s.job, result: s.job.scenario, draft:hasDraft?s.job.input+'\nReading copy, synthetic / Копия для чтения, симуляция':null, saved:s.job.scenario==='success'}); s.job = null; outcome = 'finished';
       } else s.job.stage = stages[stages.indexOf(s.job.stage) + 1];
     }
     if (action.type === 'dismiss' && !s.dismissed.includes(action.id)) s.dismissed.push(action.id);

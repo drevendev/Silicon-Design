@@ -7,6 +7,8 @@ description: Implement or refine website and application interfaces within their
 
 Inspect revision/UI, DESIGN.md, content/components, accepted changes and supplied arrangement/capacity/growth. Separate requirements from speculation; preserve scope/brand and explicit brief/DESIGN.md owner preferences across shared branding, navigation, content and pseudo-elements. Local fixes need one direction.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+
 ## Compose the work
 
 Before composing, find and visually inspect comparable category/task UI; prefer first-party. A page without that screen does not count: replace it or disclose the gap before using product evidence. Distinguish shipped/promotion/concept/unknown provenance. Reuse inspected material for local fixes; transfer grouping/density/action relationships, not skins/capabilities.

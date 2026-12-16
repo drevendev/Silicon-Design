@@ -7,6 +7,8 @@ description: Establish or change a product's visual direction. Use for new ident
 
 Respect scope, brand and useful decisions. Carry explicit brief/DESIGN.md owner preferences into the chosen hierarchy, shared treatments and acceptance context; distinguish them from standards. A local fix needs one direction.
 
+In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
 ## Choose the work
 
 Inspect revision, content/assets/components, accepted changes and capacity/growth. Identify person/task/environment/intended feeling; separate requirements/plans/speculation. Ask only about consequential gaps.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightjar / The last crossing</title>
+  <link rel="stylesheet" href="decisions.css">
+  <link rel="stylesheet" href="harbour.css">
+  <script src="harbour.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <a href="quay.html">Trading quay</a>
+  <nav><a href="harbour.html">English</a><a href="?lang=ru" lang="ru">Русский</a></nav>
+</header>
+<main>
+  <div class="line">
+    <select id="scenario"></select>
+    <button id="restart"></button>
+  </div>
+  <div id="landscape">
+    <svg viewBox="0 0 760 208" role="img" aria-labelledby="scene-name">
+      <title id="scene-name">A red-sailed packet boat between the light and the headland</title>
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#375367"/><stop offset="1" stop-color="#ffbf89"/></linearGradient>
+        <linearGradient id="tide" x2=".12" y2="1"><stop stop-color="#427b82"/><stop offset="1" stop-color="#0e303e"/></linearGradient>
+      </defs>
+      <rect width="760" height="152" fill="url(#sky)"/>
+      <circle cx="451" cy="93" r="52" fill="#ffdf98"/>
+      <path d="M0 80L90 96 125 86 234 124 302 115 412 148H0M760 75L670 111 613 98 502 146H760" fill="#775f62"/>
+      <path d="M0 107Q78 91 166 130L208 125 339 151H0M760 96L683 128 632 120 548 148H760" fill="#314554"/>
+      <rect y="145" width="760" height="63" fill="url(#tide)"/>
+      <path d="M0 118L50 120 111 140 196 146 218 168H0M760 100L690 134 601 149 568 155H760" fill="#142e3a"/>
+      <path d="M98 133L106 58H121L130 139Z" fill="#ffdea6"/>
+      <path d="M115 58H121L130 139 118 136Z" fill="#b46b52"/>
+      <path d="M100 58H127V64H100ZM100 45L113 35 127 45Z" fill="#162938"/>
+      <path d="M106 47H121V57H106Z" fill="#fff6bb"/>
+      <path d="M120 47L323 54 120 57Z" fill="#ffedac" opacity=".42"/>
+      <path d="M403 151H480M441 158H505M389 162H455M414 168H478M425 178H462M432 185H451" stroke="#f6c784" stroke-width="3"/>
+      <g id="packet">
+        <path d="M379 145V32L394 39 379 42" stroke="#21333a" stroke-width="4" fill="#ffda91"/>
+        <path d="M372 47Q331 105 297 133L372 126Z" fill="#ffedc1"/>
+        <path d="M385 51Q425 77 441 133Q414 123 385 124Z" fill="#ad3b29"/>
+        <path d="M287 140Q375 148 456 135L435 156H310Z" fill="#142532"/>
+        <path d="M307 149H426" stroke="#e3874d" stroke-width="3"/>
+      </g>
+      <path d="M251 44q11-6 15 1 4-9 14-10M286 61q8-5 12 0 3-7 11-7" fill="none" stroke="#243443" stroke-width="2"/>
+      <path d="M49 185H150M113 194H201M178 178H254M312 164H373M538 188H620M622 167H714" stroke="#8eb8ac" stroke-width="2"/>
+    </svg>
+    <h1 id="port"></h1>
+  </div>
+  <div class="line" id="objective"><strong id="due"></strong><strong id="stock"></strong></div>
+  <section id="play">
+    <div id="rates"></div>
+    <p id="benefit"></p>
+    <div class="choices">
+      <button id="sail"></button>
+      <button id="repair"></button>
+    </div>
+    <div class="sources">
+      <span id="mill"></span><span id="helper"></span><span id="reserve"></span>
+    </div>
+    <div class="line" id="command">
+      <button class="primary" id="work"></button><button id="skip"></button>
+    </div>
+    <p id="cost"></p>
+    <p id="risk"></p>
+    <section id="report" hidden>
+      <h2 tabindex="-1" id="report-title"></h2>
+      <p role="status" id="result"></p>
+      <div id="offers"></div>
+      <p class="muted" id="hint"></p>
+    </section>
+  </section>
+  <section id="receipt" hidden>
+    <h2 tabindex="-1" id="arrival"></h2>
+    <p id="paid"></p>
+    <p id="change"></p>
+    <p id="next"></p>
+    <button id="again"></button>
+  </section>
+  <p class="muted" id="scope"></p>
+</main>
+<dialog id="reader" aria-labelledby="name">
+  <h2 id="name"></h2>
+  <p id="condition"></p>
+  <button id="more"></button>
+  <button id="back"></button>
+</dialog>
+<dialog id="rule" aria-labelledby="rule-title">
+  <h2 id="rule-title"></h2><p id="rule-copy"></p><button id="return"></button>
+</dialog>
+</body>
+</html>

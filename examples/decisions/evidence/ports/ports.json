@@ -1,0 +1,106 @@
+{
+  "chromium": "151.0.7922.34",
+  "height": 844,
+  "checks": [
+    {
+      "width": 1100,
+      "dock": "two results, mid-effect reload, reduced motion, preview, switch, close, reload, take and skip"
+    },
+    {
+      "width": 320,
+      "dock": "two results, mid-effect reload, reduced motion, preview, switch, close, reload, take and skip"
+    },
+    {
+      "width": 1100,
+      "lang": "en",
+      "lot": "A17",
+      "buyHeight": 48,
+      "neighbourHeight": 48,
+      "faceHeight": 34.375,
+      "nameLines": [
+        1,
+        1
+      ],
+      "purchases": 3,
+      "expiryOrders": 4,
+      "focusOrigins": [
+        "inside",
+        "outside"
+      ]
+    },
+    {
+      "width": 1100,
+      "lang": "en",
+      "crossing": "normal, skip, reduced, reload, nested reader, 2/1/0, shortfall, closed, final"
+    },
+    {
+      "width": 320,
+      "lang": "ru",
+      "lot": "A17",
+      "buyHeight": 48,
+      "neighbourHeight": 57.5625,
+      "faceHeight": 34.375,
+      "nameLines": [
+        3,
+        3
+      ],
+      "purchases": 3,
+      "expiryOrders": 4,
+      "focusOrigins": [
+        "inside",
+        "outside"
+      ]
+    },
+    {
+      "width": 320,
+      "lang": "ru",
+      "crossing": "normal, skip, reduced, reload, nested reader, 2/1/0, shortfall, closed, final"
+    },
+    {
+      "width": 1100,
+      "lang": "ru",
+      "lot": "A17",
+      "buyHeight": 48,
+      "neighbourHeight": 48,
+      "faceHeight": 34.375,
+      "nameLines": [
+        2,
+        2
+      ],
+      "purchases": 3,
+      "expiryOrders": 4,
+      "focusOrigins": [
+        "inside",
+        "outside"
+      ]
+    },
+    {
+      "width": 1100,
+      "lang": "ru",
+      "crossing": "normal, skip, reduced, reload, nested reader, 2/1/0, shortfall, closed, final"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "lot": "A17",
+      "buyHeight": 48,
+      "neighbourHeight": 48,
+      "faceHeight": 34.375,
+      "nameLines": [
+        1,
+        1
+      ],
+      "purchases": 3,
+      "expiryOrders": 4,
+      "focusOrigins": [
+        "inside",
+        "outside"
+      ]
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "crossing": "normal, skip, reduced, reload, nested reader, 2/1/0, shortfall, closed, final"
+    }
+  ]
+}

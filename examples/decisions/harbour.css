@@ -1,0 +1,38 @@
+main { max-width:810px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.line, .choices, .sources { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; justify-content:space-between }
+#landscape { display:flex; align-items:center; gap:1rem; margin-top:1rem }
+#landscape:not(.compact) { display:block }
+#landscape svg { display:block; width:100%; border-radius:.4rem }
+#landscape.compact svg { width:32% }
+#landscape.compact h1 { font-size:clamp(1.25rem,4vw,2rem) }
+#landscape.arrived svg { transform:scaleX(-1) }
+#objective { position:sticky; top:0; z-index:1; padding-block:.7rem; background:var(--deep); border-block:1px solid var(--line); color:var(--gold); font-size:1.13rem }
+.choices button:disabled { opacity:1; color:var(--muted); background:transparent }
+#rates { margin-top:.75rem }
+#benefit { color:var(--good) }
+.choices button { flex:1 1 12rem }
+.sources { margin:1rem 0; justify-content:flex-start }
+.sources span { padding:.35rem .5rem; border:1px solid var(--line); border-radius:.25rem }
+.sources span.paid { border-bottom:3px double var(--gold); padding-bottom:calc(.35rem - 2px) }
+#command { justify-content:flex-start }
+#skip:disabled { visibility:hidden }
+#work.last::before { content:"!"; display:inline-block; padding:0 .45rem; border:2px solid; margin-inline-end:.6rem }
+#risk { color:var(--bad); font-weight:bold }
+#cost, #risk { margin:.5rem 0 }
+#report, #receipt { margin-top:1rem; border-top:1px solid var(--line); padding-top:1rem }
+#offers[hidden] { display:none }
+#offers { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.65rem }
+#offers button { text-align:left; border:2px solid var(--line) }
+#offers strong { display:block; color:var(--gold) }
+#offers [aria-pressed=true] { border:2px solid var(--gold) }
+#offers strong::before { content:"✓ "; visibility:hidden }
+#offers [aria-pressed=true] strong::before { visibility:visible }
+#scope { margin-top:2rem }
+button, h2 { scroll-margin-block:6rem 1rem }
+h2:focus { outline:2px solid var(--focus); outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) {
+  .reveal #mill, .reveal #helper { animation:light .42s ease-in-out }
+  .reveal #helper { animation-delay:.16s }
+  .reveal #result { animation:light .42s .58s ease-in-out }
+}
+@keyframes light { 50% { box-shadow:0 0 0 3px var(--gold), 0 0 20px #efd18d66 } }

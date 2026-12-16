@@ -60,7 +60,7 @@
     var ready = jobs.filter(function (entry) { return entry.status === 'ready' || entry.status === 'address'; }).length;
     byId('handover-count').textContent = completed.length;
     byId('ready-queue').textContent = ready ? ready + (ready === 1 ? ' repair needs' : ' repairs need') + ' a handover. One is waiting for a part.' : 'All ready jobs handed over. The radio still needs its switch and final test.';
-    byId('handover-entries').innerHTML = completed.length ? completed.map(function (entry) { return '<button class="handover-row" data-record="' + entry.id + '"><span>0' + entry.id + '</span><strong>' + entry.title + '</strong><span>' + (entry.id === 17 ? 'Delivery · 18a High Street' : 'Collected · belt replaced') + '</span><span>Open record →</span></button>'; }).join('') : '<p class="handover-empty">No handovers yet. Repairs appear here after you release or collect them. The work bench is ready when you are.</p>';
+    byId('handover-entries').innerHTML = completed.length ? completed.map(function (entry) { return '<button class="handover-row" data-record="' + entry.id + '"><span>0' + entry.id + '</span><strong>' + entry.title + '</strong><span>' + (entry.id === 17 ? 'Delivery to 18a High Street' : 'Collected after belt repair') + '</span><span>Open record →</span></button>'; }).join('') : '<p class="handover-empty">No handovers yet. Repairs appear here after you release or collect them. The work bench is ready when you are.</p>';
     byId('open-jobs').textContent = jobs.filter(function (entry) { return entry.status !== 'done'; }).length;
     document.querySelectorAll('[data-job]').forEach(function (button) {
       var entry = jobs.find(function (record) { return record.id === Number(button.dataset.job); });
@@ -107,8 +107,8 @@
 
   var game = model.createGame();
   function renderGame() {
-    byId('journal-made').textContent = game.phase === 'unmade' ? 'Not made yet · costs 6 timber and 2 resin' : 'Made · 6 timber and 2 resin used';
-    byId('journal-hung').textContent = game.phase === 'lit' ? 'Hung by the bridge · no extra materials used' : 'Not hung yet · hanging uses no extra materials';
+    byId('journal-made').textContent = game.phase === 'unmade' ? 'Making it costs 6 timber and 2 resin' : 'Made with 6 timber and 2 resin';
+    byId('journal-hung').textContent = game.phase === 'lit' ? 'Hung by the bridge for free' : 'Hanging it costs nothing';
     byId('journal-progress').textContent = game.phase === 'unmade' ? 'The hook is empty. The materials are on your bench.' : game.phase === 'crafted' ? 'A lantern is ready for the bridge. You can close this book and hang it when you are ready.' : 'Your lantern is hanging from the iron hook. A small pool of light catches the path below.';
     byId('timber').textContent = game.timber;
     byId('resin').textContent = game.resin;
@@ -123,7 +123,7 @@
       byId('recipe-copy').textContent = 'Six pieces of timber. Two drops of resin. Enough to make the dark a little smaller.';
       byId('craft-button').innerHTML = 'Make the lantern <span aria-hidden="true">↗</span>';
       byId('craft-status').textContent = 'The materials are here. Let’s make something useful.';
-      byId('game-location').textContent = 'The workshop · blue hour';
+      byId('game-location').textContent = 'Blue hour in the workshop';
       byId('world-caption').textContent = 'There is still a way home. It just needs a light.';
       byId('bridge-marker-text').textContent = 'A little light would help.';
     } else if (game.phase === 'crafted') {
@@ -135,9 +135,9 @@
     } else {
       byId('recipe-title').textContent = 'A little less dark.';
       byId('recipe-copy').textContent = 'Your lantern is by the bridge now. The stones are easier to see. Someone will be glad of that.';
-      byId('craft-button').textContent = 'Lantern placed · path open';
+      byId('craft-button').textContent = 'Lantern lights the path';
       byId('craft-status').textContent = '2 timber and 1 resin remain. This bridge already has its lantern. Begin again to replay the scene.';
-      byId('game-location').textContent = 'The footbridge · a way home';
+      byId('game-location').textContent = 'The footbridge home';
       byId('world-caption').textContent = 'A light for the next person who comes this way.';
       byId('bridge-marker-text').textContent = 'The way is lit.';
     }
