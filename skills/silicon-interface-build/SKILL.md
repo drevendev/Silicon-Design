@@ -31,4 +31,4 @@ Extend/remap colours coherently within scope. Trace text/icon SVG fill/stroke/cu
 
 Check capacity, minimum width/long translations, themes, growth/live values, actual zoom and reduced motion; recheck consumers. Before delivery compare same-state original/result for noise, hierarchy and action clarity when available; otherwise inspect the result and disclose the missing baseline. Correct within budget; record removals/justified retentions. Report task-relevant shared defects outside edit scope. Separate technical coverage, unresolved craft and owner acceptance; source checks prove neither rendering/input nor compliance/audience effects.
 
-Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/66bf0cd53ec35b749c7f9ec4e8fa29e4184d4c3c/checklists/design-review.md).
+Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/checklists/design-review.md).
