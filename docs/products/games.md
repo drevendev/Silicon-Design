@@ -70,6 +70,47 @@ With **Empty hold**, the last shift starts at 6. This is the last chance to affo
 
 Inspect a fitting, open its terms and return to the same selection, scroll and visible caller. Check the result heading below sticky chrome and the bottom of the first target after automatic scrolling. Settle early with Storm glass. Trace the payment and spent visit to lantern L2 and the spare S9 received and used before placement. S3 remains aboard. Compare the illustrated next objective with **Final port**, which ends the voyage. Keep opening, settled turn and completion at the same scale, plus one motion observation. Record clipped regions by exact state, locale and viewport.
 
+## Edit a party between waves
+
+In **Kite Choir**, a fictional game, you steer a string of singing kites between storm towers. These staged examples give the reviewer an answer key. Ask for a prediction before revealing it. Use only the questions that fit the game's rules.
+
+### Who gains and who loses?
+
+Move Finch from the nose to the middle and keep it selected. Finch extends the range of every kite behind it by one tile. Its firing arc depends on its slot. Gull shields the kite immediately ahead. Which kite has just lost range? Where will Finch fire first?
+
+| From nose to tail | Finch fires | Extra range | Gull shields |
+| --- | --- | --- | --- |
+| Finch, Lark, Gull | Ahead | Lark and Gull | Lark |
+| Lark, Finch, Gull | Left, then right | Gull | Finch |
+| Lark, Gull, Finch | Astern | Nobody | Lark |
+
+Moving Finch to the middle costs Lark both benefits. The bonus for fielding all three designs stays on. Try Finch at the tail, too. Inspect Lark as well as Finch and Gull. Show names or an unambiguous link at each end, including an explicit empty result. Repeat by drag, move buttons and Undo at phone width. Keep selection on the same kite through each move. Close help and check that the effect and launch action remain easy to find.
+
+Compare the first shot on a straight stretch with one just after a turn. Left follows the line of flight. From the middle, Finch fires west when flying north and north when flying east. Label separate runs and record the prediction and observed path independently.
+
+### What does another copy buy?
+
+Suppose two different **Dart** designs unlock a crosswind bonus. Finch and Swift are Darts. Lark and Gull belong to other classes. Keep them in flight. Before each choice ask which kite gets stronger, how many of the four slots the Finches will occupy and whether crosswind will unlock.
+
+| Copies taken | Finches in flight | Slots | Distinct Darts |
+| --- | --- | --- | --- |
+| 1 | F1 rank I | 1 | 1 |
+| 2 | F1 rank II | 1 | 1 |
+| 3 | F1 rank II and F3 rank I | 2 | 1 |
+| 4 | F1 rank III | 1 | 1 |
+
+At two copies, compare **Take Finch** with **Take Swift**. Both fill the fourth slot. Only Swift unlocks crosswind. Show the unchanged count beside Finch's offer and leave the full rank rule in Inspect.
+
+Take Finch. Give F1 a brass reel and F3 a silk tail, then move F3 ahead of F1. Here merges resolve before checking capacity. The fourth copy combines with F3, then the two rank II kites merge. The veteran F1 keeps its reel and the spare tail goes to reserve. Locate F1 by identity after the gap closes. Check both items and the next offer pool. Rank III is the cap here, so further Finch upgrades should disappear.
+
+### Who actually flew?
+
+Freeze the wave report at settlement. In wave one, **Finch I** flew first and dealt 12 damage. **Lark I** flew second, dealt 0 damage and restored one heart. **Gull I** flew third, dealt 0 damage and blocked one hit. The party finished at four of five hearts. Camp restored the last heart. Repeat with a full party and show that camp restored zero.
+
+Upgrade Finch and move it to the back. Its summary can now read **Wave 1 — first, rank I, 12 damage** and **Next wave — third, rank II**. Undo the move and change the reward to Swift instead. Swift joins next wave and has no result for wave one. Label any fallback total as the party's. Keep Lark's zero, Gull's block and camp recovery in their own units.
+
+At phone width, try a drag and the move buttons. After each edit and Undo, open the full report, check the original slots, ranks and numbers, then dismiss it back to the same selection without launching. Can the short summary answer who flew and who will fly next on its own?
+
 ## Input, motion and audio
 
 For substantial expressive work, choose useful object entrance, hover/focus on every affected skin, feedback for committed actions and a suitable outcome accent. These are craft decisions, not an animation quota for each game. Animate artwork within stationary native targets. Review resting and interacting states with repeated edge clicks, including long text and changed action-panel layout. Popups must protect the actual command in fixed, sticky and in-flow modes, not merely stay inside the viewport. Inspect returns to the selected physical copy's mounted caller with choice, reading position and focus.
@@ -89,6 +130,27 @@ In the crossing, watch W4 and H1 light in sequence before the signed breakdown. 
 In Dry dock, interrupt the reveal with reload. Glass G2 at B2 and Wick W4 at C2 each pay +1, then become Lamp L7. At the left edge, three reeds at A1–A3 pay +3 together and rank up to Reed II R8. Both results first contribute on turn 5. Ask which inputs formed each output and who already paid. Check centre and edge labels after the glow ends. Repeat with motion reduced and sound off. The durable turn record and next decision must survive without another payout or reroll. A same-object upgrade has a different history.
 
 For an upgrade chain, write the rule changed, the change visible on the currently playable object and the next beat that demonstrates it. For example, a courier lantern's first lens expands its usable signal and adds a fixed ring to the existing lens. Its next flash reaches the far post, even with audio off and reduced motion. Reload shows the earned lens without replaying the purchase. If the fully upgraded object leads into a finale, let the player use it before a deliberate start and keep the result and replay reachable on a short screen. Ask a player what they noticed when that study is in scope.
+
+### Which kite just played?
+
+In the staged [Kite Choir](#edit-a-party-between-waves) example, the towers already chime. Listen to a passage, audition Swift's low bowed glass and return to the mix. After recruiting Swift, wait through a rest. Its ribbon should light only during its phrase, even if it fires earlier. Replay the part from the lineup without spending a reward. A ribbon that pulses on every beat gives the wrong answer.
+
+Compare that solo with **Harbour echo**, which changes the whole mix. Switch previews and cancel mid-phrase. Check that the cue clears, the old mix returns and the choice, party and next reward stay intact. Try a sparse and a crowded formation, then reduced motion and music off. Respect mute during auditions. Keep the crosswind bonus, selection and next action legible in silence. Record playback separately from a listener's answer to “What joined, and who played it?”
+
+## Read danger in real time
+
+In a staged Kite Choir encounter, a squall travels diagonally to a wall, then follows it. A straight warning that ends at the edge hides the most dangerous part of the route. Draw the full swept lane from the same path and width used for contact. A separate shrinking fuse can show time to release.
+
+| Pause the replay | Review question |
+| --- | --- |
+| Warning begins | Can an observer trace a safe route for the entire string before seeing the hit? |
+| Just before release | Has the fuse shortened while the full danger boundary and direction remain readable? |
+| Impact | Where did contact occur? Try clearing the bend with the nose while the tail still crosses the lane. |
+| Recovery | When is it safe to close in? Here the tower opens only after a second pass. |
+
+Repeat with a marked area clipped by a corner and a gap in a ring of projectiles. Check the width and timing of the gap against the trailing kites. In the finale the squall moves faster but still turns along the wall. Ask which earlier lesson applies and what changed. Give any genuinely new turn a readable first exposure. Replay the entrance and phase break muted with reduced motion. Check that the field, direction and full warning are visible again in time to steer before damage resumes.
+
+For the same fictional game, follow [the promise on the store tile](../character.md#from-tile-to-first-turn) and [the final lineup](../character.md#which-run-earned-this-ending).
 
 ## Review in play
 

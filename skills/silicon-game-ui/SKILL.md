@@ -23,6 +23,8 @@ Entry/resume needs deliberate scene/type and a clear returning-run object when a
 
 Keep the objective readable from opening through settlement. Put a last action's actual lost alternative and simultaneous risk by its control. On hover, focus or safe touch inspection, identify eligible physical partners and placement conditions from allowed hints. Preview preserves selection, resources, knowledge and randomness.
 
+After a reorder, who gains or loses support and where will attacks land? Distinguish copies, slots and unique contributors through upgrades. Track equipment.
+
 ## Material and feedback
 
 Use available cleared art deliberately; identify the object carrying a screen's identity and verify imported files actually exist and render. Disclose missing material instead of claiming a CSS fallback completed the pass. Inspect scene/object/control edges, light, perspective, glyph bounds and SVG fill/stroke/currentColor on actual surfaces; swatches cannot pass dark-on-dark symbols. Preserve semantic status colours plus other cues. Compact interactive glyphs need usable targets without automatically gaining large visible frames. Include secondary settings in the product kit.
@@ -31,7 +33,13 @@ For affected expressive work, consider offered-object entrance, card/button hove
 
 Trace signed gains to recorded copies, triggers, caps, repeats and fees. Separate gain from total. Anchor simultaneous changes to inputs and distinguish replacement from rank. Preserve who paid, what changed and when new results qualify through skip, silence, reduced motion and reload.
 
+Keep past participants, ranks and positions intact in reports during lineup edits. Distinguish zero from absence. Credit the actual lineup and earned results in the ending.
+
 For progression, show the changed rule on the currently playable object and give the player a beat to use it. Expose earned changes after reload and keep the completed object playable before any player-started finale.
+
+When choices change the music, can listeners replay a part and identify its performer after a rest? Respect mute and cancel previews without spending the choice.
+
+For returning attacks, check danger boundaries against actual paths at edges, separately from release timing. Can the whole party escape after a phase change without sound or shake?
 
 ## Preserve truth and verify
 
@@ -45,4 +53,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/bbd4185fc571f18156b53f37b0086b0203725c6b/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/ad2f77e990b7a20c162e95d3c98d2147e98a92f9/docs/products/games.md).
