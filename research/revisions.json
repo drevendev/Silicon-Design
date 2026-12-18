@@ -458,6 +458,15 @@
       "record": "research/release-2026-12-16.md",
       "source_manifest": "research/release-2026-12-16.issues.json",
       "scope": "Public issue reports and comments, original fictional browser exercises and copy checks. No fresh user or model trial."
+    },
+    "party_release_implementation": {
+      "base_revision": "9210eea3fb425a9128018a64057ebe5ba9045a59",
+      "reviewed_at": "2026-12-18",
+      "release": "2026.12.18.1",
+      "issues": [71, 72, 73, 74, 75, 76, 77],
+      "record": "research/release-2026-12-18.md",
+      "source_manifest": "research/release-2026-12-18.issues.json",
+      "scope": "Seven written review exercises informed by public issue reports. All worked results are staged. No game session, listener test or product trial."
     }
   }
 ]

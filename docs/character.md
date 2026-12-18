@@ -29,6 +29,14 @@ A reference set made entirely of popular SaaS homepages tends to reproduce their
 
 Select a recognizable idea and carry it through the requested surfaces: the primary task, difficult state and completion when those are present. For a static frame, demonstrate it in that frame; do not invent workflows or features to fill the exercise. It can be typographic, spatial, illustrative, verbal or behavioral. Repetition should communicate a consistent idea, with variation appropriate to the moment. A logo repeated in every corner is not enough.
 
+### From tile to first turn
+
+What would someone expect to steer? In [Kite Choir](products/games.md#edit-a-party-between-waves), a fictional game, try two illustrated tiles with the same title. **A** shows a single kite face with a singing mouth. **B** shows three linked silhouettes bending around a storm tower. A gives the face more room. B might better suggest steering the whole string. Treat both readings as predictions.
+
+Place each among the same neighbours at actual desktop and phone listing sizes, using the same crop and slot. Then show them together and swap their positions. Before opening the page, ask a fresh viewer to name the title, sketch the shape and describe the activity. On the page, ask what they recognize and what they expect to do next.
+
+The banner repeats the bent string and reveals a narrow gate. In the first playable frame, the player must turn early enough to get the tail through. Compare that action with the prediction. Label illustrations and gameplay captures separately. Inspect the banner crop, page controls and embedded game for anything hiding the connecting line or the gate. Record title legibility, recognition and expectation separately. Preference needs its own question and conversion needs store data.
+
 ## Compose intensity and rhythm
 
 Choose how assertively the product greets people, how much its composition varies, and how much motion helps the experience. Describe those choices in words tied to the task. A quiet editor can have a strong identity. Expressiveness does not require maximal size, saturation or animation.
@@ -62,6 +70,19 @@ Treat first use, routine use and returning after an absence separately. Help sho
 A moment worth remembering might be the way a game-world object changes after crafting, a characteristic transition that explains where a saved item went, or a completion message whose words belong to this product. It need not be an animated gimmick.
 
 Check the cost: attention, time, motion sensitivity, asset weight, repetition and loss of clarity. Keep an alternative for necessary feedback without motion or sound. Never obstruct a task, manufacture urgency, or guilt someone into returning in the name of attachment.
+
+### Which run earned this ending?
+
+Compare two staged **Kite Choir** endings. Bring the survivors on stage in flight order with their earned fittings. Before showing the numbers, ask which flight this was and what gave it away.
+
+| Flight | Surviving cast in order | Enemies defeated over the run | Final battle |
+| --- | --- | --- | --- |
+| A | Finch III with its brass reel, Gull, Lark, Swift | 42 | Finch and Gull tie at 8 damage each. Lark deals 0 and Swift deals 3. No blocks. |
+| B | Gull with a split tail | 29 | Gull deals 11 damage and blocks 2 hits. |
+
+Check each credit against the report for the named period. In A, share the damage credit and omit the defensive spotlight. In B, let Gull own both results. Keep the two units visible. At phone width, compare this game's smallest and largest casts of one and four. Can someone identify the featured kite with sound off and motion reduced?
+
+Pause the credits, open the report and return. Skip, then replay. Keep the result and **New flight** reachable. Compare the saved lineup, totals and rewards before and after replay. Only a deliberate new start should begin another run.
 
 ## Run two different reviews
 

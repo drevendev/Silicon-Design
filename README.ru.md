@@ -31,6 +31,6 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.16.1.** На [причале](examples/decisions/quay.html?lang=ru) можно проверить повторные покупки и уход двух продавцов. В [гавани](examples/decisions/harbour.html?lang=ru) видно, чем придётся пожертвовать ради последнего хода. В [доке](examples/decisions/drydock.html) можно проследить два одновременных объединения. Добавили проверку разделителей в интерфейсе для всех языков.
+**Версия 2026.12.18.1.** Семь упражнений на примере вымышленной игры *Kite Choir* ведут от [обложки в каталоге](docs/character.md#from-tile-to-first-turn) до [финальных титров](docs/character.md#which-run-earned-this-ending). В [руководстве по играм](docs/products/games.md#edit-a-party-between-waves) разбираем, кто получит бонус после перестановки, что даст ещё одна копия и как сохранить результаты прошлой волны при смене состава. В скилле `silicon-game-ui` появились вопросы о музыке и предупреждениях перед атакой.
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.16.1) &nbsp; [Статус задач](research/release-2026-12-16.md) &nbsp; [Предыдущий релиз](research/release-2026-11-29.md).
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.18.1) &nbsp; [Статус задач](research/release-2026-12-18.md) &nbsp; [Предыдущий релиз](research/release-2026-12-16.md).

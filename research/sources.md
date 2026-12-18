@@ -118,3 +118,9 @@ Public issue reports [#57](https://github.com/drevendev/Silicon-Design/issues/57
 ## 16 December 2026
 
 The [issue inventory](release-2026-12-16.issues.json) and [release record](release-2026-12-16.md) trace the changes to public reports #62–#69 and the two-action comment on #31. The reports describe trade geometry, generated copy, board attribution, opportunity cost, simultaneous changes, short-loop review, partner cues and objective continuity. We translated the failure cases into original fictional data, SVG illustrations and checks. No external game code, art or raw votes were used. The #67 observations concern one owner's bracket and supply review questions for a future trial.
+
+## 18 December 2026
+
+The [seven issue reports](release-2026-12-18.md#included) describe decisions in Rogue Snake. We used the author's accounts of formation, upgrades, music, wave history, danger, credits and store presentation. The [inventory](release-2026-12-18.issues.json) records the URLs and update times of these mutable sources. We did not independently play or assess the game.
+
+Kite Choir is an original written exercise. Its kites, rules, figures and artwork descriptions illustrate the review questions. No game assets, audio, code, player responses or store metrics were imported.
