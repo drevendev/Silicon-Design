@@ -84,6 +84,28 @@ Check each credit against the report for the named period. In A, share the damag
 
 Pause the credits, open the report and return. Skip, then replay. Keep the result and **New flight** reachable. Compare the saved lineup, totals and rewards before and after replay. Only a deliberate new start should begin another run.
 
+### Which windows did you light?
+
+In the fictional [Glass Post](products/games.md#run-a-night-delivery-shift), the title shows a canal on festival night. On the way home, let the same boat pass the street the player actually lit. Hold the last view before showing the score. Can two shifts with the same crew and eight deliveries leave different memories?
+
+For these staged runs use a four-seat boat and eleven houses with four windows each. Deliver in street order. Each pane lights the next window. A full load also lights the roof lantern of the house that receives the boat's last pane.
+
+| Loads in order | Windows at the first two houses | Roof lanterns |
+| --- | --- | --- |
+| 4, 4 | Four at each | Both lit |
+| 4, 2, 2 | Four at each | Only the first lit |
+| 3, 4, 1 | Four at each | Only the second lit |
+
+In the third run, stop after the second boat. One pane finishes the blue house and three go to the striped house. Follow the last three across the gap. The striped roof lights while one window below it is still dark. The final single delivery fills that window. Compare its short chime with the full boat's answering chord. Mute both and check that the destination and bonus remain legible.
+
+Show all eleven facades in one wide row, then six above five in portrait. Move from house six to seven across the row break. If the active house also appears enlarged, repeat its distinctive eaves and mark its position in the street. Ask someone to match the close-up and count the houses. A count of twelve would expose a misleading duplicate.
+
+Try three static returns with motion reduced. Ten full boats and a load of three leave **one dark window**. A final single pane completes the street with **one dark roof**. Eleven full boats light **every roof**. Keep the missing light visible even if the return trip is skipped.
+
+Reconcile each window and lantern with the trip log. For the near miss, show 43 deliveries, ten lit roofs and one empty seat. Let the last pane reach the rack just after the boat leaves, with two more orders still unopened. Can someone tell which work still needs packing and which parcel missed the boat? Skip to the report, restart and check that the new shift starts dark.
+
+Record that accounting separately from character. Before revealing the totals, ask which part of the street stayed with the player and what they would do differently tomorrow.
+
 ## Run two different reviews
 
 **Usefulness review:** can the intended person understand and complete the task, read the information, operate the controls and recover from failure? Record direct checks and limits.

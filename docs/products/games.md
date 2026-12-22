@@ -70,6 +70,78 @@ With **Empty hold**, the last shift starts at 6. This is the last chance to affo
 
 Inspect a fitting, open its terms and return to the same selection, scroll and visible caller. Check the result heading below sticky chrome and the bottom of the first target after automatic scrolling. Settle early with Storm glass. Trace the payment and spent visit to lantern L2 and the spare S9 received and used before placement. S3 remains aboard. Compare the illustrated next objective with **Final port**, which ends the voyage. Keep opening, settled turn and completion at the same scale, plus one motion observation. Record clipped regions by exact state, locale and viewport.
 
+## Run a night delivery shift
+
+In **Glass Post**, a fictional game, you help a glazier pack panes or a pilot ferry them down a canal. Each delivered pane lights one window. A full boat also earns a star to spend and lights a rooftop lantern. These are staged review exercises. Hide the answers until the viewer has made a prediction.
+
+### How many panes exist?
+
+Freeze the workshop before departure. On the rack, a solid parcel with a tie is due to leave. A plain parcel will stay. On the boat, an outline reserves a place and an empty bench is still free. Give the preview a different shape before adding more copy.
+
+| Still | Rack | Boat | Exist | Leaving | Staying |
+| --- | --- | --- | ---: | ---: | ---: |
+| A | `◆ ◆ ◆` | `◇ ◇ ◇ _` | 3 | 3 | 0 |
+| B | `◆ ◆ ◆ ◆` | `◇ ◇ ◇ ◇` | 4 | 4 | 0 |
+| C | `◆ ◆ ◆ ◆ ■ ■` | `◇ ◇ ◇ ◇` | 6 | 4 | 2 |
+| D | `◆ ◆ ◆ ◆ ◆` | `◇ ◇ ◇ ◇ ◇ _` | 5 | 5 | 0 |
+
+In these sketches ◆ marks a tied parcel, ■ a spare, ◇ a reservation and _ an empty seat. C and D use an expanded rack. At phone width cover the counts briefly. In C point to the two parcels that will stay. In D point to the bench for the missing sixth. Restore the exact counts and reconcile them with the scene.
+
+Step through C. Each parcel leaves its rack position as it starts crossing the gap and replaces one outline on arrival. At mid-crossing count each parcel once across rack, air and boat. After departure two remain. The next pane makes three for the next trip. Repeat in grayscale and with reduced motion, including a direct cut. Try the same question at a crafting bench where the recipe shows impressions of ingredients still in the bag.
+
+### Why did the glazier stop?
+
+| At the table | Where to look | What helps now? |
+| --- | --- | --- |
+| Packing, two places free | Hand guides the wrapping tool | Help pack if the boat needs more panes. |
+| One place free | Tool still moving, last space visible | Compare the next finish with departure. |
+| Full rack, orders waiting | Tool down, eyes on the boat | Help the pilot free space. Show time to departure. |
+| Empty order tray, space free | Hand and gaze turn to the tray | Wait for the next order. Show when it comes. Faster wrapping cannot supply it. |
+
+At play size check the hand, tool, gaze and clear space around the cause. Mute sound and reduce motion. On departure or arrival of an order, watch the first wrap start on its own. Verify that it consumes one order and uses one space.
+
+Compare the full-rack response alone with a **proposed** cue on the last free place. With orders waiting, outline the last space if a wrap due in 1.5 seconds will beat departure in 2. Reverse the times and leave the cue off. Reset and help the pilot while the outline is visible. Departure now takes 1 second, so withdraw the cue. Repeat after hiring a helper. Record when the player noticed, what they did and any false alarms separately from correct stopping and restarting. The useful lead time is an open question.
+
+### Can five become six in time?
+
+Five panes are ready for six places. The sixth finishes cooling in 1.5 seconds regardless of help. The departure clock shows 2 seconds left at normal speed. Helping the pilot doubles progress while held. The canal closes at midnight. A departure exactly at midnight counts. Later boats stay at the dock.
+
+Keep **Ready 5/6** and **Leaves in 2 s** by the boat, clear of the empty bench. Near closing, give the forecast its own words and an icon, such as a check beside **6/6 by departure at this pace**. Distinguish **Too late** from **Street complete**. At a glance, what could leave now, what will leave if input stays the same, and which clock sets the limit?
+
+| Time to midnight | Pilot help from now | Leaves after | Delivered | Full boat bonus |
+| --- | --- | ---: | ---: | --- |
+| 3 s | None | 2 s | 6 | Yes |
+| 3 s | Hold | 1 s | 5 | No |
+| 1 s | None | Misses closing | 0 | No |
+| 1 s | Hold | 1 s | 5 | No |
+| 0.9 s | Hold | Misses closing | 0 | No |
+
+Reset with 3 seconds left. Press for 0.25 seconds, then release. The pilot has made half a second of normal progress. The forecast switches from five while held to six on release, with 1.5 seconds left on the departure clock. The boat leaves 1.75 seconds after the press. The rack count stays at five until cooling finishes. Repeat muted at phone width with motion reduced. Compare each forecast with the actual departure under its stated input, then ask what made someone change their mind about waiting.
+
+### When does the guide stop the clock?
+
+Teach the first two trips [inside the shift](../behavioral-contracts.md#teach-an-achievable-action). Keep **Pack** and **Pilot** in place. Pause the shift clock for a decision, then let packing and sailing take game time.
+
+1. Ask for **Pack**. Cancel the opening touch and try an unrelated shortcut. Neither starts work. Pack four panes, then stop at **Pilot**. Leave the game alone, open Settings and return. Check the same time, full rack, visible instruction and focus on **Pilot**. What is waiting for the player?
+2. Send the boat. Keep the four lit windows, roof light and first star. Show the next price of two stars. Ask why another full trip matters. On its return the player has eight lit windows and two stars. Stop the clock and expose all three offers, each with its effect, price and Buy action.
+3. Buy once and pause immediately. Resume with the purchase applied once, no stars left and the changed object visible. Compare the next departures from the same offer state. Then let the player choose a job without a prompt and ask why.
+
+Start each branch with an empty four-place rack, a four-seat boat, plenty of orders and no active help. One worker packs one pane per second. Inspect just before departure at 5 seconds, after the fifth packing tick.
+
+| Spend two stars on | Immediate change | Next departure |
+| --- | --- | --- |
+| Helper | A second worker packs alongside the first | Rack full at 2 seconds. Four leave, none stay. |
+| Longer boat | Two more benches | Four leave with two places empty. The roof stays dark. |
+| Wider rack | Four more rack places | Four leave and one stays for the next trip. |
+
+Hide the purchase caption briefly in muted portrait play. Which purchase changed the scene, what did it affect and what now limits the next trip? Restore the caption and compare.
+
+Try skipping the guide with the first four panes packed, then separately after earning the first star. Keep the work and currency in each case. Play again unguided and find the guide in Settings. Repeat with keyboard, touch, a long translation and reduced motion. Check that the prompt leaves the load visible and every requested action reachable.
+
+**Who has help?** Tap Pack to select it. Press the pilot shortcut briefly, then try a hold. A check stays on Pack while the pilot receives help. Release to return help to the glazier. Tap Pack again to stop helping. The press still gets a response. Select Pack again, interrupt a hold with pause or focus loss and return by keyboard. The override should clear and the glazier should regain help. Follow the focus ring, press feedback, saved selection and active worker through the next cycle. With motion and sound off, keep the worker cue clear of the last rack space and seat.
+
+Follow the boat home and [read the street before the score](../character.md#which-windows-did-you-light).
+
 ## Edit a party between waves
 
 In **Kite Choir**, a fictional game, you steer a string of singing kites between storm towers. These staged examples give the reviewer an answer key. Ask for a prediction before revealing it. Use only the questions that fit the game's rules.

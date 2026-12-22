@@ -124,3 +124,9 @@ The [issue inventory](release-2026-12-16.issues.json) and [release record](relea
 The [seven issue reports](release-2026-12-18.md#included) describe decisions in Rogue Snake. We used the author's accounts of formation, upgrades, music, wave history, danger, credits and store presentation. The [inventory](release-2026-12-18.issues.json) records the URLs and update times of these mutable sources. We did not independently play or assess the game.
 
 Kite Choir is an original written exercise. Its kites, rules, figures and artwork descriptions illustrate the review questions. No game assets, audio, code, player responses or store metrics were imported.
+
+## 22 December 2026
+
+The [five issue reports](release-2026-12-22.md#included) describe Christmas Stampedeer. The comments on [first purchases](https://github.com/drevendev/Silicon-Design/issues/57#issuecomment-7965583123) and [temporary input](https://github.com/drevendev/Silicon-Design/issues/58#issuecomment-7965585129) extend two earlier reviews. The [inventory](release-2026-12-22.issues.json) records the source URLs and update times.
+
+Glass Post adapts those questions to an original fictional canal. Its timing, scoring and diagrams are staged. The early warning is a proposal. One reported request for earlier notice cannot establish when a cue helps. We used the public reports without importing game assets, code or player responses. We did not play the source game or observe its players.

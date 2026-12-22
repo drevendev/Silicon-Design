@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-22",
+  "base_revision": "9f959a95bfb719ffa3bb3f273e340edb17805385",
+  "open_pull_requests": [],
+  "issues": [
+    {
+      "number": 2,
+      "title": "Run a matched real-product trial of character, difficult states and returning use",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/2",
+      "updated": "2026-11-02T07:41:19Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 8,
+      "title": "Research: 10 new AI-design repositories + 10 articles — why the gallery still feels generic",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/8",
+      "updated": "2026-11-03T07:13:55Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 10,
+      "title": "Close the visual craft gap exposed by the Anti Slop comparison",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/10",
+      "updated": "2026-11-07T12:59:12Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 12,
+      "title": "Repeated-use operator screens: compact by default, and stop spending hierarchy on framing",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/12",
+      "updated": "2026-11-07T13:02:04Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 13,
+      "title": "Status encoding: keep semantic colour, explain every code, show the success state",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/13",
+      "updated": "2026-11-07T13:02:07Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 14,
+      "title": "Add review checks for layout shift, full hit areas, clipping and sticky intersections",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/14",
+      "updated": "2026-11-07T13:02:10Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 15,
+      "title": "Scale exploration to the assignment: alternatives on established-brand work cost a third more without a better result",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/15",
+      "updated": "2026-11-07T13:02:14Z",
+      "comments": 2,
+      "disposition": "open"
+    },
+    {
+      "number": 18,
+      "title": "Charts: put units at the reading point and attach labels to their marks",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/18",
+      "updated": "2026-11-07T13:03:04Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 19,
+      "title": "Finish landing-page type, option grouping and action cues with the actual content",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/19",
+      "updated": "2026-11-07T13:03:08Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 20,
+      "title": "Check small game symbols and selected actions at the intended UI scale",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/20",
+      "updated": "2026-11-07T13:03:13Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 23,
+      "title": "Validate the merged lean skills: runtime cases and matched generation/cost evidence",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/23",
+      "updated": "2026-11-14T07:42:59Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 27,
+      "title": "[Owner critical] Keep palette changes coherent across the whole interface",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/27",
+      "updated": "2026-11-08T17:23:57Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 28,
+      "title": "[Owner critical] Catch dark-on-dark glyphs, inherited icon colours and accidental crops",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/28",
+      "updated": "2026-11-08T17:24:02Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 29,
+      "title": "[Owner critical] Reuse one product UI kit and component contract across requested screens",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/29",
+      "updated": "2026-11-08T17:24:06Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 31,
+      "title": "[Owner critical] Make compact layouts readable: balanced quantities, widths, actions and scrolling",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/31",
+      "updated": "2026-12-15T07:08:00Z",
+      "comments": 2,
+      "disposition": "open"
+    },
+    {
+      "number": 32,
+      "title": "[Owner critical] Carry the current product revision and supplied content-growth constraints into redesign briefs",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/32",
+      "updated": "2026-11-14T07:42:55Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 33,
+      "title": "[Fix before retest] Rebuild the evaluation around shared product design and permitted structural work",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/33",
+      "updated": "2026-11-08T17:24:25Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 35,
+      "title": "[Owner critical] Inspect task/genre references and determine screen capacity before composing",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/35",
+      "updated": "2026-11-14T07:42:47Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 37,
+      "title": "[Owner v6 evidence] Game UI: remove redundant labels, prioritise shelf goods and separate quality from passing QA",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/37",
+      "updated": "2026-11-14T17:39:08Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 44,
+      "title": "[P2] Add positive, negative and cross-skill activation cases for Claude and Codex",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/44",
+      "updated": "2026-11-14T18:41:25Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 47,
+      "title": "[Owner · Scriptorium] Fix the rejected visual outcome across home, metric guide and author voice",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/47",
+      "updated": "2026-11-15T08:11:10Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 48,
+      "title": "[Owner · Scriptorium] Respect rejection of decorative diagonal arrows on links",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/48",
+      "updated": "2026-11-15T08:11:37Z",
+      "comments": 0,
+      "disposition": "open"
+    },
+    {
+      "number": 57,
+      "title": "Show how each upgrade changes the playable object, from the first purchase through the ending",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/57",
+      "updated": "2026-12-22T19:57:39Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 58,
+      "title": "Review the main game action across touch feedback and loss of keyboard focus",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/58",
+      "updated": "2026-12-22T19:57:43Z",
+      "comments": 1,
+      "disposition": "open"
+    },
+    {
+      "number": 79,
+      "title": "Game UI — show the next load without making four parcels look like eight",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/79",
+      "updated": "2026-12-22T19:56:42Z",
+      "comments": 0,
+      "disposition": "included"
+    },
+    {
+      "number": 80,
+      "title": "Game UI — let an idle worker point to the bottleneck and test when to warn",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/80",
+      "updated": "2026-12-22T19:56:47Z",
+      "comments": 0,
+      "disposition": "included"
+    },
+    {
+      "number": 81,
+      "title": "Game UI — make “five loaded now” and “six by departure” readable at the same time",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/81",
+      "updated": "2026-12-22T19:56:50Z",
+      "comments": 0,
+      "disposition": "included"
+    },
+    {
+      "number": 82,
+      "title": "Game UI — pause for the decision, then let the first two deliveries count",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/82",
+      "updated": "2026-12-22T19:57:33Z",
+      "comments": 0,
+      "disposition": "included"
+    },
+    {
+      "number": 83,
+      "title": "Game UI — let an unfinished street show what the player achieved before the scorecard",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/83",
+      "updated": "2026-12-22T19:57:35Z",
+      "comments": 0,
+      "disposition": "included"
+    }
+  ]
+}

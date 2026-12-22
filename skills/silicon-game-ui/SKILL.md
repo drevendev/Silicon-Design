@@ -25,6 +25,8 @@ Keep the objective readable from opening through settlement. Put a last action's
 
 After a reorder, who gains or loses support and where will attacks land? Distinguish copies, slots and unique contributors through upgrades. Track equipment.
 
+Can players count stock once across a preview and see what stays? Show why work stopped and what restarts it. Withdraw early warnings when priorities change. Keep current quantities visible beside forecasts. Check input assumptions and the last action that still counts.
+
 ## Material and feedback
 
 Use available cleared art deliberately; identify the object carrying a screen's identity and verify imported files actually exist and render. Disclose missing material instead of claiming a CSS fallback completed the pass. Inspect scene/object/control edges, light, perspective, glyph bounds and SVG fill/stroke/currentColor on actual surfaces; swatches cannot pass dark-on-dark symbols. Preserve semantic status colours plus other cues. Compact interactive glyphs need usable targets without automatically gaining large visible frames. Include secondary settings in the product kit.
@@ -33,7 +35,7 @@ For affected expressive work, consider offered-object entrance, card/button hove
 
 Trace signed gains to recorded copies, triggers, caps, repeats and fees. Separate gain from total. Anchor simultaneous changes to inputs and distinguish replacement from rank. Preserve who paid, what changed and when new results qualify through skip, silence, reduced motion and reload.
 
-Keep past participants, ranks and positions intact in reports during lineup edits. Distinguish zero from absence. Credit the actual lineup and earned results in the ending.
+Keep past participants, ranks and positions intact in reports during lineup edits. Distinguish zero from absence. Credit the actual lineup and earned results in the ending. Can the scene itself distinguish a near miss from full success before the score appears?
 
 For progression, show the changed rule on the currently playable object and give the player a beat to use it. Expose earned changes after reload and keep the completed object playable before any player-started finale.
 
@@ -43,7 +45,9 @@ For returning attacks, check danger boundaries against actual paths at edges, se
 
 ## Preserve truth and verify
 
-Show exact payable totals visibly at commitment; secondary precision may use reachable detail. Preserve economy, knowledge/unlocks and distinct zero/unknown/not-applicable. Draft/preview/commit stay separate; stale refusal retains input without partial effects. Existing teaching follows lasting completion evidence; recovery distinguishes original, backup, diagnostic and observed transport.
+Show exact payable totals visibly at commitment. Secondary precision may use reachable detail. Preserve economy, knowledge/unlocks and distinct zero/unknown/not-applicable. Draft, preview and commit stay separate. Stale refusal retains input without partial effects. Recovery distinguishes original, backup, diagnostic and observed transport.
+
+Advance guidance on lasting results. In timed lessons, distinguish work time from decision pauses. Keep earned progress through skip and interruption. Check all affordable choices and the first unaided switch. Trace focus, presses, persistent selection and temporary overrides through release and pause.
 
 Compact/full/help/accessible readers share authoritative revision, trigger, capture time and physical remaining uses; do not invent a second resolver or omit conditions to fit. Inspect identifies the selected physical copy. Back/Escape restores a mounted caller, choice, reading position and visible focus.
 
@@ -53,4 +57,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/ad2f77e990b7a20c162e95d3c98d2147e98a92f9/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/3d8a37f9193526b37be38ae6736fd072c1dce721/docs/products/games.md).

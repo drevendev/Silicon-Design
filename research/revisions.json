@@ -467,6 +467,15 @@
       "record": "research/release-2026-12-18.md",
       "source_manifest": "research/release-2026-12-18.issues.json",
       "scope": "Seven written review exercises informed by public issue reports. All worked results are staged. No game session, listener test or product trial."
+    },
+    "delivery_release_implementation": {
+      "base_revision": "9f959a95bfb719ffa3bb3f273e340edb17805385",
+      "reviewed_at": "2026-12-22",
+      "release": "2026.12.22.1",
+      "issues": [57, 58, 79, 80, 81, 82, 83],
+      "record": "research/release-2026-12-22.md",
+      "source_manifest": "research/release-2026-12-22.issues.json",
+      "scope": "Five written exercises and two related comments about progression and input. Fictional calculations only. Player and physical device checks remain open."
     }
   }
 ]
