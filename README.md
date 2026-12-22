@@ -30,11 +30,11 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.12.18.1.** In seven written exercises for the fictional *Kite Choir*, follow a game from its [store tile](docs/character.md#from-tile-to-first-turn) to its [final credits](docs/character.md#which-run-earned-this-ending). [Reorder a party](docs/products/games.md#edit-a-party-between-waves), check what a duplicate buys and see why a new recruit has no score for the last wave. The portable game UI skill includes questions for music and attack warnings.
+**Skill release 2026.12.22.1.** Five panes are ready. A sixth will finish just before the boat leaves. Should you hurry the pilot? In five written exercises for the fictional *Glass Post*, [review a timed delivery](docs/products/games.md#run-a-night-delivery-shift) from the first packing lesson to the midnight deadline. Then [read the street](docs/character.md#which-windows-did-you-light) to see how two shifts with equal deliveries can end differently.
 
-[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.18.1) &nbsp; [Issue status](research/release-2026-12-18.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
+[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.22.1) &nbsp; [Issue status](research/release-2026-12-22.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
 
-Earlier releases cover [purchases, settlement and UI copy](research/release-2026-12-16.md), [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
+Earlier releases cover [Kite Choir from store tile to credits](research/release-2026-12-18.md), [purchases, settlement and UI copy](research/release-2026-12-16.md), [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 
 **14 November feedback revision:** the five skills make subtraction, object hierarchy and the final craft correction explicit; exact action totals stay visible and reference inspection must show actual task UI. [Feedback, changes and remaining acceptance](research/feedback-revision-2026-11-14.md) &nbsp; [Subtraction and craft](docs/subtraction-and-craft.md) &nbsp; [Product practice](research/product-practice-2026-11-14.md). Technical passes and relative wins remain separate from owner acceptance.
 
