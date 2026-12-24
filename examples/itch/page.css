@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --bg: #020e20;
+  --column: #0b1c34;
+  --ink: #f5ebd7;
+  --link: #ffda89;
+  --action: #ffc455;
+  --rule: #36506b;
+  --width: 896px;
+}
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--bg) url(glass-post/quay.jpg) top center / 100% auto no-repeat;
+  color: var(--ink);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+main, .study { max-width: var(--width); margin: auto }
+main { background: var(--column) }
+.study, dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  color: #d3ddf2;
+  background: var(--bg);
+  padding-inline: 1rem;
+  font-size: .875rem;
+}
+a, .text-button, .study button {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+button {
+  font: inherit;
+  font-weight: bold;
+  line-height: 1.25;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  background: var(--action);
+  color: var(--bg);
+  border: 0;
+  border-radius: 4px;
+}
+button:hover { background: #ffe4a3 }
+.text-button, .study button {
+  background: none;
+  padding-inline: 0;
+  text-align: left;
+}
+.text-button:hover, .study button:hover, a:hover { color: white }
+:focus-visible { outline: 3px solid white; outline-offset: 3px; box-shadow: 0 0 0 6px var(--bg) }
+h1, h2, h3, figure { margin: 0 }
+img { display: block; width: 100%; height: auto }
+.frame { background: var(--bg); padding-top: 10px }
+.scene { display: grid; place-items: center }
+.scene > * { grid-area: 1 / 1 }
+#run {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 50px;
+  padding-inline: 1.1em;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 0 #9c5611, 0 5px 16px #020e20b3;
+}
+#run:focus-visible { box-shadow: 0 0 0 7px var(--bg) }
+.turn, #choices { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem }
+.turn { padding: 1rem clamp(1rem, 3vw, 2rem); justify-content: space-between }
+#prompt strong, figcaption strong { display: block; font: bold 1.35rem/1.4 Georgia, serif; color: var(--link) }
+article { max-width: 680px; padding: 2rem clamp(1.25rem, 4vw, 2rem) 3rem; margin: auto }
+h2, h3 { font: bold 1.55rem/1.25 Georgia, serif; color: var(--link); text-wrap: balance }
+p + h2 { border-top: 1px solid var(--rule); padding-top: 1.3rem; margin-top: 1.6rem }
+p { margin: .75rem 0 }
+dialog {
+  width: min(94%, 800px);
+  max-height: 92dvh;
+  scroll-padding-top: 6rem;
+  padding: 0;
+  background: var(--column);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+dialog::backdrop { background: #010916dc }
+dialog header { position: sticky; top: 0; padding-block: .75rem }
+.inspector { display: grid; grid-template-columns: minmax(0,315px) 1fr; gap: 2rem; padding: 1.5rem }
+h3 { font-size: 1.25rem; margin-bottom: .75rem }
+figure { margin-top: .5rem }
+.inspector h3:has(+ label) { margin-bottom: 0 }
+figure img { max-width: 315px }
+figcaption { margin-top: .75rem }
+figure.compact { max-width: 157.5px; font-size: .9rem }
+label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer }
+input { accent-color: var(--action); width: 1.1rem; height: 1.1rem }
+dl { display: grid; grid-template-columns: 1fr auto; margin: 1rem 0 0; font-size: .93rem }
+dt, dd { border-top: 1px solid var(--rule); padding-block: .27rem }
+dd { margin: 0; padding-left: .5rem }
+dd i { display: inline-block; vertical-align: middle; width: 1em; height: 1em; margin-right: .4em; border: 1px solid #ffffff66 }
+.note { margin: 0; padding: 1rem 1.5rem; background: var(--bg); font-size: .9rem }
+@media (max-width: 760px) {
+  .inspector { grid-template-columns: 1fr; padding: 1rem }
+  #choices { gap: .55rem }
+  #choices button { padding-inline: .75rem }
+}
+@media (max-width: 480px) {
+  .study { font-size: .8rem; padding-inline: .7rem }
+  .frame { padding-top: 5px }
+  #run { min-height: 44px; font-size: .94rem; padding-inline: .65em; gap: .3em }
+  article { padding-top: 1.45rem }
+  h2 { font-size: 1.35rem }
+}
+@media (max-height: 350px) {
+  dialog header { position: static }
+  dialog { scroll-padding-top: 0 }
+}

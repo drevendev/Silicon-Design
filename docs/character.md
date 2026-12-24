@@ -37,6 +37,16 @@ Place each among the same neighbours at actual desktop and phone listing sizes, 
 
 The banner repeats the bent string and reveals a narrow gate. In the first playable frame, the player must turn early enough to get the tail through. Compare that action with the prediction. Label illustrations and gameplay captures separately. Inspect the banner crop, page controls and embedded game for anything hiding the connecting line or the gate. Record title legibility, recognition and expectation separately. Preference needs its own question and conversion needs store data.
 
+### What does the cover leave out?
+
+On [Rogue Snake](https://drevengames.itch.io/rogue-snake) the name fits between two fangs. Under it a small band marches in a line. The launch image bends that line around a battle. The two shapes explain different things about the same party. Further down, the opening joke about an oboe turns into a suggestion for who to recruit. The [itch.io guide](../skills/silicon-game-ui/references/itch-page.md) applies that connection to art, writing and the platform's own controls.
+
+Try [Glass Post](../examples/itch/index.html), a fictional page study. Open **Cover &amp; theme** and shrink the listing. We enlarged one glowing pane so the cargo could survive the small crop. In the banner the letters are made of the same glass. The street now shows where the pane belongs. The dim banks can disappear entirely on a narrow screen.
+
+Close the panel. Count the panes aboard and the dark windows opposite. The launch button can cover the bridge between them without hiding either count. Run the delivery both ways. Which part of the picture answers the question in the opening paragraph? Cover the result caption for a moment, then restore it. The caption should still tell the story to someone who cannot distinguish the lights.
+
+This short exercise borrows the full-boat bonus from [the longer shift](products/games.md#run-a-night-delivery-shift). It leaves the clock out so the viewer can compare the two departures at leisure. The illustrations are staged. [Art and field values](../examples/itch/ART.md) and [observed checks](../examples/VERIFICATION.md#glass-post-on-itchio) describe the limits.
+
 ## Compose intensity and rhythm
 
 Choose how assertively the product greets people, how much its composition varies, and how much motion helps the experience. Describe those choices in words tied to the task. A quiet editor can have a strong identity. Expressiveness does not require maximal size, saturation or animation.

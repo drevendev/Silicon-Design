@@ -9,12 +9,12 @@ Use the smallest route that fits the assignment. Keep the product's brand, compo
 | New identity or open direction | silicon-design-direction |
 | Type, semantic roles, tokens or components | silicon-design-system |
 | Implement/refine a website or app | silicon-interface-build |
-| Game HUD, menus or feedback | silicon-game-ui |
+| Game HUD, menus, feedback or an [itch.io game page](../skills/silicon-game-ui/references/itch-page.md) | silicon-game-ui |
 | Design critique or verification of requested fixes | silicon-design-review |
 
 These are independent tools, not a mandatory sequence. A local correction or established-brand screen needs no rendered alternatives by default. Read handbook foundations only when they help the current decision. Reuse an existing DESIGN.md; create a concise record when real direction decisions need recording.
 
-Each SKILL.md contains the essential workflow and constraints. Online handbook links provide optional depth. Review's local `references/interactive-checks.md` contains a detailed procedure only for relevant interactive reviews; skip it for screenshot-only/static appearance work.
+Each SKILL.md contains the essential workflow and constraints. Online handbook links provide optional depth. Review's local `references/interactive-checks.md` contains a detailed procedure only for relevant interactive reviews. Game UI uses `references/itch-page.md` for itch.io listings and pages. Both references travel with their respective folders.
 
 Multi-screen work reuses or establishes one compact product kit before expansion; local edits do not. The essential rule is in each relevant skill. The [shared-contract procedure](product-contract.md) and [later evaluation protocol](evaluation.md) are optional handbook depth, not new always-loaded references. Palette changes must remain coherent; an authorized whole-palette redesign is allowed.
 
@@ -63,7 +63,7 @@ test -f "$skill_destination/references/interactive-checks.md"
 
 In codex-cli 0.146.1, `codex debug prompt-input` exposes native model-visible metadata without a model turn. Inspect it locally for project skill paths. Do not count a model's final claim as activation evidence; use [routing traces](../evals/activation/README.md).
 
-Record release `2026.11.29.1`, the adopted Git revision and deliberate changes. The [optional-depth manifest](../skills-release.json) records immutable commit URLs and content digests. Preserve these during copying. An intentional switch to latest online guidance must be labelled and its actual resource revision recorded when reproducibility matters. Unavailable online depth cannot block the essential offline workflow.
+Record the version from the adopted [release manifest](../skills-release.json), the Git revision and deliberate changes. The manifest records immutable commit URLs and content digests. Preserve these during copying. An intentional switch to latest online guidance must be labelled and its actual resource revision recorded when reproducibility matters. Unavailable online depth cannot block the essential offline workflow.
 
 Claude.ai, Cowork, cloud sessions and API distribution are distinct from local Claude Code folders and are not installation targets verified here. Follow their current account/upload documentation if needed. No installer, plugin manifest, global configuration overwrite or vendor-specific instruction fork is required.
 

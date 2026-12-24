@@ -6,6 +6,8 @@
 
 The [Nightjar inspection bench](decisions/transition-review.md) now includes two timed shops, a board with simultaneous changes and a three-turn harbour crossing.
 
+**[Glass Post](itch/index.html)** is a separate fictional itch.io project page study. Open the HTML directly or serve the folder. Compare the small browse cover, inspect the theme and run both deliveries. [Art and editor mapping](itch/ART.md) and [verification](VERIFICATION.md#glass-post-on-itchio).
+
 ## One brief, three working alternatives
 
 Same photograph, three exact observation texts, select/keep/remove, margin note and field book. Supporting invitation copy and framing adapt to each reading model. Same local state contract and shared model; differences are inspectable structures.

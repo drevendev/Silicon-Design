@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Post — an itch.io page study by Silicon Design</title>
+  <link rel="stylesheet" href="page.css">
+  <script defer src="delivery.js"></script>
+</head>
+<body>
+  <header class="study">
+    <span>Fictional itch.io preview</span>
+    <button id="inspect" aria-haspopup="dialog">Cover &amp; theme</button>
+  </header>
+
+  <main>
+    <h1><img src="glass-post/banner.jpg" width="2172" height="724" alt="Glass Post"></h1>
+
+    <section class="frame" aria-label="One delivery, an illustrated prototype">
+      <div class="scene">
+        <img id="dock" src="glass-post/poster.jpg" width="1672" height="941"
+             alt="A boat with three panes of glowing glass faces a house with four dark windows.">
+        <img id="early" hidden src="glass-post/early.jpg" width="1672" height="941"
+             alt="Three windows glow. The upper right window and the roof lantern stay dark.">
+        <img id="full" hidden src="glass-post/full.jpg" width="1672" height="941"
+             alt="Four windows glow and a star shines above the lit roof lantern.">
+        <button id="run">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.8"/>
+            <path fill="currentColor" d="M8 5.5v9l7-4.5z"/>
+          </svg>
+          Run game
+        </button>
+      </div>
+      <div class="turn" hidden>
+        <div id="prompt">
+          <strong id="headline"></strong>
+          <span id="detail"></span>
+        </div>
+        <div id="choices">
+          <button id="send" aria-describedby="prompt">Leave now</button>
+          <button id="wait" aria-describedby="prompt">Wait for four</button>
+        </div>
+        <button id="again" aria-describedby="prompt" hidden>Try again</button>
+      </div>
+    </section>
+
+    <article>
+      <h2>Someone’s still up at the blue house.</h2>
+      <p>They’ve left a lantern on the roof. You can see it from the glassworks, if you know where to look. Getting it to light is the tricky part.</p>
+      <p>Tonight you’re carrying stained glass across the canal. Each pane lights one window. The pilot has room for four, but the last one is still cooling.</p>
+      <p>Send the boat now or keep the pilot waiting. Either way, look up when you get there.</p>
+
+      <h2>How to play</h2>
+      <p>Choose <strong>Run game</strong>, then pick a departure with a click, a tap or Tab and Enter. Take your time. This one-trip story waits for your choice.</p>
+      <p>Use <strong>Try again</strong> to see the other crossing. Reloading takes you back to the dock.</p>
+
+      <h2>About this edition</h2>
+      <p>Glass Post is a fictional game from Silicon Design. This local study simulates the launch button and one decision. The illustrations were made with ImageGen.</p>
+      <button class="text-button" id="reopen" aria-haspopup="dialog">See the listing and editor settings</button>
+    </article>
+  </main>
+
+  <dialog aria-labelledby="inspector-title">
+    <header>
+      <h2 id="inspector-title">Cover &amp; theme</h2>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </header>
+    <div class="inspector">
+      <section>
+        <h3>Browse listing</h3>
+        <label><input id="small" type="checkbox"> Try a small listing</label>
+        <figure>
+          <img src="glass-post/cover.jpg" width="630" height="500" alt="The pilot ferries a single great stained-glass window.">
+          <figcaption>
+            <strong>Glass Post</strong>
+            Deliver stained glass by boat. A full load lights the lantern on the roof.
+          </figcaption>
+        </figure>
+      </section>
+      <section>
+        <h3>Project page</h3>
+        <p>Show the cargo on the cover and the street in the banner. Leave room between the boat and the house for the launch button.</p>
+        <dl>
+          <dt>Cover</dt><dd><a href="glass-post/cover.jpg">630 × 500</a></dd>
+          <dt>Banner</dt><dd><a href="glass-post/banner.jpg">2172 × 724</a></dd>
+          <dt>Page background</dt><dd><a href="glass-post/quay.jpg">Canal banks</a></dd>
+          <dt>Click to Play</dt><dd><a href="glass-post/poster.jpg">Boat at dusk</a></dd>
+          <dt>Screenshots</dt><dd>Hidden</dd>
+          <dt>BG</dt><dd><i style="background:var(--bg)"></i>#020E20</dd>
+          <dt>BG2 at 100%</dt><dd><i style="background:var(--column)"></i>#0B1C34</dd>
+          <dt>Text</dt><dd><i style="background:var(--ink)"></i>#F5EBD7</dd>
+          <dt>Links and headers</dt><dd><i style="background:var(--link)"></i>#FFDA89</dd>
+          <dt>Buttons</dt><dd><i style="background:var(--action)"></i>#FFC455</dd>
+        </dl>
+      </section>
+    </div>
+    <p class="note">These dimensions and colours describe the study. The host can render the page differently. The preview bar and this panel sit outside the proposed theme.</p>
+  </dialog>
+</body>
+</html>

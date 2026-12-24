@@ -1,6 +1,6 @@
 # Skill activation regression corpus
 
-This bounded routing check is separate from design preference, product adoption and the held comparative study in #23. Twelve original synthetic EN/RU cases cover explicit calls, implicit requests, adjacent requests and no-design controls. The sixth `blind-test` skill is a separate route/control, not a mandatory design stage.
+This bounded routing check is separate from design preference, product adoption and the held comparative study in #23. Fifteen synthetic EN/RU cases cover explicit calls, implicit requests, adjacent requests and no-design controls. Three itch.io cases cover browser page design in Russian, a download page in English and a review without edits. They were added after the twelve-case run below. The sixth `blind-test` skill is a separate route/control, not a mandatory design stage.
 
 Each case declares a required skill family and permitted set; negative cases permit none. Legitimate helper combinations can be allowed explicitly. Freeze expectations before runs and change descriptions only for retained observed misses.
 
