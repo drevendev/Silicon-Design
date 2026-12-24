@@ -2,6 +2,8 @@
 
 Choose the visitor's journey before a hero pattern. Marketing needs comprehension and evidence; a publication needs a readable route into articles; a portfolio needs work the visitor can assess.
 
+For an [itch.io game page](../../skills/silicon-game-ui/references/itch-page.md), compose around the platform's launch, download or purchase area. Check the listing crop separately from the page banner. [Glass Post](../character.md#what-does-the-cover-leave-out) shows how the same object changes roles from the listing to the first decision.
+
 ## Compose the real content
 
 Identify the product/subject, intended visitor and useful next step. Show a representative result when it clarifies the promise. Order sections by the questions they answer: comparable facts, a process or a sustained argument need different structures.

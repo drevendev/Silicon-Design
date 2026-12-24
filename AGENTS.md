@@ -12,6 +12,6 @@ This repository maintains a design handbook and portable agent skills. Product-s
 - After changes, run `python tools/check.py`; run `python -m unittest discover -s tests -v` when changing tools or their data contract. For specimen changes, inspect the rendered result at narrow and wide widths and update examples/VERIFICATION.md with actual checks and limits.
 - Do not claim accessibility compliance from static checks or screenshots. A review reports scope, findings, evidence and untested areas.
 
-Task routing: direction → skills/silicon-design-direction/SKILL.md; tokens and components → skills/silicon-design-system/SKILL.md; site/app implementation → skills/silicon-interface-build/SKILL.md; game UI → skills/silicon-game-ui/SKILL.md; review → skills/silicon-design-review/SKILL.md.
+Task routing: direction → skills/silicon-design-direction/SKILL.md; tokens and components → skills/silicon-design-system/SKILL.md; site/app implementation → skills/silicon-interface-build/SKILL.md; game UI and itch.io game pages → skills/silicon-game-ui/SKILL.md; review → skills/silicon-design-review/SKILL.md.
 
 Blind comparison conduct and analysis → skills/blind-test/SKILL.md.

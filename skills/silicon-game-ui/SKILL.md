@@ -1,6 +1,6 @@
 ---
 name: silicon-game-ui
-description: Design or refine game HUDs, menus and feedback where playfield hierarchy, exact resources, UI scale and game input matter.
+description: Design or refine game HUDs, menus and feedback for the playfield, resources, UI scale and game input. Create or improve itch.io game pages (итчо) with cover art, theme, screenshots and player copy.
 ---
 
 # Silicon game UI
@@ -8,6 +8,10 @@ description: Design or refine game HUDs, menus and feedback where playfield hier
 Inspect current revision, loop/world, contracts, accepted changes, text/assets and capacity/growth. Carry brief/DESIGN.md owner preferences through shared controls. Separate speculation; static work needs no invented flows/saves.
 
 In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+
+## Present a game on itch.io
+
+For the project page or listing, use the [itch.io guide](references/itch-page.md). Connect a recognizable move in the game to the cover, banner, native launch or download and first lines. Deliver the requested assets, copy and editor settings. Keep publication separate. Skip unrelated in-game work. For a HUD or menu change alone, skip this guide even if the build runs on itch.io.
 
 ## Compose the play decision
 

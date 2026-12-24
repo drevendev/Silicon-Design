@@ -1,6 +1,6 @@
 ---
 name: silicon-design-review
-description: Review interface usefulness, character and design defects; report evidence and verify requested fixes within the reviewed scope.
+description: Review interface usefulness, character and design defects, including itch.io game pages. Report evidence and verify requested fixes within the reviewed scope.
 ---
 
 # Silicon design review
@@ -12,6 +12,8 @@ Review-only work reports findings without editing. Apply authorized fixes and re
 In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
 
 ## Select checks
+
+For an itch.io game page, compare the browse cover at listing size, title art, launch or download, first lines and real play. What would a visitor expect to do? Check that a screenshot or the build supports that expectation. Inspect the native action over its backdrop, artwork seams, sidebar visibility, controls and credits on wide and narrow layouts. Distinguish a local preview, a resized desktop embed and an actual phone launch. Keep review separate from publishing.
 
 Inspect dominant object, hierarchy, type/units/status and character. References must show task UI, not article headers; disclose gaps and reading-model/count rationale. Verify bounded-set fit/reflow without tiny text, clipping or needless pagination. Allow coherent palette changes within scope; no hue/font/pattern blacklist.
 

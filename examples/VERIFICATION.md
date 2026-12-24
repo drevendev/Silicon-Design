@@ -136,3 +136,20 @@ The [first branch run](https://github.com/drevendev/Silicon-Design/actions/runs/
 On Windows with Playwright 1.62.1 and Chromium 151.0.7922.34, the local reproduction closed the reader via a scripted Return click and focused the compact button in the same task. The queued event moved focus back to the opener in five of five repeats at each width. With the duplicate handler removed, the compact button kept focus in all ten repeats. Escape also returned to the opener. Enter revealed the bilingual preference and its focus outline was visible at [320](decisions/evidence/focus/320.png) and [1100](decisions/evidence/focus/1100.png) CSS pixels with no horizontal page overflow.
 
 The [browser suite](../tests/decisions.browser.mjs) retains the keyboard path and checks the immediate focus move separately. All 11 groups passed on local files. The [receipt](decisions/evidence/focus/browser.json) records the source hashes and limits. These checks cover a teaching example. Phone hardware, assistive technology and the product-specific paths in #14 and #58 remain untested here.
+
+## Glass Post on itch.io
+
+On 22 December 2026 we served the [fictional study](itch/index.html) over loopback HTTP on Windows and inspected it in the desktop app's browser. The [asset notes](itch/ART.md) identify all six generated illustrations. The page simulates a launch and two outcomes, with no external service.
+
+| CSS viewport | Observed |
+| --- | --- |
+| 1440 × 960 | The dark canal banks framed the central banner. The simulated launch left the three panes and four dark windows visible. All images loaded. The larger and smaller covers retained the title and cargo. |
+| 1280 × 720 | The launch was visible. Initially the browser centred the focused departure button after launch and scrolled the roof out of view. Focusing without automatic scroll and centring the whole scene when it fits kept the frame between y = 59 and 661 through both keyboard paths. |
+| 390 × 844 | Without the banks, the banner and native-size text still fit. Checked the balanced opening heading, keyboard traversal to the poster link, and Escape back to the top opener. |
+| 320 × 800 | Both departures, retry, the lower settings opener, the small listing checkbox and Escape worked. The launch overlapped the decorative prow tip but left the pilot, glass and four windows visible. |
+
+No horizontal page overflow was measured at these widths. Enter on **Leave now** lit three windows and left the roof dark. Retrying, tabbing to **Wait for four** and pressing Enter lit all four windows and the roof lantern. Reload returned to launch. We inspected the paintings separately from the captions.
+
+An independent text-only trial explicitly invoked the local game skill for a fictional Russian Windows demo about revealing censored letters. It produced listing copy, an illustration brief, a native download route and a plan for unavailable captures. Its Headers value lacked a colour. The guide now requests a colour for that field. This was a single draft trial before the final wording changes. The separate routing corpus has only been validated offline for this change.
+
+No live draft, upload, hosted embed, actual phone, assistive technology, player recognition or conversion was tested.
