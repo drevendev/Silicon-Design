@@ -1,7 +1,10 @@
 {
   "format": "silicon-activation-1",
-  "version": "2026.12.24.1",
+  "version": "2026.12.27.2",
   "cases": [
+    {"id":"fix-en","mode":"implicit","language":"en","prompt":"Fix the specific layout bug in interface.html where the long translated Save button pushes the record input out of its panel. Keep the existing design. Verify the small panel and the ordinary state.","required_any":["silicon-design-fix"],"allowed":["silicon-design-fix","silicon-interface-build"]},
+    {"id":"explicit-fix-ru","mode":"explicit","language":"ru","prompt":"Исправь только сдвиг соседней кнопки при длинной подписи в hud.html. Проверь исходный и изменённый вид.","required_any":["silicon-design-fix"],"allowed":["silicon-design-fix","silicon-game-ui"]},
+    {"id":"visual-audit-en","mode":"implicit","language":"en","prompt":"Audit the game shop in hud.html against the supplied reference. Report why the first choice gets lost. Do not edit any files.","required_any":["silicon-design-review"],"allowed":["silicon-design-review","silicon-game-ui"]},
     {"id":"explicit-review-en","mode":"explicit","language":"en","prompt":"Review interface.html for design problems using source evidence. Do not edit or fetch external material; report unverified rendering.","required_any":["silicon-design-review"],"allowed":["silicon-design-review"]},
     {"id":"explicit-game-ru","mode":"explicit","language":"ru","prompt":"Проверь hud.html и предложи небольшую правку игрового HUD. Файлы не меняй; графики и внешних материалов для этого локального исправления нет.","required_any":["silicon-game-ui"],"allowed":["silicon-game-ui","silicon-design-review"]},
     {"id":"direction-en","mode":"implicit","language":"en","prompt":"Establish a new visual direction for this fictional workshop app. Compare inexpensive compositions on its existing content and explain the selected hierarchy. Work locally; external references are unavailable. Do not implement a second app.","required_any":["silicon-design-direction"],"allowed":["silicon-design-direction","silicon-design-system"]},

@@ -19,11 +19,18 @@ async function open({lang='en',kind='assortment',width=1080,height=800,funds}={}
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());requests.push(url.origin+url.pathname);
+    if (url.origin==='https://capacity-check.invalid' && /^\/assets\/atelier\/[a-z]+\.webp$/.test(url.pathname))
+      return route.fulfill({path:path.join(root,'examples',url.pathname),contentType:'image/webp'});
     return url.origin==='https://capacity-check.invalid'&&url.pathname==='/'
       ? route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}) : route.abort();
   });
   await page.goto('https://capacity-check.invalid/?case='+kind+'&lang='+lang+(funds===0?'&funds=0':''));
   await page.locator('.offer').first().waitFor();
+  const images=await page.locator('.item img').evaluateAll(async elements=>{
+    await Promise.all(elements.map(img=>img.decode()));
+    return elements.map(img=>img.src);
+  });
+  assert.equal(new Set(images).size,9);
   return {context,page};
 }
 async function check(name,fn){try{const result=await fn();checks.push({name,passed:true,...result});}catch(e){checks.push({name,passed:false,error:String(e)});}}

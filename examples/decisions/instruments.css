@@ -1,0 +1,31 @@
+/* A separate workspace for inspecting behaviour, with no change to the canvas under test. */
+:root {--deep:#10151d;--paper:#1d2634;--line:#536577;--muted:#bbc9d7;--good:#94edc4;--gold:#ffcb78;--ink:#f2f4fa}
+.site a:first-child {font-weight:650}
+header.site {font-size:.92rem;padding-block:.65rem}
+main {padding-top:2rem}
+h1 {font:720 clamp(2rem,4vw,3rem)/1.07 system-ui;letter-spacing:-.04em}
+h1+p,.intro p {color:var(--muted)}
+button,input,textarea,select {border-radius:.2rem}
+h2 {font-weight:640}
+.inspection {counter-reset:test}
+.inspection section {counter-increment:test;padding-top:.85rem;margin:1.75rem 0 3rem}
+.inspection section>h2::before {content:counter(test,decimal-leading-zero) ' / ';color:var(--gold);font:1.1rem monospace}
+.material-grid {align-items:center}
+.material-grid>div {padding:.6rem 1rem;background:var(--paper)}
+.desk {--deep:#f6f4ee;--paper:#fff;--line:#939897;--ink:#152d34;--muted:#455c61;--good:#075740;
+  --gold:#175c51;--bad:#9d2f19;--focus:#bc3f15;background:var(--deep);color:var(--ink);color-scheme:light;min-height:100vh}
+.desk .intro {border-bottom:3px solid var(--ink);padding-bottom:1.5rem;margin-bottom:1.5rem}
+.desk .workspaces button {text-align:left;border:0;border-left:4px solid transparent;background:transparent}
+.desk .workspaces button[aria-pressed=true] {border-left-color:var(--gold);background:#dce7dc;font-weight:650}
+.desk-layout>section {background:white;padding:clamp(.8rem,3vw,2rem);border:1px solid #c4c9c4;box-shadow:0 6px 12px #3934120c}
+.desk button:hover {background:#d2e8de}
+.desk button.primary {color:white}
+.desk button.primary:hover {background:#124338}
+.desk #ownership {border-block:1px solid #d6dcd7;padding-block:.9rem}
+.desk #stage {font:1rem/1.5 monospace}
+.controls {--gold:#a6e4ff}
+.controls main>.toolbar:first-of-type {border-block:1px solid var(--line);padding:.8rem 0;align-items:end}
+.controls form {padding:clamp(.65rem,2vw,1.6rem);background:var(--paper);margin-block:1.3rem}
+.controls .form-grid :is(input,textarea,select) {margin-top:.4rem;background:var(--deep)}
+.controls .category {border:0;border-top:1px solid var(--line);padding-inline:0}
+@media(max-width:650px){header.site {gap:.4rem}main {padding-top:1rem}.desk-layout {gap:.7rem}}

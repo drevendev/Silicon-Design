@@ -15,6 +15,8 @@ In games and apps, treat disclosures and dropdowns as a last resort by owner pre
 
 ## Meaning and roles
 
+Give repeated objects a recognition rule at the smallest real size. Define what stays consistent across the set (light, baseline, numbers, edge and selection) and what distinguishes each object (mass, profile or material). Preview a crowded row, a longer translation and an unavailable neighbour. If every object becomes the same badge, fix the source representation before expanding the kit.
+
 Test scripts, long labels, quantities, weights, fallback/loading and licenses. Define reading, UI, display, supporting and numeric roles as needed. Inspect at use size/enlargement; oversized counts must not make important costs or units unreadable.
 
 Extend/remap surface, foreground, icon, action, status, boundary and focus roles coherently within scope. No palette freeze or unrelated accents. Retain semantic colour plus meaningful text/shape; a value, meter or selected control may replace a duplicate badge only when meaning stays visually clear. Keep necessary visible labels/instructions, legends and blocked reasons.
@@ -37,4 +39,4 @@ Compact interactive glyphs may use larger unframed hit areas; interaction need n
 
 Report contracts, measured pairs and checked/failed/untested. Readability defects remain unresolved; technical passes establish neither craft quality, owner acceptance nor compliance.
 
-Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/docs/foundations/color.md).
+Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/docs/foundations/color.md).

@@ -23,12 +23,14 @@
     .market-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
     h1 { font-size: 1.25rem; margin: 0; }
     .market-head p { margin: 0; }
-    #status { grid-column: 1 / -1; min-height: 2.7em; }
+    #status { grid-column: 1 / -1; min-height: 1.45em; font-weight:600 }
+    #gold::before { content:""; display:inline-block; margin-right:6px; width:24px; height:24px; vertical-align:middle; background:url(assets/atelier/coin.webp) center/contain }
     .head-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     #offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(10.5rem, 1fr)); gap: 10px; min-height: 0; }
     .offer { min-width: 0; border: 1px solid #a79a84; border-radius: 6px; background: #fffdf7; padding: 10px; display: grid; grid-template-rows: minmax(44px, 1fr) auto auto; gap: 8px; }
     .item { display: flex; align-items: center; gap: 8px; padding: 0 4px; border: 0; background: transparent; text-align: left; font-weight: 700; overflow-wrap: anywhere; }
-    .item svg { flex: 0 0 28px; color: #6a5030; }
+    .item img { flex:none; width:clamp(44px,6.6vh,66px); height:clamp(44px,6.6vh,66px); object-fit:contain; filter:drop-shadow(0 3px 2px #4e291c40) }
+    #detail-body img { display:block; margin:auto; width:8rem; height:8rem; object-fit:contain }
     .facts { display: flex; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; }
     .purchase { display: flex; align-items: end; gap: 8px; }
     .purchase label { display: grid; gap: 2px; }
@@ -59,6 +61,25 @@
       .catalog .facts, .catalog .purchase { grid-column: auto; grid-row: auto; }
     }
     @media (max-width: 450px) { #offers { grid-template-columns: 1fr; } .toolbar, main { padding-inline: 12px; } }
+    body { background:linear-gradient(115deg,#c8af7c,#eadbb7 44%,#d1ba8d); color:#342518 }
+    .toolbar { background:#173535; color:#fff6d8; font-size:.91rem }
+    .toolbar button { background:#214844 }
+    .toolbar a,.toolbar button { border-color:#879e8e }
+    .toolbar [aria-current] { color:#291d12; background:#ffd88c }
+    .market-head h1 { font:600 1.8rem Georgia,serif;letter-spacing:-.03em }
+    .market-head strong { font-variant-numeric:tabular-nums }
+    .offer { background:linear-gradient(145deg,#fff8e4,#f6e5c4); border:1px solid #aa8550; border-radius:3px;
+      box-shadow:inset 0 0 0 3px #fff3d4,0 2px 3px #44261026; gap:5px }
+    .price { color:#783d14 }
+    .item { font:600 clamp(1.02rem,1.55vw,1.3rem)/1.1 Georgia,serif; gap:12px }
+    .item:hover { color:#932f0b;text-decoration:underline }
+    .facts { border-top:1px solid #cdb791; padding-top:.2rem }
+    .buy { background:#23504a; border-color:#213d3b; box-shadow:inset 0 -3px #14332d }
+    .buy:hover:enabled { background:#193e39 }
+    .buy:disabled { box-shadow:none }
+    .catalog .facts { border-top:0; padding-inline-end:1rem }
+    .catalog .item img { width:48px; height:48px }
+    .toolbar :focus-visible { outline-color:#ffd88c }
   </style>
 </head>
 <body>
@@ -95,6 +116,8 @@
       ? ['Кедровая веточка', 'Стеклянная бусина', 'Пузырёк чернил', 'Катушка шерстяной нити', 'Медная булавка', 'Глиняная миска', 'Небольшой полотняный мешок', 'Обрывок старой карты', 'Латунная застёжка']
       : ['Cedar sprig', 'Glass bead', 'Ink vial', 'Wool spool', 'Copper pin', 'Clay bowl', 'Small linen pouch', 'Old map scrap', 'Brass clasp'];
     const unit = lang === 'ru' ? ' / шт.' : ' each';
+    const assets = ['cedar','bead','ink','cord','pin','bowl','pouch','map','clasp'];
+    const illustration = item => 'assets/atelier/' + assets[item.id % assets.length] + '.webp';
     const items = Array.from({length: catalog ? 96 : 9}, (_, i) => ({ id: i, name: names[i % 9] + (catalog ? ' ' + String(i + 1).padStart(3, '0') : ''), base: 20 + i * 5, price: (20 + i * 5) * 6 / 5, stock: 50, purchased: 0, draft: '1' }));
     let gold = params.get('funds') === '0' ? 0 : 10000;
     const $ = id => document.getElementById(id), number = n => new Intl.NumberFormat(lang).format(n);
@@ -132,7 +155,10 @@
         for (const [name,value] of [[copy.reference, number(item.base) + ' ' + copy.gold], [copy.stock, number(item.stock)], [copy.purchased, number(item.purchased)]]) {
           const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = name; dd.textContent = value; dl.append(dt,dd);
         }
-        $('detail-body').append(dl);
+        const image = new Image();
+        image.src = illustration(item);
+        image.alt = '';
+        $('detail-body').append(image, dl);
       } else { const p = document.createElement('p'); p.textContent = copy.rulesText; $('detail-body').append(p); }
       $('detail').showModal();
     }
@@ -142,7 +168,7 @@
       $('offers').replaceChildren(); $('count').textContent = selected.length + ' / ' + items.length + ' ' + copy.offers;
       for (const item of selected) {
         const node = document.createElement('article'); node.className = 'offer'; node.id = 'offer-' + item.id;
-        node.innerHTML = '<button class="item" type="button"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8 14 2l11 6v12l-11 6-11-6Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 8 11 6 11-6M14 14v12" fill="none" stroke="currentColor"/></svg><span></span></button><div class="facts"><strong class="price"></strong><span class="stock"></span></div><div class="purchase"><label><span></span><input type="number" min="1" step="1" inputmode="numeric"></label><button class="buy" type="button"></button></div>';
+        node.innerHTML = '<button class="item" type="button"><img alt="" src="' + illustration(item) + '"><span></span></button><div class="facts"><strong class="price"></strong><span class="stock"></span></div><div class="purchase"><label><span></span><input type="number" min="1" step="1" inputmode="numeric"></label><button class="buy" type="button"></button></div>';
         node.querySelector('.item span').textContent = item.name;
         node.querySelector('.item').onclick = () => detail(item);
         node.querySelector('.price').textContent = number(item.price) + ' ' + copy.gold + unit;

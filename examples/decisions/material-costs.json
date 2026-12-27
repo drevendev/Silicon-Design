@@ -1,16 +1,16 @@
 {
   "format": 1,
   "compression": "Node zlib gzip level 9; Brotli quality 11; UTF-8 full artifact",
-  "cost_scope": "Each HTML includes the entire shared CSS, original vector generator and models/UI. Same payload family; no remote assets. Navigation destinations are optional sibling examples, not required for this flow.",
-  "rights": "All added code/vector material original, repository MIT; system fonts. No purchased media or external-service exposure.",
+  "cost_scope": "Each HTML includes the entire shared CSS, embedded lanterns, market scene, ornaments and models/UI. Same payload family; no remote assets. Navigation destinations are optional sibling examples, not required for this flow.",
+  "rights": "All added code and illustrations original, generated art documented in examples/assets/atelier, repository MIT; system fonts. No purchased media. Opening the exercise requires no network calls.",
   "variants": [
     {
       "variant": "plain",
       "file": "exchange-plain.html",
-      "sha256": "f419bafa05c39da54207f380835158ef59fc9361248cd45a0d869aaab82c82d7",
-      "raw_bytes": 31474,
-      "gzip_bytes": 11478,
-      "brotli_bytes": 9603,
+      "sha256": "f998d56f2233e1cccb02c9e0f4332eeee58b918066b39c02a4036b76f92999b8",
+      "raw_bytes": 1252351,
+      "gzip_bytes": 929310,
+      "brotli_bytes": 920298,
       "net_vs_plain": {
         "raw_bytes": 0,
         "gzip_bytes": 0,
@@ -20,27 +20,27 @@
     {
       "variant": "engraved",
       "file": "exchange-engraved.html",
-      "sha256": "c8f2c8fc5fed1856255503cb9591c24deb02b8ac091b393a81a7d33abcf2bf40",
-      "raw_bytes": 31477,
-      "gzip_bytes": 11478,
-      "brotli_bytes": 9604,
+      "sha256": "8afae481c7c0b0c22320041cf8fb079a6efa3d35c004d705abb09f91d4e6ddbf",
+      "raw_bytes": 1252354,
+      "gzip_bytes": 929311,
+      "brotli_bytes": 918597,
       "net_vs_plain": {
         "raw_bytes": 3,
-        "gzip_bytes": 0,
-        "brotli_bytes": 1
+        "gzip_bytes": 1,
+        "brotli_bytes": -1701
       }
     },
     {
       "variant": "luminous",
       "file": "exchange-luminous.html",
-      "sha256": "b9eed4929d7f23dad26e5f148d8ef9f8913f22a2d7ba0702d5ba28b3a009856e",
-      "raw_bytes": 31477,
-      "gzip_bytes": 11478,
-      "brotli_bytes": 9604,
+      "sha256": "a0d99e0d1204abe8f0ad118400e5a1814589caa9e87bb0e3fdd5f0a52926e2c8",
+      "raw_bytes": 1252354,
+      "gzip_bytes": 929312,
+      "brotli_bytes": 918592,
       "net_vs_plain": {
         "raw_bytes": 3,
-        "gzip_bytes": 0,
-        "brotli_bytes": 1
+        "gzip_bytes": 2,
+        "brotli_bytes": -1706
       }
     }
   ]

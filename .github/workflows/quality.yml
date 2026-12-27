@@ -64,3 +64,4 @@ jobs:
           node tests/transition-review.browser.mjs "$RUNNER_TEMP/transition-evidence"
           node tests/foundry.browser.mjs "$RUNNER_TEMP/foundry-evidence"
           node tests/ports.browser.mjs "$RUNNER_TEMP/ports-evidence"
+          node tests/illustrations.browser.mjs

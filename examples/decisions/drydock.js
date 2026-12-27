@@ -67,12 +67,9 @@ function clear() {
 
 function emblem(piece) {
   // Both reed ranks deliberately share artwork.
-  const path = piece.name.startsWith('Reed') ? 'M8 28Q10 19 3 12M13 28V4M18 28Q20 18 27 9M9 10V4Q13 0 17 4V10Z'
-    : piece.name === 'Glass' ? 'M4 5H26L22 23H8ZM15 23V29M8 29H22M7 12H24'
-    : piece.name === 'Wick' ? 'M7 28V15H22V28ZM15 15V11Q6 10 16 1Q25 12 15 11'
-    : 'M6 25L8 9H22L24 25ZM11 9V4H19V9M4 26H26M15 20V14';
-  return '<svg aria-hidden="true" viewBox="0 0 30 32" width="25" height="27">' +
-    '<path d="' + path + '" fill="none" stroke="#efd18d" stroke-width="2"/></svg>';
+  const asset = piece.name.startsWith('Reed') ? 'reeds.svg' :
+    '../assets/atelier/' + ({Glass:'prism', Wick:'cord', Lamp:'signal'})[piece.name] + '.webp';
+  return '<img alt="" src="' + asset + '">';
 }
 
 function render() {

@@ -6,3 +6,63 @@ html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:n
 @media(max-width:650px){header.site{align-items:flex-start;flex-direction:column;padding:1rem}main{padding:1rem}.intro{align-items:flex-start;flex-direction:column}.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offer .art{height:100px}.dock{grid-template-columns:1fr}.desk-layout{grid-template-columns:1fr}.workspaces{flex-direction:row}.form-grid{grid-template-columns:1fr}}
 @media(max-width:360px){.offers{grid-template-columns:1fr}.offer>button{display:grid;grid-template-columns:78px 1fr;column-gap:.6rem}.offer .art{height:90px;grid-row:1/4}.offer strong{margin:0}.offer .price{margin:.1rem 0}.toolbar>*{max-width:100%}}
 @media(forced-colors:active){.offer,.dock,.notice,dialog{border:1px solid CanvasText;background:Canvas}.offer[aria-pressed=true]{border:3px solid Highlight}.art{forced-color-adjust:auto}.price,.balance,.status,.error{color:CanvasText}button.primary{background:ButtonFace;color:ButtonText}.preference svg{color:ButtonText}}
+
+/* The same object travels from the sill to inspection and onto the path. */
+body[class^=material-] {
+  --paper:#171d33;--deep:#0b0f21;--line:#575570;--gold:#ffda8b;--muted:#c9cde3;
+  min-height:100vh;background:linear-gradient(#0508188f 0 4.5rem,#0b0f2126 11rem,#0b0f21 44rem),
+    url(../assets/atelier/market.webp) center top / max(100%,65rem) auto no-repeat,var(--deep)
+}
+[class^=material-] header.site {padding-block:.55rem;border-bottom-color:#ffc58155;background:#0b0f21a6;font-size:.94rem}
+[class^=material-] main {max-width:73rem}
+[class^=material-] .intro {min-height:clamp(7rem,15vw,14rem);text-shadow:0 2px 6px black;align-items:end;flex-wrap:wrap}
+[class^=material-] .intro>div:first-child {padding:.6rem 1rem;background:linear-gradient(90deg,#090e22ed 72%,transparent)}
+[class^=material-] .intro h1 {font-size:clamp(1.7rem,3.8vw,3rem)}
+[class^=material-] .balance {background:#15182bed;border:1px solid #a87a45;padding:.55rem 1rem}
+[class^=material-] .offers {gap:.6rem}
+[class^=material-] .offer {border-color:#b78a54;border-radius:.28rem}
+.material-engraved .offer {background:linear-gradient(#30324e,#171b30 72%);box-shadow:inset 0 0 0 4px #151c34,inset 0 0 0 5px #ca935354}
+.material-luminous .offer {background:radial-gradient(ellipse at 50% 30%,#52375d,#171b30 75%)}
+.material-luminous .offer .art {filter:drop-shadow(0 0 15px #fbc57c66)}
+.material-plain .offer {border-color:var(--line)}
+[class^=material-] .offer>button {height:100%;padding:clamp(.65rem,1.1vw,1.1rem);text-align:center;overflow-wrap:anywhere;vertical-align:top}
+[class^=material-] .offer>button:hover {background:#373451}
+[class^=material-] .offer.chosen {outline:3px solid var(--gold);outline-offset:1px}
+.offer .lantern {height:clamp(7rem,13vw,11rem)}
+.lantern {display:block;background:var(--lamp) center center/contain no-repeat;position:relative}
+.lantern svg {position:absolute;width:100%;height:.85rem;top:100%;left:0}
+.wren {--lamp:url(../assets/atelier/wren.webp)}
+.moth {--lamp:url(../assets/atelier/moth.webp)}
+.moon {--lamp:url(../assets/atelier/moon.webp)}
+.star {--lamp:url(../assets/atelier/star.webp)}
+.seed {--lamp:url(../assets/atelier/seed.webp)}
+[class^=material-] .offer strong {font:600 clamp(1.04rem,1.65vw,1.32rem)/1.13 Georgia,serif;margin:1.35rem 0 .45rem}
+[class^=material-] .price {border-top:1px solid #facc7638;padding-top:.45rem}
+[class^=material-] .status:empty {min-height:0;margin:0}
+[class^=material-] .dock {border-radius:.2rem;border-width:1px 0}
+[class^=material-] .path {flex-wrap:wrap;margin-top:.7rem}
+.path[data-lit=true]>svg {display:none}
+#lights {display:flex;flex-wrap:wrap}
+#lights .lantern {width:4.5rem;height:5.25rem;filter:drop-shadow(0 0 12px #f7952f77)}
+#lights svg {display:none}
+#reader-art .lantern {margin:0 auto 1.6rem;height:clamp(7rem,24vh,13rem)}
+@media(max-width:650px) {
+  [class^=material-] header.site {flex-flow:row wrap;gap:.45rem;align-items:center;font-size:.84rem}
+  [class^=material-] nav {order:1}
+  [class^=material-] .intro {gap:.4rem;align-items:start}
+  [class^=material-] .intro>div:first-child {background:#0b0f21c9;padding:.5rem}
+  [class^=material-] .balance {font-size:1rem;padding:.3rem .6rem}
+  [class^=material-] .offer>button {padding:.85rem}
+}
+@media(min-width:361px) {
+  [class^=material-] .offer>button {display:flex;flex-direction:column;align-items:stretch}
+  [class^=material-] .effect {margin-bottom:.55rem}
+  [class^=material-] .price {margin-top:auto}
+}
+@media(max-width:360px) {
+  [class^=material-] .offer>button {text-align:left}
+  [class^=material-] .offer strong {margin:0}
+}
+@media(forced-colors:active) {
+  body[class^=material-], [class^=material-] .offer {background:Canvas;color:CanvasText}
+}

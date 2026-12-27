@@ -392,3 +392,90 @@ main { max-width: 1440px; margin: 20px auto 0; padding: 0 26px; }
 @media(max-width:1050px){.dispatch .dispatch-layout{grid-template-columns:240px minmax(0,1fr)}.dispatch .order-body{grid-template-columns:1fr}.dispatch .repair-drawing{display:grid;grid-template-columns:100px 1fr;gap:20px;border-right:0;padding:0;align-items:center}.dispatch .repair-drawing svg{max-height:100px}.dispatch .repair-drawing figcaption{border:0}.dispatch .order-heading h1{font-size:30px}.workshop-views p{max-width:240px}.mosslight:not([hidden]){grid-template-columns:1.35fr 1fr}.mosslight .game-story{max-width:260px}.mosslight .craft-bench{padding:30px 25px}.mosslight .recipe-heading h2{font-size:32px}}
 @media(max-width:760px){.dispatch .dispatch-layout{display:block}.dispatch .job-shelf{display:block;padding:18px}.dispatch .shelf-heading{display:flex}.dispatch .job-ticket{padding:12px;display:grid;grid-template-columns:55px 1fr;gap:2px 13px}.dispatch .ticket-top{display:contents}.dispatch .ticket-id{grid-row:1/3;align-self:center;font-size:25px}.dispatch .ticket-status{grid-column:2;grid-row:2;max-width:none;min-height:0;text-align:left;font-size:13px}.dispatch .job-ticket strong{grid-column:2;grid-row:1;font-size:17px;margin:0}.dispatch .ticket-owner,.dispatch .ticket-line,.bench-scope{display:none}.workshop-views{flex-wrap:wrap;padding:12px 18px;gap:10px 22px}.workshop-views p{max-width:none;flex-basis:100%;margin:0;font-size:14px}.dispatch .order-heading,.dispatch .order-body{padding-inline:22px}.dispatch .order-strip{padding:16px 22px}.dispatch .order-body{grid-template-columns:1fr}.dispatch .repair-drawing{grid-template-columns:100px 1fr}.dispatch .order-heading h1{font-size:30px}.dispatch .dispatch-status{padding:16px 22px}.handover-record{padding:25px 22px}.handover-row{grid-template-columns:40px 1fr;gap:8px 16px}.handover-row>span:nth-child(3),.handover-row>span:last-child{grid-column:2}.handover-empty{padding:20px}.mosslight:not([hidden]){display:block}.mosslight .game-scene{min-height:500px}.mosslight .craft-bench{padding:30px 26px;border-left:0;border-top:4px double #8d947f;gap:25px}.mosslight .recipe-tab{margin-bottom:25px}.mosslight .materials{display:grid;grid-template-columns:1fr 1fr}.mosslight .materials>div{margin-bottom:5px}.mosslight .game-topline h1{font-size:49px}.mosslight .game-topline{inset:22px 20px auto}.mosslight .game-location{top:112px;left:20px}.mosslight .game-story{left:20px;max-width:260px}.mosslight .game-story p{font-size:20px}.mosslight .bridge-marker{right:12px;top:54%;font-size:13px}.mosslight .game-journal{display:block}.mosslight .game-journal[hidden]{display:none}.mosslight .game-journal>span:first-child{display:none}.mosslight .journal-entry{display:block;margin-top:15px}.journal-spread{display:block;margin:0 18px 18px;padding:25px}.journal-spread ol{margin:20px 0}.journal-spread>p{margin-top:20px}.making-journal summary{padding:20px}}
 @media(prefers-reduced-motion:reduce){.world-complete{transition:none}}
+
+/* Keep the order, the object and the disputed label visible together. */
+.gallery-bar {min-height:54px}
+main {margin-top:12px}
+.dispatch .dispatch-masthead {padding-block:8px}
+.dispatch .workshop-views {padding-block:3px}
+.dispatch .order-strip {padding-block:10px}
+.dispatch .order-heading {padding-top:18px}
+.dispatch .order-heading h1 {font-size:clamp(1.7rem,3.6vw,3.65rem);letter-spacing:-.052em}
+.dispatch .order-body {padding-block:17px}
+.dispatch #repair-object {display:block;width:100%;height:auto;max-height:270px;object-fit:contain;filter:drop-shadow(0 10px 6px #22160026);margin-bottom:18px}
+.dispatch #repair-object[src$="/lamp.webp"] {filter:hue-rotate(210deg) drop-shadow(0 10px 6px #18150726)}
+.dispatch .customer-slip {background:#f1edcf;border:0;border-left:3px solid #af731b}
+.dispatch .customer-slip .mono {color:#62450c}
+.dispatch .order-decision h2 {margin-bottom:0}
+.dispatch .decision-intro {margin:4px 0 12px}
+.dispatch .address-option {margin:0}
+@media(min-width:1060px) {
+  .dispatch .order-body {grid-template-columns: minmax(0,.84fr) minmax(0,1.48fr)}
+  .dispatch fieldset {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(max-width:760px) {
+  .gallery-bar {gap:0;padding:6px 12px 0}
+  main {margin:0;padding:0}
+  .dispatch .dispatch-masthead {padding:4px 12px}
+  .dispatch .job-shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}
+  .dispatch .shelf-heading {grid-column:1/-1;margin:0}
+  .dispatch .job-ticket {display:flex;flex-direction:column;padding:7px;gap:5px}
+  .dispatch .ticket-id {font-size:1.04rem;align-self:start}
+  .dispatch .ticket-status {order:1;font-size:.75rem;line-height:1.15}
+  .dispatch .job-ticket strong {font-size:.875rem;min-height:0}
+  .dispatch .order-heading,.dispatch .order-body {padding:12px 15px 0}
+  .dispatch .order-body {padding-bottom:1.25rem;gap:.7rem}
+  .dispatch .repair-drawing {grid-template-columns:76px 1fr;border:0;gap:14px}
+  .dispatch #repair-object {margin:0}
+  .dispatch .repair-drawing figcaption {padding:0;gap:0}
+  .dispatch .workshop-views {gap:.2rem 1rem}
+  .dispatch .workshop-views p {font-size:.8rem;padding-block:0 .25rem}
+  .dispatch .order-heading h1 {font-size:1.6rem}
+  .dispatch .order-kicker {margin-bottom:5px}
+  .dispatch .address-option {margin-top:5px}
+  .dispatch .customer-slip {padding:9px 13px}
+  .dispatch .customer-slip p {font-size:1.03rem}
+}
+/* Put the recipe in reach of the hook. The two world states use the same crop. */
+.mosslight:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+.mosslight .game-scene {grid-area:1/1;min-height:clamp(605px,53vw,750px)}
+.mosslight .world-image,.mosslight .world-complete {object-position:50% 50%}
+.mosslight .craft-bench {grid-area:1/1;align-self:end;justify-self:start;z-index:4;
+  margin:1.65rem;max-width:23rem;gap:1.05rem;background:#11262af2;color:#fff4d8;
+  border:1px solid #adaa79;border-radius:1.8rem .35rem;box-shadow:0 6px 28px #07131266,inset 0 0 0 4px #11262a,inset 0 0 0 5px #adad7344;
+  padding:1.35rem 1.55rem}
+.mosslight .recipe-tab {display:none}
+.mosslight .recipe-heading {display:flex;align-items:center;gap:1rem}
+.mosslight .recipe-number {display:block;width:4.2rem;height:5.7rem;object-fit:contain;filter:drop-shadow(0 0 10px #e4924066)}
+.mosslight .recipe-heading .mono {font-size:.87rem;color:#ffd380;margin-bottom:.3rem}
+.mosslight .recipe-heading h2 {font-size:1.8rem}
+.mosslight .recipe-side>p {font:1.05rem/1.35 Georgia,serif;margin:.5rem 0 0}
+.mosslight .materials {display:flex;gap:0 1.1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.mosslight .materials>div {flex:1 1 8rem;padding:.45rem 0;border-block:1px solid #78846b;margin:0}
+.mosslight .materials small,.mosslight #craft-status {color:#c7d9c2;font-size:.825rem}
+.mosslight .materials strong {color:#ffd380;font-size:1.25rem}
+.mosslight .game-actions button {color:#1b2926;background:#ffd380;border:1px solid #fff3ad;font-weight:bold}
+.mosslight .game-actions button:hover:not(:disabled) {background:#ffe5a9}
+.mosslight .game-actions button:focus-visible {outline-color:#fff}
+.mosslight .game-actions button:disabled {background:transparent;color:#ffe1a0}
+.mosslight #craft-status {margin:.5rem 0 0;line-height:1.38}
+.mosslight .game-story {left:auto;right:1.8rem;max-width:18rem;bottom:2.4rem}
+.mosslight .bridge-marker {top:44%;left:62%;right:auto}
+.mosslight .game-scene[data-phase=crafted] .bridge-marker {border:1px solid #ffd380;color:#ffd380}
+.mosslight .game-scene[data-phase=lit] .bridge-marker {background:#ffe5a9;color:#142327}
+.mosslight .game-scene[data-phase=lit] .bridge-marker>span:first-child {color:#593310}
+@media(max-width:880px){
+ .mosslight:not([hidden]) {display:block}
+ .mosslight .game-scene {min-height:clamp(300px,78vw,440px)}
+ .mosslight .craft-bench {margin:-1rem .75rem .7rem;max-width:none;padding:1rem 1.2rem;gap:.6rem}
+ .mosslight .game-topline {inset:.8rem 1rem auto}
+ .mosslight .game-topline h1 {font-size:2.35rem}
+ .mosslight .game-location {left:1rem;top:5.5rem}
+ .mosslight .bridge-marker {left:auto;right:.6rem;top:39%;max-width:8rem}
+ .mosslight .game-story {left:1rem;right:auto;bottom:1.6rem;max-width:80%;padding:.4rem .8rem}
+ .mosslight .game-story p {font-size:1rem;margin:0}
+ .mosslight .game-story .mono {display:none}
+ .mosslight .recipe-heading h2 {font-size:1.55rem}
+ .mosslight .recipe-number {width:3.2rem;height:4.3rem}
+ .mosslight .art-credit {bottom:1.1rem}
+}

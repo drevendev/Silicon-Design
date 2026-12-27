@@ -1,5 +1,7 @@
 # Nightjar: inspect the decision, not just the first frame
 
+**27 December 2026.** See the [revised exchange](exchange.html), [matched captures](../comparison/index.html), [Steam study](../../research/steam-interface-study.md) and [audit](../../research/release-2026-12-27-2.md). Local WebP illustrations now ship inside the three standalone exchange files. Their current sizes and hashes are in [material-costs.json](material-costs.json). The November descriptions and evidence below refer to their original revision.
+
 Original fictional offline teaching examples for [release 2026.11.17.1](../../research/release-2026-11-17.md). No account, service, model, real purchase or third-party art. Source/code/vector material is original under the repository MIT license; system fonts only. These are new teaching artifacts, not historical before/after product evidence or independent model outcomes.
 
 ## Brief and composition

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90">
+ <defs>
+  <linearGradient id="leaf" x2=".6" y2="1"><stop stop-color="#fff5a2"/><stop offset=".5" stop-color="#c5b257"/><stop offset="1" stop-color="#628054"/></linearGradient>
+  <g id="reed"><path d="M40 84Q39 36 50 9Q44 41 46 84Z" fill="url(#leaf)"/>
+   <rect x="46" y="3" width="8" height="27" rx="4" fill="#a95427" stroke="#573014" transform="rotate(7 50 9)"/>
+   <path d="M48 22L50 6" stroke="#f9b762" stroke-width="2"/></g>
+ </defs>
+ <use href="#reed" transform="rotate(-27 46 77)"/><use href="#reed"/><use href="#reed" transform="rotate(20 46 77)"/>
+ <path fill="url(#leaf)" d="M39 80Q32 56 6 36Q32 46 44 70Q63 43 84 39Q58 56 50 80Z"/>
+ <path stroke="#b85127" stroke-width="6" d="M33 69L55 66M34 65L54 69"/><path stroke="#f4934b" stroke-width="2" d="M33 67L55 64M34 63L54 67"/>
+</svg>

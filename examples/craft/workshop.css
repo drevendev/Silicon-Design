@@ -8,3 +8,29 @@ h1{overflow-wrap:anywhere}.controls,.modes{min-width:0}.modes{flex-wrap:wrap}
 @media(max-width:520px){.purchase{grid-template-columns:minmax(0,1fr)}.purchase input{max-width:7rem}.buy{overflow-wrap:anywhere}}
 
 .controls select{min-height:44px;max-width:100%;padding:.5rem;border:1px solid #75858a}select:focus-visible{outline:3px solid #ad4816;outline-offset:3px}@media(max-width:520px){.object{flex-direction:column}}
+
+/* The controlled baseline still renders the original cube. */
+body[data-version=corrected] {background:#f4efe5;color:#2c3029}
+[data-version=corrected] header {background:#242f2d;padding-block:.75rem}
+[data-version=corrected] .brand {color:#fff3d4;font:1.55rem Georgia,serif;text-decoration:none}
+[data-version=corrected] .event {background:#f5d490;color:#392d17;max-width:none;border:0}
+[data-version=corrected] .offer {background:#fffaf0;border:1px solid #ac9f86;border-radius:0}
+[data-version=corrected] .object {min-height:4.7rem}
+.object img,#quote img {width:clamp(3.2rem,6.3vw,5.5rem);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 4px #44200636)}
+[data-version=corrected] #quote img {float:right}
+[data-version=corrected] .inspect {color:#29281c;text-decoration-color:#c49c64;text-underline-offset:.2em}
+[data-version=corrected] .price {color:#75451f;font-weight:650}
+[data-version=corrected] .opening {margin-bottom:1rem}
+[data-version=corrected] .opening h1 {max-width:23ch;font-size:clamp(1.7rem,3.8vw,3rem)}
+[data-version=corrected] .buy:enabled {background:#235346;border-color:#153529}
+[data-version=corrected] .buy:hover:enabled {background:#163b31}
+[data-version=corrected] .balance {color:#75451f;font-weight:650}
+@media(max-width:520px) {
+  [data-version=corrected] header {gap:.6rem}
+  [data-version=corrected] .event {font-size:.875rem}
+  [data-version=corrected] .opening {gap:0}
+  [data-version=corrected] .controls {gap:.5rem}
+  [data-version=corrected] main {padding-top:.6rem}
+  [data-version=corrected] .object {flex-flow:row wrap;align-items:center}
+  [data-version=corrected] .object h2 {flex:1 1 9rem}
+}

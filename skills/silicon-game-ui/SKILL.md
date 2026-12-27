@@ -19,6 +19,8 @@ For the project page or listing, use the [itch.io guide](references/itch-page.md
 
 ## Compose the play decision
 
+For a new screen or a substantial revision, use [playable references](references/visual-direction.md). Before styling, name the visible object, the action beside it and the consequence that survives. Compare these with an inspected in-game frame. Carry a specific relationship into the build and reject a weak first pass at actual play size.
+
 Before substantive composition, visually inspect a comparable genre/task screen; prefer first-party shipped UI. Bound research to the task and budget, reusing suitable inspected references for local fixes. An article header is not inspection. If unavailable, disclose the specific gap before composing; do not discover the omission only in the final report. Transfer grouping, density and action relationships, not skins/features. Distinguish shipped, promotion, concept and unknown provenance.
 
 Identify input, resolution, distance, UI scale, languages and safe areas. Choose grid/rows from actual count/growth and recognition/comparison/sorting. Budget usable space after chrome/status. Fit bounded assortments at base size; narrow/enlarged reflow may scroll. Tiny text, hidden offers or needless pagination do not establish fit.
@@ -67,4 +69,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/docs/products/games.md).

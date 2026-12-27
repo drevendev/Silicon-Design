@@ -1,5 +1,7 @@
 # Three small worlds, three ways into one street
 
+**[20 examples before and after](https://drevendev.github.io/Silicon-Design/examples/comparison/)** / [Current audit](../research/release-2026-12-27-2.md) / [Original art and generation prompts](assets/atelier/PROVENANCE.md)
+
 **[Live gallery](https://drevendev.github.io/Silicon-Design/)** &nbsp; **[Field Notes direction comparison](https://drevendev.github.io/Silicon-Design/examples/field-notes-directions.html)**
 
 [Issue #8](https://github.com/drevendev/Silicon-Design/issues/8) showed why category styling was insufficient. The [application notes](../research/issue-8-application.md) connect research to revised principles, all five skills and these prototypes.

@@ -15,6 +15,8 @@ In games and apps, treat disclosures and dropdowns as a last resort by owner pre
 
 ## Compose the work
 
+Carry one inspected relationship through implementation. For a service desk, can the selected physical item, its unresolved decision and the receipt be followed in one place? For a reading surface, can you see what is being compared without a hero explaining it? Check the first useful viewport and a changed state. Recompose a weak region when a decorative skin leaves the original hierarchy failure intact.
+
 Before composing, find and visually inspect comparable category/task UI; prefer first-party. A page without that screen does not count: replace it or disclose the gap before using product evidence. Distinguish shipped/promotion/concept/unknown provenance. Reuse inspected material for local fixes; transfer grouping/density/action relationships, not skins/capabilities.
 
 Name the dominant object, statement, action and critical values. Choose grid/rows from count/growth, recognition/comparison/sorting. Budget space after chrome/status; fit bounded sets intended together without scrolling at base size. Sketch against the existing reading model before replacing it. Narrow/enlarged text may scroll; tiny text, clipped/hidden content or needless pagination do not establish fit.
@@ -35,4 +37,4 @@ Extend/remap colours coherently within scope. Trace text/icon SVG fill/stroke/cu
 
 Check capacity, minimum width/long translations, themes, growth/live values, actual zoom and reduced motion; recheck consumers. Before delivery compare same-state original/result for noise, hierarchy and action clarity when available; otherwise inspect the result and disclose the missing baseline. Correct within budget; record removals/justified retentions. Report task-relevant shared defects outside edit scope. Separate technical coverage, unresolved craft and owner acceptance; source checks prove neither rendering/input nor compliance/audience effects.
 
-Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/checklists/design-review.md).
+Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/checklists/design-review.md).

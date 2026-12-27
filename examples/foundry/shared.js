@@ -10,12 +10,11 @@ const name = t('Signal Foundry', 'Сигнальный цех');
 document.title = name + (range ? t(' / Range', ' / Тир') : '');
 document.querySelector('header').innerHTML = `
   <nav class="row">
-    <strong>${t('Fictional exercise', 'Учебный пример')}</strong>
+    <h1>${name}</h1>
     <a href="index.html${suffix}">${t('Workshop', 'Мастерская')}</a>
     <a href="range.html${suffix}">${t('Range', 'Тир')}</a>
     <a id="language" lang="${t('ru','en')}" href="${page}${ru ? '' : '?lang=ru'}">${t('Русский','English')}</a>
-  </nav>
-  <h1>${name}</h1>`;
+  </nav>`;
 
 function focusOn(el) {
   el.focus({preventScroll:true});

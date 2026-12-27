@@ -1,6 +1,6 @@
 ---
 name: silicon-design-review
-description: Review interface usefulness, character and design defects, including itch.io game pages. Report evidence and verify requested fixes within the reviewed scope.
+description: Audit an existing interface, game HUD or itch.io page for visual quality, hierarchy, usability and interaction defects. Report located findings and evidence. Keep review-only requests read-only.
 ---
 
 # Silicon design review
@@ -16,6 +16,12 @@ Find an existing consumer of the same decision. Reuse its component, formatter, 
 In games and apps, treat disclosures and dropdowns as a last resort by owner preference. Remove repetition, show short milestones and keep frequent commands beside their object. Check details, selects and custom menus. A different chevron costs the same press. Justify hiding long secondary material and retain native semantics, names, touch, keyboard, focus return and safeguards.
 
 ## Select checks
+
+For a visual audit, record the initial verdict before fixes. Start with the actual frame at small and intended viewing sizes. What is the subject, what can I do now, and where does the consequence land? Compare with the accepted brief and a task-matched, inspected screen when available. Cite the relationship, the mismatch and its effect. Label a missing comparison or unobserved state explicitly.
+
+Try removing the title and swapping the artwork mentally. Would a different game or business still fit without changing the controls? Are the objects distinguishable, selected copy visible, costs attached and the action in reach? A decorative banner can leave an anonymous form intact. Check a settled second state. Judge a data table by comparison speed and fidelity, a reading surface by reading order, a game by the visible decision and world. Avoid rewarding detail for its own sake.
+
+For a collection, inventory routes, variants, deliberately broken controls and historical baselines. Group shared causes while naming affected examples and exceptions. For each finding give location, impact, severity, evidence, a narrow repair and a falsifiable recheck. Keep technical checks, visual judgment and owner verdict independent. When authorized to file issues, connect findings to the affected revision and report what would close each one.
 
 For an itch.io game page, compare the browse cover at listing size, title art, launch or download, first lines and real play. What would a visitor expect to do? Check that a screenshot or the build supports that expectation. Inspect the native action over its backdrop, artwork seams, sidebar visibility, controls and credits on wide and narrow layouts. Distinguish a local preview, a resized desktop embed and an actual phone launch. Keep review separate from publishing.
 
@@ -41,4 +47,4 @@ Compare same-state original/result for noise, hierarchy and action clarity when 
 
 Winners' criticism still matters: QA/preference is not acceptance. Separate input/asset/capture/adapter defects from implementation, source/native input, palette math/rendering, resize/zoom and screenshots/AT. Separate craft from operation/access; audience/compliance/superiority claims need evidence.
 
-Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/templates/REVIEW.md).
+Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/templates/REVIEW.md).

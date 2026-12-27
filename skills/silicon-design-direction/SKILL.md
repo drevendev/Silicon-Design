@@ -11,6 +11,8 @@ Block U+00B7 anywhere in authored text, including prose, docs, examples, standal
 
 ## Choose the work
 
+Turn an inspected reference into a testable direction. Name the task, strongest silhouette or type relationship, where the eye goes next and the element that carries the product's identity. Describe a relationship to transfer and a visible failure that would reject it. Check the real content at thumbnail and working sizes. When a screen still reads like an unrelated template, change its composition before adding finish.
+
 Inspect revision, content/assets/components, accepted changes and capacity/growth. Identify person/task/environment/intended feeling; separate requirements/plans/speculation. Ask only about consequential gaps.
 
 Before composing, find and visually inspect comparable category/task UI and provenance. A page without that screen does not count: replace it or disclose the gap before using product evidence. Reuse inspected material for local fixes; transfer relationships, not skins. Choose reading model from task/count; budget space after chrome without tiny text or hidden content.
@@ -33,4 +35,4 @@ Subtract redundant labels/help/frames within scope only when meaning stays visua
 
 Before delivery compare original/selected composition for noise and hierarchy when a baseline exists; otherwise inspect the selected frame and disclose the missing comparison. Record removals/justified retentions, changed roles and tradeoffs in DESIGN.md when needed. Sheets/states are conditional. Separate proposal/implementation, technical checks, craft judgment and owner acceptance. Invent no audience effects/checks; continue authorized reversible work without another approval sequence.
 
-Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/docs/workflow.md).
+Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/docs/workflow.md).

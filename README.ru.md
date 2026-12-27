@@ -21,7 +21,7 @@
 ## Что внутри
 
 - [Типографика](docs/foundations/typography.md), [палитры](docs/foundations/color.md), [композиция](docs/foundations/layout.md), [взаимодействие](docs/foundations/interaction.md) и [доступность](docs/foundations/accessibility.md).
-- Пять [скиллов](README.md#skills): выбор направления, дизайн-система, реализация интерфейса, игровой UI и ревью. [Подключение](docs/adoption.md).
+- Шесть [дизайн-скиллов](README.md#skills) для выбора направления, дизайн-системы, реализации интерфейса, игрового UI, аудита и точечного исправления. В комплект также входит blind-test. [Подключение](docs/adoption.md).
 - [Три переделанных примера и скриншоты](examples/README.md#preview): журнал городских наблюдений, рабочий стол ремонтной мастерской и вечер фонарщика. У каждого — свой сценарий и результат действия.
 - [Брифы](examples/README.md), [разбор новой версии](examples/REVIEW.md) и [исходная критика](research/specimen-critique.md).
 - [Наши практики](research/our-practice.md), [подробное извлечение принципов из десяти репозиториев](research/deep-read.md) и [реестр источников](research/sources.md).
@@ -33,6 +33,10 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.27.1.** В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех пяти навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
+**Версия 2026.12.27.2** / [20 экранов до и после](https://drevendev.github.io/Silicon-Design/examples/comparison/?lang=ru) / [Пять игр и разбор референсов](research/steam-interface-study.md)
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.1) &nbsp; [Описание релиза](research/release-2026-12-27.md) &nbsp; [Предыдущий релиз](research/release-2026-12-24.md).
+Выберите фонарь в [ночной лавке](https://drevendev.github.io/Silicon-Design/examples/decisions/exchange.html?lang=ru) и проследите за ним до тропы. Для аудита используйте [silicon-design-review](skills/silicon-design-review/SKILL.md), для исправления конкретной ошибки — [silicon-design-fix](skills/silicon-design-fix/SKILL.md).
+
+В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех шести навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
+
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.2) &nbsp; [Описание релиза](research/release-2026-12-27-2.md) &nbsp; [Предыдущий релиз](research/release-2026-12-27.md).

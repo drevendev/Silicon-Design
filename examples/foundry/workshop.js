@@ -34,29 +34,17 @@ document.querySelector('main').innerHTML = `
     <button id="modal">${t('Dialog','Диалог')}</button>
   </div>
   <div id="mount"><div id="frame"><section aria-labelledby="jobTitle">
-    <div class="row"><h2 id="jobTitle">${t('01 / Lens furnace','01 / Печь')}</h2>
+    <div class="furnace"><div class="row"><h2 id="jobTitle">${t('01 / Lens furnace','01 / Печь')}</h2>
       <button id="help">${t('Help','Помощь')}</button></div>
-    <p>${example}</p>
+    <p>${example}</p></div><div class="recipe">
     <ol class="steps">${stage.map((s,i)=>`<li><b>0${i+1}</b>${s}</li>`).join('')}</ol>
     <div class="product">
-      <svg id="partArt" viewBox="0 0 100 80" width="100" height="80" aria-hidden="true">
-        <ellipse cx="46" cy="68" rx="42" ry="7" fill="#e1ceb0"/>
-        <g transform="rotate(-28 50 40)">
-          <g id="lens">
-            <ellipse cx="46" cy="41" rx="40" ry="26" fill="#153d48"/>
-            <ellipse cx="51" cy="36" rx="40" ry="26" fill="#da8644" stroke="#153d48" stroke-width="3"/>
-            <ellipse cx="51" cy="36" rx="32" ry="20" fill="#ffc15d" stroke="#153d48" stroke-width="2"/>
-            <path d="M25 35Q40 13 68 25L54 25Q38 25 25 35" fill="#fff5c8"/>
-            <path d="M35 50Q70 58 79 34Q66 48 35 50" fill="#bb5529"/>
-          </g>
-          <g id="prism" style="display:none" stroke="#153d48" stroke-width="3" stroke-linejoin="round">
-            <path fill="#ffc15d" d="M12 52L44 9 90 31 64 72Z"/>
-            <path fill="#c66b31" d="M44 9L64 72 90 31Z"/>
-          </g>
-        </g>
-      </svg>
+      <span id="partArt" aria-hidden="true">
+        <img id="lens" src="../assets/atelier/lens.webp" alt="">
+        <img id="prism" src="../assets/atelier/prism.webp" alt="">
+      </span>
       <h3><span id="productName"></span>
-        <small>${t('Optics, amber glass','Оптика, янтарное стекло')}</small></h3>
+        <small id="material"></small></h3>
       <span class="unit" id="price"></span>
       <span class="unit" id="stock"></span>
       <label>${label} <input id="qty" type="number" value="1" min="1" max="9" required></label>
@@ -79,14 +67,15 @@ document.querySelector('main').innerHTML = `
       <button id="effect" aria-label="${t('Polishing','Шлифовка')}" aria-describedby="hint">✧</button>
     </div>
     <div id="hint" role="tooltip" hidden>${tip}</div>
-    <hr>
+    </div>
+    <div class="book">
     <h3>${t('Recipe book','Книга рецептов')}</h3>
     <div id="recipeCost"></div>
     <p id="balance"></p>
     <details id="history"><summary>${t('Why the counts differ','Почему числа различаются')}</summary>
       <p>${t('A queued job reserves its ore. Starting spends that reservation. A pause keeps the paid glass in the furnace. Incoming shipments cannot fund an order until they arrive.',
       'Заказ в очереди резервирует руду. При запуске резерв списывается. На паузе стекло остаётся в печи. Поставка доступна только после разгрузки.')}</p>
-    </details>
+    </details></div>
   </section></div></div>
   <dialog id="host" aria-label="${t('Furnace','Печь')}"><form method="dialog"><button>${back}</button></form></dialog>
   ${sheet('helpPanel', t('Furnace','Печь'), `<p>${t('Queue the last three ore. Start the job and change the recipe. Check which batch you collect.',
@@ -154,6 +143,8 @@ function paint() {
   byId('price').textContent = t('Unit','Цена') + ' ◆ ' + price();
   byId('productName').textContent = plan ? t('Prism for a signal lamp','Призма сигнального фонаря') :
     t('Long-range signalling lens','Сигнальная линза дальнего действия');
+  byId('material').textContent = plan ? t('Optics, clear glass','Оптика, прозрачное стекло') :
+    t('Optics, amber glass','Оптика, янтарное стекло');
   byId('lens').style.display = plan ? 'none' : '';
   byId('prism').style.display = plan ? '' : 'none';
   document.querySelector('[data-stock="4"]').disabled = phase === 'queued';
