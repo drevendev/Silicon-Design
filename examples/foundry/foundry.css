@@ -42,7 +42,8 @@ hr {border:none; border-top:1px solid var(--rule); margin:1rem 0}
 #operation article {padding:.7rem 0; border-top:1px solid var(--rule)}
 #operation output,#nextCost {display:block; min-height:3.3em}
 #operation button {margin:.25rem .25rem .25rem 0}
-#advance {min-inline-size:8em}
+/* Reserve the full localized Resume width before a batch starts. */
+#advance {inline-size:min(10em,100%); flex:none}
 #operation article:first-child {display:flex; flex-wrap:wrap; align-content:start}
 #operation article:first-child :is(h3,output) {width:100%}
 .milestones {padding:0; list-style:none}
