@@ -1,3 +1,4 @@
+import { checkRenderedCopy } from '../tools/rendered-copy.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -29,6 +30,7 @@ async function visibleFocus(page, selector) {
 
 // Exercise dynamic text and responsive pseudo-elements that a source scan can miss.
 async function checkCopy(page) {
+  await checkRenderedCopy(page, 'port interaction');
   const values = await page.evaluate(() => {
     const texts = [document.body.innerText];
     for (const el of document.body.querySelectorAll('*')) {
@@ -38,7 +40,7 @@ async function checkCopy(page) {
     }
     return texts.filter(Boolean).join('\n');
   });
-  assert.doesNotMatch(values, /[·•‧∙⋅●◦・⦁]/);
+  assert.doesNotMatch(values, /[•‧∙⋅●◦・⦁]/);
 }
 
 async function checkFit(page) {

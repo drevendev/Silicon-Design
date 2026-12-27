@@ -6,6 +6,8 @@
 
 The [Nightjar inspection bench](decisions/transition-review.md) now includes two timed shops, a board with simultaneous changes and a three-turn harbour crossing.
 
+In **[Signal Foundry](foundry/index.html)**, spend the last ore and switch the next recipe. [The range](foundry/range.html) takes an archer from inspection to a growing sight tree. Both are fictional EN/RU exercises. [Review paths](../docs/foundry.md) and [verification](VERIFICATION.md#signal-foundry).
+
 **[Glass Post](itch/index.html)** is a separate fictional itch.io project page study. Open the HTML directly or serve the folder. Compare the small browse cover, inspect the theme and run both deliveries. [Art and editor mapping](itch/ART.md) and [verification](VERIFICATION.md#glass-post-on-itchio).
 
 ## One brief, three working alternatives

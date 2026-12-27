@@ -12,6 +12,8 @@ For repeated-use work, start compact. Rank identifiers, search keys, methods/typ
 
 Subtract bands, captions, separators and containers whose removal loses no decision. Keep summaries that support planning and legends that explain codes. One-line headers and bounded date columns can save space, but calendars and long content may need another structure. Compare visible useful rows before/after only where row comparison matters; row count does not justify tiny text or unusable targets.
 
+For a repeated command, try a visible action by the item. [The foundry exercise](../foundry.md) shows when a disclosure earns its cost and how to find the working component before adding a second cost summary.
+
 ## Preserve meaning and state
 
 Keep informative semantic status colour with text/shape; measure the actual pair and role rather than removing colour by default. Explain unfamiliar codes near the representation and make item detail reachable through supported pointer, keyboard and touch paths. A detail view may suffice without a tooltip on every cell.

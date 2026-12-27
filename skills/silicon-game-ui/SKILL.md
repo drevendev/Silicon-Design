@@ -7,7 +7,11 @@ description: Design or refine game HUDs, menus and feedback for the playfield, r
 
 Inspect current revision, loop/world, contracts, accepted changes, text/assets and capacity/growth. Carry brief/DESIGN.md owner preferences through shared controls. Separate speculation; static work needs no invented flows/saves.
 
-In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
+
+Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
+
+In games and apps, treat disclosures and dropdowns as a last resort by owner preference. Remove repetition, show short milestones and keep frequent commands beside their object. Check details, selects and custom menus. A different chevron costs the same press. Justify hiding long secondary material and retain native semantics, names, touch, keyboard, focus return and safeguards.
 
 ## Present a game on itch.io
 
@@ -30,6 +34,8 @@ Keep the objective readable from opening through settlement. Put a last action's
 After a reorder, who gains or loses support and where will attacks land? Distinguish copies, slots and unique contributors through upgrades. Track equipment.
 
 Can players count stock once across a preview and see what stays? Show why work stopped and what restarts it. Withdraw early warnings when priorities change. Keep current quantities visible beside forecasts. Check input assumptions and the last action that still counts.
+
+For production, repeated slots, evolving maps and battle reports, use the relevant [transition exercises](references/transitions.md). Can a viewer track the chosen recruit from draft to impact and back to the same slot? Separate that answer from preference.
 
 ## Material and feedback
 
@@ -61,4 +67,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/4afb5d7de32eb0afbb7fe5004d40274fef4e49cf/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/docs/products/games.md).

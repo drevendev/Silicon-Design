@@ -7,7 +7,11 @@ description: Implement or refine website and application interfaces within their
 
 Inspect revision/UI, DESIGN.md, content/components, accepted changes and supplied arrangement/capacity/growth. Separate requirements from speculation; preserve scope/brand and explicit brief/DESIGN.md owner preferences across shared branding, navigation, content and pseudo-elements. Local fixes need one direction.
 
-In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
+
+Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
+
+In games and apps, treat disclosures and dropdowns as a last resort by owner preference. Remove repetition, show short milestones and keep frequent commands beside their object. Check details, selects and custom menus. A different chevron costs the same press. Justify hiding long secondary material and retain native semantics, names, touch, keyboard, focus return and safeguards.
 
 ## Compose the work
 
@@ -31,4 +35,4 @@ Extend/remap colours coherently within scope. Trace text/icon SVG fill/stroke/cu
 
 Check capacity, minimum width/long translations, themes, growth/live values, actual zoom and reduced motion; recheck consumers. Before delivery compare same-state original/result for noise, hierarchy and action clarity when available; otherwise inspect the result and disclose the missing baseline. Correct within budget; record removals/justified retentions. Report task-relevant shared defects outside edit scope. Separate technical coverage, unresolved craft and owner acceptance; source checks prove neither rendering/input nor compliance/audience effects.
 
-Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/4afb5d7de32eb0afbb7fe5004d40274fef4e49cf/checklists/design-review.md).
+Optional depth: [review checklist](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/checklists/design-review.md).

@@ -4,9 +4,11 @@ Choose type for the content, language, device and reading distance. These are Si
 
 ## Separate facts by role
 
-Across all generated UI and locales, never join labels or values with a middle dot (U+00B7) or a similar bullet. This Silicon Design convention covers HUDs, controls, cards, tooltips, navigation and responsive variants. Group related facts with spacing and alignment. For example, put “Wave 1 / 8” by the progress meter and give “3 turns left” its own emphasis near the action. Name the farm once. Omit “Always active” when it explains no rule. Preserve mathematical operators and meaningful units.
+Silicon Design rejects U+00B7 anywhere in authored text, including standalone snippets, documents, prototypes, accessible names, math and units. Write the code point to discuss the rule. Use × for multiplication when appropriate. Keep original user material and third-party notices intact.
 
-Check source strings, translations, HTML entities and CSS generated content, then inspect the rendered states at desktop and mobile widths. [Local copy checks](../../CONTRIBUTING.md) cover literal forms.
+Give “Wave 1 / 8” to the progress meter. Put “3 turns left” by the action. In a workshop, place output on the item, duration beside its clock, progress on the active job and a blocked reason by the affected command. Separate facts with spacing and alignment. Avoid substitute bullets, pipes or runs of punctuation.
+
+Before delivery and after any revision, scan decoded sources and translations, then exercise the [rendered checks](../../CONTRIBUTING.md) at narrow and wide layouts. Include generated CSS, tooltips, labels, live announcements and states reached only after input. Record the surface, locale and state. Correct every authored hit before acceptance.
 
 ## Choose and test the family
 

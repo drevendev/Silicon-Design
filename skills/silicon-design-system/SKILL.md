@@ -7,7 +7,11 @@ description: Define typography, semantic roles, tokens and component contracts f
 
 Reuse current direction, token format and sound components, including explicit brief/DESIGN.md owner preferences in shared roles and states. Across screens share semantic roles, type/numbers, icons, density, chrome and control/state implementations; explain task exceptions. Local fixes need no kit/framework/specimen.
 
-In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
+
+Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
+
+In games and apps, treat disclosures and dropdowns as a last resort by owner preference. Remove repetition, show short milestones and keep frequent commands beside their object. Check details, selects and custom menus. A different chevron costs the same press. Justify hiding long secondary material and retain native semantics, names, touch, keyboard, focus return and safeguards.
 
 ## Meaning and roles
 
@@ -33,4 +37,4 @@ Compact interactive glyphs may use larger unframed hit areas; interaction need n
 
 Report contracts, measured pairs and checked/failed/untested. Readability defects remain unresolved; technical passes establish neither craft quality, owner acceptance nor compliance.
 
-Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/4afb5d7de32eb0afbb7fe5004d40274fef4e49cf/docs/foundations/color.md).
+Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/c0b7f9d23c34e54eaf83d161a069f84571693a7d/docs/foundations/color.md).
