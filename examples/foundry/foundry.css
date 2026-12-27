@@ -94,3 +94,91 @@ hr {border:none; border-top:1px solid var(--rule); margin:1rem 0}
 }
 
 .footer {display:flow-root; min-height:9.5rem}
+
+/* Firelight against blackened steel. Only the furnace owns the warm action colour. */
+:root {--ink:#fff1d2;--paper:#13232f;--sea:#85e0d4;--rust:#ffbd76;--rule:#496068;
+  background:radial-gradient(ellipse at 18% 0,#294557,transparent 58rem),#071119;color-scheme:dark}
+body {max-width:76rem;padding-block:0 2rem}
+nav {border:0;border-bottom:1px solid var(--rule)}
+h1 {margin-right:auto;font-size:clamp(1.35rem,3vw,2rem);font-weight:400;letter-spacing:0}
+nav a {text-decoration-color:var(--rust)}
+section, dialog {border:1px solid var(--rule);box-shadow:0 10px 24px #02091655}
+button,input {background:#1b3444;border:1px solid #587888}
+button:hover {background:#284e5d}
+button.primary,button.primary:hover,button[aria-pressed=true]:not(.node) {color:#261104;background:#ffbc64;border-color:#ffe19f}
+button.primary:hover {background:#ffdf8d}
+button:disabled,button[aria-disabled=true],button.primary[aria-disabled=true]:hover {background:#11222c;color:#b1bfbe;border-color:var(--rule)}
+:focus-visible {outline-color:#98ecff}
+#hint {color:#261104}
+#mount + dialog {padding:.6rem}
+#frame section {padding:0;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.furnace {background:linear-gradient(transparent 46%,#071119ee 99%),url(../assets/atelier/kiln.webp) 29% center/cover;
+  min-height:30rem;display:flex;flex-direction:column;justify-content:end;padding:1.75rem;text-shadow:0 2px 6px black}
+.furnace h2 {margin:0 auto 0 0;font-size:clamp(2rem,4vw,3rem)}
+.furnace p {margin-bottom:0}
+.recipe,.book {padding:1.4rem;min-width:0}
+#frame .steps {margin:0 0 1.3rem;border-top:none;gap:.45rem}
+.steps li {padding-top:0;font-size:.95rem}
+.product {gap:.6rem 1rem}
+#partArt img {width:5.7rem;height:5.7rem;object-fit:contain;display:block;filter:drop-shadow(0 5px 6px #0008)}
+.product h3 {flex:1 1 calc(100% - 7rem);font:500 1.55rem/1.12 Georgia,serif}
+.product small {margin-top:.25rem;color:#c3d6d5;font:1rem system-ui}
+#price {color:var(--rust)}
+.product label {margin-left:auto}
+#operation {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#operation article {padding-bottom:.3rem}
+#operation h3 {font-size:1rem;margin-bottom:.3rem}
+#operation output,#nextCost {min-height:3.7em}
+#operation #advance {max-width:100%}
+:is(#nextCost,#recipeCost) button::before {content:"";display:inline-block;width:1.55rem;height:1.55rem;vertical-align:middle;
+  margin-right:.4rem;background:url(../assets/atelier/ore.webp) center/contain no-repeat}
+.book {border-top:1px solid var(--rule);grid-column:1/-1;background:#0d1b26;display:flex;gap:.4rem 1rem;align-items:center;flex-wrap:wrap}
+.book>* {margin:0}
+.book details {flex:1 1 16rem}
+@container(max-width:62rem) {
+  #frame section {grid-template-columns:minmax(0,1fr)}
+  .furnace {min-height:clamp(10rem,43cqw,20rem);padding:.8rem;background-position:center 45%}
+  .furnace p {background:#09131dca;padding:.2rem;font-size:.87rem}
+  .recipe,.book {padding:.85rem}
+}
+@container(max-width:36rem) {
+  #frame .steps {display:flex;flex-wrap:wrap;justify-content:space-between;margin-bottom:.6rem}
+  .steps li {font-size:.84rem;padding-bottom:.4rem}
+  .product {display:flex;gap:.5rem}
+  .product h3 {flex-basis:calc(100% - 5rem);font-size:1.2rem}
+  #partArt img {width:4.25rem;height:4.25rem}
+  #operation {grid-template-columns:minmax(0,1fr);margin-top:.5rem}
+  #operation h3 {margin-top:0}
+  #operation article {padding:.5rem 0 0}
+  #operation output {min-height:3em}
+  #nextCost {min-height:0}
+  .unit {font-size:.92rem}
+}
+@media(max-width:34rem) {
+  h1 {width:100%;margin-bottom:0}
+  main>.tools {gap:.25rem;font-size:.88rem}
+  main>.tools strong {display:none}
+}
+#round,#tree {background:#0d1d27;padding:clamp(.65rem,1.8vw,1.5rem)}
+#round h2 {margin:0 auto 0 0}
+#field {height:clamp(205px,43vw,510px)}
+.meadow {position:absolute;inset:0;background:url(../assets/atelier/range.webp) 18% center/cover}
+.settled .meadow {filter:brightness(.7)}
+#field::before,#field::after {position:absolute;content:"";width:1.6%;height:28%;left:71%;top:49%;background:linear-gradient(90deg,#76432a,#3a1c12);transform-origin:top;transform:rotate(17deg);z-index:0}
+#field::before {z-index:1;transform:rotate(-17deg)}
+#target,#target:disabled {z-index:2;left:72%;top:46%;transform:translate(-50%,-50%) rotate(-7deg);width:clamp(80px,15vw,176px);
+  border:5px solid #59351d;box-shadow:inset 0 0 14px #2b110fb0,5px 4px #3d2616,8px 8px 12px #29182c77;
+  background:radial-gradient(circle,#ffbd34 0 16%,#c9351d 17% 34%,#fdf0c9 35% 48%,#be3018 49% 62%,#eed599 63%)}
+#arrow {display:block;left:-42%;bottom:-10%;width:92%;aspect-ratio:1;transform:rotate(40deg);
+  background:url(../assets/atelier/arrow.webp) center/contain no-repeat;pointer-events:none}
+#hit {font:bold 2rem Georgia;color:#251b12;background:#ffd97b}
+#canvas {height:clamp(250px,51vh,470px);background:linear-gradient(#0b2032ad,#081324ed),url(../assets/atelier/range.webp) center/cover}
+#edges {filter:drop-shadow(0 2px 4px black)}
+.node {background:#142c39;border:1px solid #c9a767;border-radius:1.6rem 1.6rem .5rem .5rem;min-width:4.6em;box-shadow:0 5px 10px #0007}
+.node[aria-pressed=true] {color:#251708}
+.node::before {content:"";margin:0 auto .12rem;display:block;width:2.55em;height:2.55em;background:center/contain no-repeat;pointer-events:none}
+#node0::before {background-image:url(bow.svg)}
+#node1::before {background-image:url(../assets/atelier/lens.webp)}
+#node2::before {background-image:url(../assets/atelier/cord.webp)}
+#node3::before {background-image:url(../assets/atelier/coin.webp)}
+#node4::before {content:"≋";font-size:1.92em;height:1.31em;width:auto}

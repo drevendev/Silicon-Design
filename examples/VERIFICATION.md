@@ -1,4 +1,8 @@
-# Specimen verification — 3 November 2026
+# Specimen verification
+
+[27 December illustrated revision and matched checks](../research/release-2026-12-27-2.md). See the [interactive comparison](comparison/index.html) for the current captures. Earlier checks below apply to the dates shown.
+
+## 3 November 2026
 
 New original decision examples have a separate [17 November verification record](decisions/VERIFICATION.md) and source hashes. They do not alter historical trial artifacts or the checks below.
 

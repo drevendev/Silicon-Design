@@ -8,7 +8,7 @@ The public promise is to give competent AI-made interfaces a character people ca
 
 ## Repository experience
 
-The README explains the outcome, gives a short adoption path, routes to five skills and links visible teaching examples. Detailed foundations and research stay behind explicit links. English is the maintained handbook language; README.ru.md is a concise Russian entry point.
+The README explains the outcome, gives a short adoption path, routes to six design skills and a separate blind comparison tool and links visible teaching examples. Detailed foundations and research stay behind explicit links. English is the maintained handbook language; README.ru.md is a concise Russian entry point.
 
 Avoid invented maturity badges, ratings and efficacy claims. Source ideas need boundaries and revisions. Fictional examples remain clearly labelled.
 

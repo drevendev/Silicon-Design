@@ -30,9 +30,13 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.12.27.1.** Spend the last ore in [Signal Foundry](https://drevendev.github.io/Silicon-Design/examples/foundry/), then switch the next order. [Shoot the last arrow](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html) and follow its score into the upgrade tree. The [exercises](docs/foundry.md) cover reuse, focus, stock and position across transitions. The five design skills now reject U+00B7 throughout authored text.
+**Skill release 2026.12.27.2** / [Before and after](https://drevendev.github.io/Silicon-Design/examples/comparison/) / [Steam interface study](research/steam-interface-study.md)
 
-[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.1) &nbsp; [Release notes](research/release-2026-12-27.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
+Pick a [lantern](examples/decisions/exchange.html) and keep it through inspection and delivery. Review the [20 revised views](https://drevendev.github.io/Silicon-Design/examples/comparison/?view=mosslight) at two sizes. Create with the game and interface skills, audit with `silicon-design-review`, then use `silicon-design-fix` for one diagnosed defect.
+
+Spend the last ore in [Signal Foundry](https://drevendev.github.io/Silicon-Design/examples/foundry/), then switch the next order. [Shoot the last arrow](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html) and follow its score into the upgrade tree. The [exercises](docs/foundry.md) cover reuse, focus, stock and position across transitions. The six design skills reject U+00B7 throughout authored text.
+
+[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.2) &nbsp; [Release notes](research/release-2026-12-27-2.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
 
 Earlier releases cover [an itch.io page](research/release-2026-12-24.md), [a night shift in Glass Post](research/release-2026-12-22.md), [Kite Choir from store tile to credits](research/release-2026-12-18.md), [purchases, settlement and UI copy](research/release-2026-12-16.md), [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 
@@ -57,7 +61,7 @@ Each folder is a self-contained skill; copy the entire folder. No paid service, 
 | [silicon-interface-build](skills/silicon-interface-build/SKILL.md) | Implementing or refining a site/app | Requested frame or affected flow, located corrections and actual verification |
 | [silicon-game-ui](skills/silicon-game-ui/SKILL.md) | Game interfaces, feedback and [itch.io pages](skills/silicon-game-ui/references/itch-page.md) | UI states, truthful resources and runtime evidence, or page art, copy and editor settings |
 | [silicon-design-review](skills/silicon-design-review/SKILL.md) | Reviewing implementation | Located findings, expected correction and recapture |
-
+| [silicon-design-fix](skills/silicon-design-fix/SKILL.md) | Fixing a reported UI defect | Reproduction, targeted patch and matched regression evidence |
 | [blind-test](skills/blind-test/SKILL.md) | Reproducible blind comparisons and feedback analysis | Explicit evaluation unit, workload, independent sites, draft/Next and separate QA |
 
 The [Glass Post files](examples/itch/) work offline. Read the [design decisions](docs/character.md#what-does-the-cover-leave-out) and [checks](examples/VERIFICATION.md#glass-post-on-itchio).

@@ -27,7 +27,7 @@ Copy the entire selected folder, including supporting references. Its essential 
 
 | Host/scope | Destination | Explicit invocation | Performed verification |
 | --- | --- | --- | --- |
-| Codex project | `.agents/skills/[name]/SKILL.md` | `$silicon-design-review`; `/skills` lists skills | All six project packages discovered by codex-cli 0.146.1; model activation unavailable |
+| Codex project | `.agents/skills/[name]/SKILL.md` | `$silicon-design-review`; `/skills` lists skills | Six packages at the earlier test revision were discovered by codex-cli 0.146.1. Discovery of the new fix skill and automatic activation are unverified. |
 | Codex personal | `~/.agents/skills/[name]/SKILL.md` | Same | Documented, not installed/tested globally |
 | Claude Code project | `.claude/skills/[name]/SKILL.md` | `/silicon-design-review` | CLI 2.1.259 present; discovery/activation untested because authentication expired |
 | Claude Code personal | `~/.claude/skills/[name]/SKILL.md` | Same | Documented, not installed/tested globally |

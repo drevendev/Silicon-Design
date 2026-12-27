@@ -1,5 +1,7 @@
 # Working corrections on the same material
 
+[27 December audit and comparison](../../research/release-2026-12-27-2.md). The corrected pages now include illustrated parts, a headline derived from the quarter and three typographic reading measures. Dated evidence below refers to earlier versions.
+
 These are original fictional teaching cases, not repaired historical generations or evidence of owner acceptance. Serve the repository locally (`python -m http.server --bind 127.0.0.1`) for JSON-backed charts and downloads. Each baseline intentionally preserves its failures; corrected pages stay separate and share fixed data, states, fonts, languages and viewports.
 
 | Case | Baseline → correction | Inspectable property |

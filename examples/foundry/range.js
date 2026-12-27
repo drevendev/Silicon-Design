@@ -18,21 +18,12 @@ document.querySelector('main').innerHTML = `
   <section id="round">
     <div class="row"><h2>${t('The last arrow','Последняя стрела')}</h2>
       <button id="side" aria-pressed="false">${t('Side score','Счёт сбоку')}</button></div>
+    <p class="aim">${t('Hit the target to shoot. Two arrows have scored 6 points.', 'Нажмите на мишень, чтобы выстрелить. Две стрелы принесли 6 очков.')}</p>
     <div id="play">
       <div id="field">
-        <svg aria-hidden="true" viewBox="0 0 840 340" preserveAspectRatio="xMidYMid slice">
-          <rect width="840" height="340" fill="#ffce79"/>
-          <circle cx="266" cy="134" r="95" fill="#fff1bc"/>
-          <path fill="#d68550" d="M0 162L112 84 164 161 228 141 338 179 404 95 434 121 554 70 654 150 750 90 840 150V340H0Z"/>
-          <path fill="#6b8876" d="M0 153L145 195 198 172 374 219 604 136 660 170 840 130V340H0Z"/>
-          <path fill="#26545a" d="M0 190L220 259 490 230 605 209 840 170V340H0Z"/>
-          <path fill="#16313a" d="M0 279Q330 207 840 294V340H0Z"/>
-          <g fill="#16313a">${[15,69,125,195,665,748,820].map((x,i)=>
-            `<path transform="translate(${x} ${130+i%3*35})" d="M0 0l38 124h-34v45h-9v-45h-31Z"/>`).join('')}</g>
-          <path fill="none" stroke="#242c30" stroke-width="4" d="M352 60l9 5 10-7m8-18 9 5 9-7m-68 5 7 4 9-5"/>
-        </svg>
+        <div class="meadow" aria-hidden="true"></div>
         <button id="target" aria-label="${t('Shoot the final arrow','Последний выстрел')}">
-          <span id="arrow" hidden>↙</span>
+          <span id="arrow" hidden aria-hidden="true"></span>
         </button>
         <b id="hit" hidden>+9</b>
       </div>
@@ -97,6 +88,7 @@ function shoot(event) {
   if (byId('inspect').open) byId('inspect').close();
   byId('side').disabled = byId('target').disabled = true;
   byId('actions').hidden = true;
+  document.querySelector('.aim').style.visibility = 'hidden';
   byId('hit').hidden = byId('arrow').hidden = false;
   const direct = event.currentTarget === byId('target');
   const pointer = direct && event.detail > 0;
@@ -146,14 +138,17 @@ function reveal(i) {
   y = Math.max(-dy-v*scale,Math.min(y,dy-v*scale));
   draw();
 }
+let fitted = false;
 function overview() {
-  scale = Math.min(1.35,(canvas.clientWidth-100)/(owned ? 213 : 95),(canvas.clientHeight-64)/142);
+  fitted = true;
+  scale = Math.min(1.35,(canvas.clientWidth-100)/(owned ? 213 : 95),(canvas.clientHeight-96)/142);
   x = -(owned ? 213 : 95)*scale/2;
   y = 0;
   draw();
   describe();
 }
 function zoom(change,u,v) {
+  fitted = false;
   const next = Math.min(2.4,Math.max(Math.min(scale,.8),scale*change));
   x = u - (u-x)*next/scale;
   y = v - (v-y)*next/scale;
@@ -181,10 +176,11 @@ for (const [i,button] of buttons.entries()) {
     describe();
   };
 }
-window.addEventListener('resize',()=>{ if (!byId('tree').hidden) reveal(selected); });
+window.addEventListener('resize',()=>{ if (!byId('tree').hidden) fitted ? overview() : reveal(selected); });
 canvas.onkeydown = e => {
   const step = {ArrowLeft:[25,0],ArrowRight:[-25,0],ArrowUp:[0,25],ArrowDown:[0,-25]}[e.key];
   if (!step) return;
+  fitted = false;
   e.preventDefault();
   x += step[0]; y += step[1];
   if (e.target === canvas) draw();
@@ -208,6 +204,7 @@ canvas.onpointermove = e => {
   const before = [...fingers.values()];
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if (fingers.size===1) {
+    fitted = false;
     x+=dx; y+=dy; draw();
   } else if (fingers.size===2 && span(before)>0) {
     const [a,b] = before, box = canvas.getBoundingClientRect();

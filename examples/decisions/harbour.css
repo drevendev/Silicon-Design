@@ -2,10 +2,10 @@ main { max-width:810px; overflow-wrap:anywhere; font-variant-numeric:tabular-num
 .line, .choices, .sources { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; justify-content:space-between }
 #landscape { display:flex; align-items:center; gap:1rem; margin-top:1rem }
 #landscape:not(.compact) { display:block }
-#landscape svg { display:block; width:100%; border-radius:.4rem }
-#landscape.compact svg { width:32% }
+#landscape img { display:block; width:100%; border-radius:.4rem }
+#landscape.compact img { width:32% }
 #landscape.compact h1 { font-size:clamp(1.25rem,4vw,2rem) }
-#landscape.arrived svg { transform:scaleX(-1) }
+#landscape.arrived img { transform:scaleX(-1) }
 #objective { position:sticky; top:0; z-index:1; padding-block:.7rem; background:var(--deep); border-block:1px solid var(--line); color:var(--gold); font-size:1.13rem }
 .choices button:disabled { opacity:1; color:var(--muted); background:transparent }
 #rates { margin-top:.75rem }
@@ -36,3 +36,22 @@ h2:focus { outline:2px solid var(--focus); outline-offset:3px }
   .reveal #result { animation:light .42s .58s ease-in-out }
 }
 @keyframes light { 50% { box-shadow:0 0 0 3px var(--gold), 0 0 20px #efd18d66 } }
+
+:root {--deep:#0a1e2b;--paper:#173749;--line:#547484;--gold:#ffcc87}
+#landscape {position:relative}
+#landscape:not(.compact) h1 {position:absolute;bottom:0;left:0;right:0;margin:0;padding:2.5rem 1rem 1rem;background:linear-gradient(transparent,#05131cf7);text-shadow:0 1px 3px #000}
+#objective {border-bottom:3px double var(--line);padding-inline:.6rem}
+.sources span {background:var(--paper)}
+.sources span.paid {color:var(--gold)}
+#work {padding-inline:1.8rem}
+@media(min-width:64rem) {
+  main {max-width:76rem;display:grid;grid-template-columns:1.08fr 1fr;gap:1.2rem 1.6rem;align-items:start}
+  main>.line:first-child,#scope {grid-column:1/-1}
+  #landscape {margin:0;grid-column:1;grid-row:2/5}
+  #objective,#play,#receipt {grid-column:2}
+  #landscape:not(.compact) img {min-height:24rem;object-fit:cover}
+  #landscape.compact {display:block}
+  #landscape.compact img {width:100%}
+  #rates {margin-top:0}
+}
+@media(max-width:650px){header.site {flex-direction:row;align-items:center;flex-wrap:wrap}}

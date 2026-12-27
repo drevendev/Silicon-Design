@@ -16,6 +16,7 @@
       if (link.dataset.example === name) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    if (name === 'mosslight') document.querySelectorAll('#game-scene img').forEach(function (image) { image.loading = 'eager'; });
     byId('specimen-caption').textContent = captions[name];
     byId('brief-link').href = 'https://github.com/drevendev/Silicon-Design/blob/master/examples/' + briefs[name];
     document.title = name === 'field-notes' ? 'Field Notes — After closing / Silicon Design' : name === 'dispatch' ? 'Dispatch — The workshop desk / Silicon Design' : 'Mosslight — A lanternmaker’s evening / Silicon Design';
@@ -42,12 +43,7 @@
   byId('handover-entries').addEventListener('click', function (event) {
     var button = event.target.closest('[data-record]'); if (!button) return; selectedJob = Number(button.dataset.record); renderWorkshop(); workshopView(false); byId('undo-job').focus();
   });
-  var lampDrawing = byId('repair-object').innerHTML;
-  var drawings = {
-    17: lampDrawing,
-    18: '<rect x="51" y="75" width="145" height="145" rx="9" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><circle cx="114" cy="145" r="52" stroke="currentColor" stroke-width="2"/><circle cx="114" cy="145" r="40" stroke="currentColor"/><circle cx="114" cy="145" r="13" stroke="currentColor"/><path d="M171 99V170L148 187M164 94H179M50 231H196M64 219V229M183 219V229" stroke="currentColor" stroke-width="3"/><circle cx="170" cy="98" r="6" fill="var(--raised)" stroke="currentColor"/><path d="M62 65H180M62 59V71M180 59V71" stroke="currentColor" stroke-dasharray="3 4"/>',
-    19: '<rect x="51" y="95" width="146" height="113" rx="12" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M69 94V77Q124 38 179 77V94M148 119H182M148 129H182M70 213V222M179 213V222" stroke="currentColor" stroke-width="3"/><circle cx="101" cy="151" r="34" stroke="currentColor" stroke-width="2"/><circle cx="101" cy="151" r="25" stroke="currentColor" stroke-dasharray="2 4"/><circle cx="157" cy="173" r="10" stroke="currentColor" stroke-width="2"/><circle cx="181" cy="173" r="6" stroke="currentColor"/><path d="M62 64H185M62 58V70M185 58V70" stroke="currentColor" stroke-dasharray="3 4"/>'
-  };
+  var objects = {17:'lamp',18:'turntable',19:'radio'};
   var details = {
     17: { owner: 'Checked by Mina', kicker: 'REPAIR COMPLETE / DELIVERY ON HOLD', heading: 'The lamp is fixed.\nThe address isn’t.', label: 'BLUE ENAMEL / DESK LAMP', summary: 'Switch replaced.\nTested, cleaned, ready to go.', route: '02 / Address check', state: 'ON HOLD', waiting: '017 needs an address decision. Your place on the bench stays here.' },
     18: { owner: 'Checked by Alex', kicker: 'REPAIR COMPLETE / READY FOR COLLECTION', heading: 'Back up to speed.\nReady to go home.', label: 'PORTABLE / TURNTABLE', summary: 'New belt fitted.\nPlayback and speed checked.', route: '02 / Customer collection', state: 'READY', waiting: '018 is ready to collect. Mark it only when it has actually left the workshop.' },
@@ -79,7 +75,7 @@
     byId('waiting-decision').hidden = job.status !== 'waiting';
     byId('order-receipt').hidden = job.status !== 'done';
     document.querySelector('.repair-seal').hidden = job.status === 'waiting';
-    byId('repair-object').innerHTML = drawings[selectedJob];
+    byId('repair-object').src = 'assets/atelier/' + objects[selectedJob] + '.webp';
     byId('routing-first').textContent = job.status === 'waiting' ? '01 / On the bench' : '01 / Bench ✓';
     byId('routing-last').textContent = job.status === 'done' ? (selectedJob === 17 ? '02 / Released to delivery ✓' : '02 / Collected ✓') : item.route;
     byId('order-status').textContent = job.status === 'done' ? 'CLEARED' : item.state;

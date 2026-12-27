@@ -28,10 +28,15 @@ byId('empty').textContent = t('No purchases yet.', 'Покупок пока не
 byId('schedule').ariaLabel = t('Departure order', 'Порядок отплытия');
 schedules.forEach((s, i) => byId('schedule').add(new Option(s, i)));
 byId('close').textContent = t('Back', 'Назад');
+function restoreTarget(target) {
+  target.focus({preventScroll:true});
+  const rect = target.getBoundingClientRect();
+  if (rect.top < 4 || rect.bottom > innerHeight - 4) target.scrollIntoView({block:'center'});
+}
 byId('close').onclick = () => byId('reader').close();
 byId('reader').addEventListener('close', () => {
   const target = opener.isConnected && opener.checkVisibility({visibilityProperty:true}) ? opener : byId('dock');
-  target.focus();
+  restoreTarget(target);
 });
 
 function showReader(node, title, body) {
@@ -74,6 +79,7 @@ function mount(lot) {
   el.innerHTML = `
     <div class="store">
       <div class="quote"><h2>${lot.vendor} ${lot.id}</h2><span class="clock"></span></div>
+      <img class="beacon" src="../assets/atelier/signal.webp" alt="">
       <button class="name" id="open-${lot.id}">${item}</button>
       <div class="tags"><span>${t('Glass', 'Стекло')}</span><span>${t('Rank II', 'Ранг II')}</span></div>
       <p>${t('Each lamp lights two buoys on night crossings. Day crossings use no fuel.',
@@ -118,7 +124,7 @@ function updateClock() {
   if (owner?.gone) {
     const target = done ? byId('dock') : byId('gone-' + owner.id);
     if (inDialog) opener = target;
-    else target.focus();
+    else restoreTarget(target);
   }
 }
 

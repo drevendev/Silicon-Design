@@ -491,6 +491,25 @@
         "https://itch.io/docs/creators/quality-guidelines"
       ],
       "scope": "Mutable public page and platform documentation. Visual inspection before launch, original illustrated local teaching example and portable skill guidance. No publishing or game analytics."
+    },
+    "steam_ui_study": {
+      "base_revision": "959b6198ad0ace108d6eda2ba78cf5568bdb53d8",
+      "release": "2026.12.27.2",
+      "reviewed_at": "2026-12-27",
+      "record": "research/steam-interface-study.md",
+      "scope": "58 mutable official Steam gallery images observed across five titles. English reviews and published game sales are selection signals only. No game assets shipped.",
+      "guidance_sources": [
+        "https://store.steampowered.com/app/1562430/?l=english",
+        "https://www.gamedeveloper.com/business/dredge-smashes-internal-expectations-after-topping-1-million-sales",
+        "https://store.steampowered.com/app/2427700/?l=english",
+        "https://game.shochiku.co.jp/wp-content/uploads/2026/03/20260327_BPBverEN-3.pdf",
+        "https://store.steampowered.com/app/1336490/?l=english",
+        "https://www.gamespress.com/en-US/against-the-storm-2-million-copies-sold-milestone",
+        "https://store.steampowered.com/app/1210320/?l=english",
+        "https://www.gamespress.com/Potion-Craft-sells-100k-copies-in-the-first-three-days",
+        "https://store.steampowered.com/app/1145360/?l=english",
+        "https://www.pcgamer.com/mythological-roguelike-hades-has-sold-more-than-1-million-copies/"
+      ]
     }
   }
 ]

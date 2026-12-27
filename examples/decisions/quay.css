@@ -25,3 +25,19 @@ h2:focus { outline:3px solid var(--focus); outline-offset:3px }
 #ledger { padding-inline-start:1.6rem; max-height:9rem; overflow:auto }
 #ledger li { padding:.25rem }
 #outside { margin-bottom:.3rem }
+
+body {--paper:#192137;--deep:#101322;--line:#646884;--muted:#cad3e7;
+  min-height:100vh;background:linear-gradient(#10132277,#101322 50rem),url(../assets/atelier/market.webp) center top/cover no-repeat,var(--deep)}
+header.site {background:#090d1bcf}
+main {max-width:62rem;background:linear-gradient(90deg,#101322dd, #101322b5 65%, #10132259)}
+.summary strong {font:1.4rem Georgia,serif}
+#intro {max-width:34rem;color:var(--ink)}
+.lot {padding:clamp(.8rem,2vw,1.35rem);border:1px solid #b88e5d;background:linear-gradient(#272d47,#131b2f);box-shadow:inset 0 0 0 5px #121527}
+.lot:nth-child(2) {border-color:#80bec3;background:linear-gradient(#203d46,#131b2f)}
+.quote h2 {font:small-caps 1.35rem Georgia,serif}
+.beacon {display:block;object-fit:contain;align-self:center;height:clamp(6rem,11vw,9rem);filter:drop-shadow(0 0 13px #ed9f3c55)}
+dialog .beacon {margin:auto}
+.name {color:#ffd694;text-decoration-thickness:1px}
+#start {background:var(--gold);color:var(--deep);font-weight:bold}
+@media(max-width:650px){header.site {flex-direction:row;align-items:center}}
+.lot button,.travel h2,#dock,#outside {scroll-margin-block:14px}

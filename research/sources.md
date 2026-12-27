@@ -138,3 +138,7 @@ On 22 December 2026 we inspected [Rogue Snake](https://drevengames.itch.io/rogue
 The [first page guide](https://itch.io/docs/creators/getting-started) informs listing fields and cover proportions. [Page design](https://itch.io/docs/creators/design) documents the title replacement, theme controls, screenshot layout and conditional CSS access. [HTML5 games](https://itch.io/docs/creators/html5) distinguishes the play frame, pre-launch image and mobile behaviour. [Creator guidelines](https://itch.io/docs/creators/quality-guidelines) inform accurate media, metadata and disclosure. These pages can change. Colour, spacing, shot selection and copy in the [exercise](../examples/itch/ART.md) are local design decisions.
 
 The [portable guide](../skills/silicon-game-ui/references/itch-page.md) transfers the relationship between the artwork, player invitation and action. The fictional study uses original generated illustrations. No Rogue Snake files, code, comments or performance data were imported.
+
+## Steam interface study
+
+The [five-game study](steam-interface-study.md) links 58 reviewed frames through their galleries, selected screenshots, English review snapshots and sales sources. The examples adapt visible relationships and use newly made assets.

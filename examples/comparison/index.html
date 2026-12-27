@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before and after / Silicon Design</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script defer src="comparison.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../">S. <span>Silicon Design</span></a>
+    <span>2026.12.27.1 / 2026.12.27.2</span>
+    <a id="language" lang="ru" href="?lang=ru">Русский</a>
+  </header>
+  <main>
+    <div class="summary">
+      <div>
+        <p id="project"></p>
+        <h1 id="title" aria-live="polite"></h1>
+        <p id="note"></p>
+      </div>
+      <a id="live"></a>
+    </div>
+    <div class="tools">
+      <div class="pager">
+        <button id="prev" type="button">←</button>
+        <select id="example"></select>
+        <button id="next" type="button">→</button>
+      </div>
+      <div class="size">
+        <button id="wide">1280 × 840</button>
+        <button id="phone">390 × 844</button>
+      </div>
+    </div>
+    <div id="pair">
+      <a id="before"><strong></strong><img alt=""></a>
+      <a id="after"><strong></strong><img alt=""></a>
+    </div>
+    <footer><span id="hint"></span><a id="issue"></a></footer>
+  </main>
+</body>
+</html>

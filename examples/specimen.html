@@ -62,20 +62,13 @@
           <div class="order-heading"><div><p class="mono order-kicker" id="order-kicker">REPAIR COMPLETE / DELIVERY ON HOLD</p><h1 id="dispatch-heading">The lamp is fixed.<br>The address isn’t.</h1></div><div class="repair-seal" aria-label="Repair checked"><span>BENCH</span><strong>✓</strong><span>CHECKED</span></div></div>
           <div class="order-body">
             <figure class="repair-drawing">
-              <svg viewBox="0 0 220 290" aria-hidden="true" fill="none"><g id="repair-object">
-                <path d="M22 252H198M110 232V191L68 124L118 68M110 191L146 130L118 68M68 124L82 119M146 130L133 128" stroke="currentColor" stroke-width="3"/>
-                <circle cx="110" cy="191" r="8" fill="var(--raised)" stroke="currentColor" stroke-width="2"/><circle cx="68" cy="124" r="6" fill="var(--raised)" stroke="currentColor" stroke-width="2"/>
-                <path d="M82 232Q110 216 138 232L151 246H69L82 232Z" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>
-                <path d="M118 68L155 40L184 84L139 91Z" fill="#9bb6b8" stroke="currentColor" stroke-width="2"/><path d="M139 91Q158 103 184 84" stroke="currentColor" stroke-width="2"/>
-                <path d="M40 38V254M35 38H45M35 254H45M54 72H122M160 106L193 122M191 116V129" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/>
-                </g><text x="30" y="164" transform="rotate(-90 30 164)" fill="currentColor" font-size="10" font-family="monospace">BENCH RECORD / NOT TO SCALE</text>
-              </svg>
+              <img id="repair-object" src="assets/atelier/lamp.webp" alt="">
               <figcaption><span class="mono" id="item-label">BLUE ENAMEL / DESK LAMP</span><span id="repair-summary">Switch replaced.<br>Tested, cleaned, ready to go.</span></figcaption>
             </figure>
             <div class="order-decision">
               <div id="address-decision">
-                <h2>Before it leaves the bench</h2>
-                <p class="decision-intro">One character makes a difference. Check the customer’s correction before printing the label.</p>
+                <h2>Delivery label</h2>
+                <p class="decision-intro">Check the correction before printing.</p>
                 <blockquote class="customer-slip"><span class="mono">CUSTOMER’S NOTE</span><p>“Please send it to 18a, not 18. The door is beside the bakery.”</p></blockquote>
                 <form id="release-form" novalidate>
                   <fieldset><legend>Which address goes on the label?</legend>
@@ -109,7 +102,7 @@
         <span class="art-credit">Original generated illustration</span>
       </div>
       <div class="craft-bench">
-        <div class="recipe-side"><span class="recipe-tab">The making book</span><div class="recipe-heading"><span class="recipe-number" aria-hidden="true">⌁</span><div><p class="mono">Leave a light for the next traveller</p><h2 id="recipe-title">A light for the bridge.</h2></div></div><p id="recipe-copy">Six pieces of timber. Two drops of resin.<br>Enough to make the dark a little smaller.</p></div>
+        <div class="recipe-side"><span class="recipe-tab">The making book</span><div class="recipe-heading"><img alt="" class="recipe-number" src="assets/atelier/signal.webp"><div><p class="mono">Leave a light for the next traveller</p><h2 id="recipe-title">A light for the bridge.</h2></div></div><p id="recipe-copy">Six pieces of timber. Two drops of resin.<br>Enough to make the dark a little smaller.</p></div>
         <div class="craft-controls"><div class="materials"><div><span class="material-icon" aria-hidden="true">▱</span><span>Timber <small>owned / needed</small></span><strong><span id="timber">8</span> / 6</strong></div><div><span class="material-icon resin-icon" aria-hidden="true">◒</span><span>Resin <small>owned / needed</small></span><strong><span id="resin">3</span> / 2</strong></div></div>
           <div class="game-actions"><button id="craft-button" type="button">Make the lantern <span aria-hidden="true">↗</span></button><button id="hang-button" type="button" hidden>Hang it by the bridge <span aria-hidden="true">↗</span></button></div>
           <p id="craft-status" role="status">The materials are here. Let’s make something useful.</p>

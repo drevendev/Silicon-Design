@@ -10,7 +10,13 @@ const words = {
   idle:['No lantern hangs yet.','На тропе пока нет фонарей.'],lit:['lantern(s) on the path','фонарей на тропе'],available:['available','доступно'],tokens:['tokens','жетонов'],settings:['Settings','Настройки'],motion:['Motion on','Движение включено'],audio:['No audio is included. All outcomes remain visible.','Звука нет. Все результаты видны без него.'],note:['Workshop note','Записка мастеру'],hint:['Inspect keeps your choice. Preview does not spend tokens. The action below remains available.','Просмотр не меняет выбор. Предпросмотр не тратит жетоны. Кнопка действия ниже остаётся доступной.']
 };
 const t = id => words[id][language === 'ru' ? 1 : 0];
-function art(kind) { const hue = [36,168,48,78,202][kind]; return `<svg class="art" viewBox="0 0 120 150" aria-hidden="true"><g stroke="hsl(${hue} 48% 70%)" stroke-width="3" fill="none"><path d="M43 28V14q17-18 34 0v14M29 40h62l-7 78H36zM22 40h76M31 118h58M41 128h38"/><path d="M45 48l15 55 15-55M35 77h50" opacity=".55"/><path d="M60 54q-22 35 0 43 22-8 0-43" fill="hsl(${hue} 65% 72%)" stroke="none"/><path d="M52 103h16"/></g></svg>`; }
+function art(kind) {
+  const shape = ['wren','moth','moon','star','seed'][kind];
+  const hue = [36,168,48,78,202][kind];
+  return `<span aria-hidden="true" class="art lantern ${shape}">
+    <svg viewBox="0 0 160 14"><g stroke="hsl(${hue} 48% 70%)" stroke-width="1.5" fill="none">
+      <path d="M12 7H68M74 7L80 2L86 7L80 12ZM92 7H148"/></g></svg></span>`;
+}
 let original = null;
 try { original = localStorage.getItem(key); } catch { storageDenied = true; }
 if (original) { const saved=Decisions.restoreGame(original);if(saved)state=saved;else{$('recovery').hidden=false;$('raw').textContent=original;} }
@@ -30,7 +36,11 @@ function render() {
   for (const item of state.offers) { const f=Decisions.fact(item,language), el=$('inspect-'+item.id); el.querySelector('strong').textContent=f.name;el.querySelector('.effect').textContent=f.short;el.querySelector('.price').textContent=f.cost+' ('+item.stock+' '+t('available')+')';el.setAttribute('aria-label',f.name+'. '+f.short+'. '+f.cost+' '+t('tokens'));$(item.id).classList.toggle('chosen',state.draft?.id===item.id); }
   const step=Decisions.guide(state);$('guide').textContent=t(step+'Guide');$('draft-summary').textContent=state.draft?Decisions.fact(state.offers.find(x=>x.id===state.draft.id),language).name:'';
   $('preview').textContent=t('preview');$('preview').disabled=!state.draft;$('hang').textContent=t('hang');$('hang').disabled=state.accepted.length===state.hung.length;
-  $('path-text').textContent=state.hung.length?state.hung.length+' '+t('lit'):t('idle');$('path').dataset.lit=String(state.hung.length>0);
+  const hung = state.hung.map(id => state.accepted.find(order => order.id === id).copy);
+  $('lights').innerHTML = hung.map(copy => art(copy.kind)).join('');
+  const names = hung.map(copy => Decisions.fact(copy,language).name);
+  $('path-text').textContent = hung.length ? hung.length + ' ' + t('lit') + ' — ' + names.join(', ') : t('idle');
+  $('path').dataset.lit = String(hung.length > 0);
   $('settings-label').textContent=t('settings');$('motion-label').textContent=t('motion');$('audio-note').textContent=t('audio');$('hint').textContent=t('hint');
   for(const x of state.accepted){if(!historyNodes.has(x.id)){const li=document.createElement('li'),line=document.createElement('span'),button=document.createElement('button');button.id='accepted-'+x.copy.id;button.onclick=()=>openReader('inspect',x.copy.id,button);li.append(line,button);historyNodes.set(x.id,li);$('history').append(li);}const li=historyNodes.get(x.id);li.querySelector('span').textContent=`${x.id}: ${Decisions.fact(x.copy,language).name}, ${x.fact.cost}, ${x.note} `;li.querySelector('button').textContent=language==='ru'?'Рассмотреть экземпляр':'Inspect physical copy';}
   if (reader) fillReader();
