@@ -15,6 +15,8 @@ In games and apps, treat disclosures and dropdowns as a last resort by owner pre
 
 ## Compose the work
 
+Carry one inspected relationship through implementation. For a service desk, can the selected physical item, its unresolved decision and the receipt be followed in one place? For a reading surface, can you see what is being compared without a hero explaining it? Check the first useful viewport and a changed state. Recompose a weak region when a decorative skin leaves the original hierarchy failure intact.
+
 Before composing, find and visually inspect comparable category/task UI; prefer first-party. A page without that screen does not count: replace it or disclose the gap before using product evidence. Distinguish shipped/promotion/concept/unknown provenance. Reuse inspected material for local fixes; transfer grouping/density/action relationships, not skins/capabilities.
 
 Name the dominant object, statement, action and critical values. Choose grid/rows from count/growth, recognition/comparison/sorting. Budget space after chrome/status; fit bounded sets intended together without scrolling at base size. Sketch against the existing reading model before replacing it. Narrow/enlarged text may scroll; tiny text, clipped/hidden content or needless pagination do not establish fit.

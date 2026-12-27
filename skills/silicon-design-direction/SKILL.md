@@ -11,6 +11,8 @@ Block U+00B7 anywhere in authored text, including prose, docs, examples, standal
 
 ## Choose the work
 
+Turn an inspected reference into a testable direction. Name the task, strongest silhouette or type relationship, where the eye goes next and the element that carries the product's identity. Describe a relationship to transfer and a visible failure that would reject it. Check the real content at thumbnail and working sizes. When a screen still reads like an unrelated template, change its composition before adding finish.
+
 Inspect revision, content/assets/components, accepted changes and capacity/growth. Identify person/task/environment/intended feeling; separate requirements/plans/speculation. Ask only about consequential gaps.
 
 Before composing, find and visually inspect comparable category/task UI and provenance. A page without that screen does not count: replace it or disclose the gap before using product evidence. Reuse inspected material for local fixes; transfer relationships, not skins. Choose reading model from task/count; budget space after chrome without tiny text or hidden content.
