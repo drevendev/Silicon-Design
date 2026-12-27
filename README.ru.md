@@ -33,6 +33,6 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.24.1.** В `silicon-game-ui` добавили оформление страниц браузерных и скачиваемых игр на itch.io. В `silicon-design-review` вошли проверки обложки, кнопки запуска и того, насколько точно страница передаёт механику игры.
+**Версия 2026.12.27.1.** В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех пяти навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.24.1) &nbsp; [Описание релиза](research/release-2026-12-24.md) &nbsp; [Предыдущий релиз](research/release-2026-12-22.md).
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.1) &nbsp; [Описание релиза](research/release-2026-12-27.md) &nbsp; [Предыдущий релиз](research/release-2026-12-24.md).

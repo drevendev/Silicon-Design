@@ -14,7 +14,7 @@ Use the smallest route that fits the assignment. Keep the product's brand, compo
 
 These are independent tools, not a mandatory sequence. A local correction or established-brand screen needs no rendered alternatives by default. Read handbook foundations only when they help the current decision. Reuse an existing DESIGN.md; create a concise record when real direction decisions need recording.
 
-Each SKILL.md contains the essential workflow and constraints. Online handbook links provide optional depth. Review's local `references/interactive-checks.md` contains a detailed procedure only for relevant interactive reviews. Game UI uses `references/itch-page.md` for itch.io listings and pages. Both references travel with their respective folders.
+Each SKILL.md contains the essential workflow and constraints. Online handbook links provide optional depth. Review's local `references/interactive-checks.md` contains a detailed procedure only for relevant interactive reviews. Game UI uses `references/itch-page.md` for itch.io listings and pages. For production, battles and progression, Game UI also includes `references/transitions.md`. Copy the complete references directory with its skill.
 
 Multi-screen work reuses or establishes one compact product kit before expansion; local edits do not. The essential rule is in each relevant skill. The [shared-contract procedure](product-contract.md) and [later evaluation protocol](evaluation.md) are optional handbook depth, not new always-loaded references. Palette changes must remain coherent; an authorized whole-palette redesign is allowed.
 

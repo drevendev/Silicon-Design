@@ -38,6 +38,8 @@ When translucent art leaves a straight seam, freeze the view and capture with an
 
 For consequential flows use the [behavioral contracts](../behavioral-contracts.md): cards, help and semantic/search surfaces agree on facts and knowledge; drafts preview before commitment, stale confirmation refuses without partial effects, and required choices remain required. Where teaching exists, targets must be achievable and completion/resume follows lasting product evidence. Expressive feedback consumes accepted outcomes; recovery distinguishes original evidence, valid backup, diagnostic and observed transport. Apply only the relevant contracts; no universal tutorial, undo or command runtime.
 
+In [the foundry](../foundry.md), spend the last ore, change the next order and return to the second of two identical slots. Compare the same editor in a wide page, a rail and a dialog. Keep frequent commands visible and reuse the real cost control.
+
 ## Trace a turn from offer to receipt
 
 Use the relevant part of these fictional exercises. A review of a static card can stop at its visible terms.
@@ -183,6 +185,10 @@ Upgrade Finch and move it to the back. Its summary can now read **Wave 1 — fir
 
 At phone width, try a drag and the move buttons. After each edit and Undo, open the full report, check the original slots, ranks and numbers, then dismiss it back to the same selection without launching. Can the short summary answer who flew and who will fly next on its own?
 
+### Can you find your recruit after the hit?
+
+Try the [first exchange](../foundry.md#the-first-exchange). Compare a roster with a battlefield, then replay the same miss, shield break, fall and revival with and without the interruption. Distinguish a vacant socket from a lost recruit. Check grouped effects against their recipients before asking what each drawing conveys.
+
 ## Input, motion and audio
 
 For substantial expressive work, choose useful object entrance, hover/focus on every affected skin, feedback for committed actions and a suitable outcome accent. These are craft decisions, not an animation quota for each game. Animate artwork within stationary native targets. Review resting and interacting states with repeated edge clicks, including long text and changed action-panel layout. Popups must protect the actual command in fixed, sticky and in-flow modes, not merely stay inside the viewport. Inspect returns to the selected physical copy's mounted caller with choice, reading position and focus.
@@ -225,6 +231,8 @@ Repeat with a marked area clipped by a corner and a gap in a ring of projectiles
 For the same fictional game, follow [the promise on the store tile](../character.md#from-tile-to-first-turn) and [the final lineup](../character.md#which-run-earned-this-ending).
 
 ## Review in play
+
+Try [the range](../foundry.md#the-last-arrow) with a side counter. Track one target from contact through the report. Leave inspection by hand and by skipping, claim once, then drag, zoom and buy on the map. A visible reward that loses the first press fails even if the composition reads well.
 
 For affected interactive work, exercise relevant normal/adverse states, large quantities, long translations and supported input paths at the intended UI scale. Check interruption/return and switching/reload/restart only where the persistence contract is promised and affected. Inspect changing backgrounds in the actual runtime when available; a static assignment needs its complete frame and cannot establish runtime operability. Do not add purchases, inventory or save behaviour solely to populate a review.
 

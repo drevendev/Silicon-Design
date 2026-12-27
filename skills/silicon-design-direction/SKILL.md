@@ -7,7 +7,7 @@ description: Establish or change a product's visual direction. Use for new ident
 
 Respect scope, brand and useful decisions. Carry explicit brief/DESIGN.md owner preferences into the chosen hierarchy, shared treatments and acceptance context; distinguish them from standards. A local fix needs one direction.
 
-In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy.
+Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
 
 ## Choose the work
 

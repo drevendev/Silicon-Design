@@ -26,6 +26,10 @@ Necessary full values must be reachable through the supported input paths. A lab
 
 Protect the actual command region in each affected fixed, sticky and in-flow layout, including coaching, locale, resizing and scroll changes. An in-viewport overlay can still intercept the primary action. Observe real unforced activation while it is open; geometry or forced clicks cannot pass this case.
 
+Compare a text Help button with a bare effect. Remove a hover echo while preserving the name and full help. Check useful explanations on pointer and focus, Escape and direct tap. Avoid overlapping native and custom tips. Clear the old hint on step change and protect the guided target and command.
+
+In a narrow translated layout, inspect a record, open its history, skip to the outcome and activate the next command. Repeat after manually closing inspection. Verify the actual hit, focus and return address at each transition. A transparent layer or obsolete focus trap can intercept even a clearly visible command. Check collision with language controls.
+
 ## Sticky intersections
 
 For a table with sticky headers and an identity column, scroll both axes. Observe the corner, header and column at their intersection: intended content remains readable without incorrect overlap. Combine position checks with the actual visible result; stacking problems may survive correct bounding boxes.

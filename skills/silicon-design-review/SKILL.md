@@ -9,7 +9,11 @@ Review revision/direction, constraints, content/growth and explicit brief/DESIGN
 
 Review-only work reports findings without editing. Apply authorized fixes and recheck; routine reversible repairs need no renewed approval.
 
-In every locale and layout, never join UI labels or values with middle dots (U+00B7) or bullet lookalikes. Group with alignment and spacing, emphasize deadlines and omit empty status copy. Check translations, entities and CSS content at wide and narrow widths. Preserve mathematical operators.
+Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
+
+Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
+
+In games and apps, treat disclosures and dropdowns as a last resort by owner preference. Remove repetition, show short milestones and keep frequent commands beside their object. Check details, selects and custom menus. A different chevron costs the same press. Justify hiding long secondary material and retain native semantics, names, touch, keyboard, focus return and safeguards.
 
 ## Select checks
 
