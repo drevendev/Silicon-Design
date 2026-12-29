@@ -20,10 +20,12 @@ def digest(path):
 def load_corpus(root):
     path = root / 'evals/activation/cases.json'
     corpus = json.loads(path.read_text(encoding='utf-8'))
-    known = {p.name for p in (root / 'skills').iterdir() if p.is_dir()}
+    known = {p.parent.name for p in (root / 'skills').glob('*/SKILL.md') if p.is_file()}
     seen = set()
     if not isinstance(corpus, dict) or corpus.get('format') != 'silicon-activation-1' or not isinstance(corpus.get('cases'), list) or not corpus['cases']:
         raise ValueError('unsupported or empty activation corpus')
+    if not isinstance(corpus.get('version'), str) or not corpus['version'].strip():
+        raise ValueError('missing activation corpus version')
     for case in corpus['cases']:
         if not isinstance(case, dict):
             raise ValueError('activation case must be an object')
@@ -136,15 +138,23 @@ def observed_skills(host, events, package_paths):
     """Only successful file-read commands or confirmed Skill/Read tool use count."""
     observed = set()
     completed = False
+    unsupported_tool = False
+    if any(not isinstance(event, dict) or not isinstance(event.get('type'), str) for event in events):
+        return set(), False
     if host == 'codex':
-        unsupported_tool = False
         for event in events:
             completed |= event.get('type') == 'turn.completed'
+            if event['type'] == 'turn.failed':
+                return observed, False
             item = event.get('item', {})
+            if not isinstance(item, dict):
+                return observed, False
             unsupported_tool |= item.get('type') in ('mcp_tool_call', 'tool_call', 'function_call')
             if event.get('type') != 'item.completed' or item.get('type') != 'command_execution' or item.get('exit_code') != 0:
                 continue
-            command = item.get('command', '')
+            command = item.get('command')
+            if not isinstance(command, str) or not command.strip():
+                return observed, False
             operands = full_read_operands(command)
             if operands is None:
                 unsupported_tool |= 'skill.md' in command.lower()
@@ -153,35 +163,57 @@ def observed_skills(host, events, package_paths):
                 windows = any(re.match(r'^[A-Za-z]:', path) for path in paths)
                 if any(same_package_path(operand, path, windows) for operand in operands for path in paths):
                     observed.add(name)
-        if unsupported_tool:
-            completed = False
     else:
         pending = {}
         for event in events:
-            completed |= event.get('type') == 'result' and not event.get('is_error', False)
-            for block in event.get('message', {}).get('content', []):
+            if event['type'] == 'result':
+                if event.get('is_error') is not False:
+                    return observed, False
+                completed = True
+            message = event.get('message', {})
+            if not isinstance(message, dict):
+                return observed, False
+            for block in message.get('content', []):
                 if not isinstance(block, dict):
                     continue
                 if block.get('type') == 'tool_use':
+                    if block.get('name') not in ('Read', 'Skill', 'Edit', 'Write', 'MultiEdit', 'Glob', 'Grep', 'TodoWrite'):
+                        unsupported_tool = True
                     pending[block['id']] = block
-                if block.get('type') != 'tool_result' or block.get('is_error', False):
+                if block.get('type') != 'tool_result':
                     continue
-                tool = pending.get(block.get('tool_use_id'), {})
+                tool = pending.pop(block.get('tool_use_id'), None)
+                if tool is None:
+                    return observed, False
+                if block.get('is_error', False):
+                    continue
                 data = tool.get('input', {})
+                if not isinstance(data, dict):
+                    return observed, False
                 if tool.get('name') == 'Skill':
-                    name = data.get('skill', '').split(':')[-1]
+                    if not isinstance(data.get('skill'), str):
+                        return observed, False
+                    name = data['skill'].split(':')[-1]
                     reported = [line.removeprefix('Base directory for this skill: ').strip()
                                 for text in result_texts(block.get('content', '')) for line in text.splitlines()
                                 if line.startswith('Base directory for this skill: ')]
                     directories = [p.replace('\\', '/').rsplit('/', 1)[0] for p in package_paths.get(name, []) if re.match(r'^(?:[A-Za-z]:|/)', p)]
                     if any(same_package_path(actual, directory, bool(re.match(r'^[A-Za-z]:', directory))) for actual in reported for directory in directories):
                         observed.add(name)
+                    elif name in package_paths:
+                        unsupported_tool = True
                 if tool.get('name') == 'Read':
-                    path = data.get('file_path', '')
+                    path = data.get('file_path')
+                    if not isinstance(path, str):
+                        return observed, False
                     for name, paths in package_paths.items():
                         if any(same_package_path(path, p, bool(re.match(r'^[A-Za-z]:', p))) for p in paths):
-                            observed.add(name)
-    return observed, completed
+                            if 'offset' in data or 'limit' in data or not any(text.strip() for text in result_texts(block.get('content'))):
+                                unsupported_tool = True
+                            else:
+                                observed.add(name)
+        unsupported_tool |= bool(pending)
+    return observed, completed and not unsupported_tool
 
 
 def execute(command, workspace, timeout):
@@ -225,19 +257,35 @@ def score(case, observed, completed, exit_code):
     return 'passed' if observed <= allowed and (not required or observed & required) else 'failed'
 
 
-def prepare(root, output, host):
+def host_prompt(case, host):
+    if case['mode'] == 'explicit':
+        prefix = '$' if host == 'codex' else '/'
+        return prefix + case['required_any'][0] + ' ' + case['prompt']
+    return case['prompt']
+
+
+def package_hashes(skills):
+    return {'skills/' + p.relative_to(skills).as_posix(): digest(p) for p in sorted(skills.rglob('*'))
+            if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
+
+
+def prepare(root, output, host, cases=None, timeout=90):
     corpus = load_corpus(root)
     if output.resolve().is_relative_to(root.resolve()):
         raise ValueError('keep native workspaces/traces outside the source checkout')
     if output.exists():
         raise ValueError('output already exists; retain attempts and choose a fresh directory')
     output.mkdir(parents=True)
-    hashes = {p.relative_to(root).as_posix(): digest(p) for p in sorted((root / 'skills').rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
+    hashes = package_hashes(root / 'skills')
     hashes.update({p.relative_to(root).as_posix(): digest(p) for p in sorted((root / 'evals/activation').rglob('*')) if p.is_file()})
     manifest = {'format': 'silicon-activation-attempt-1', 'host': host, 'corpus': corpus, 'input_sha256': hashes,
+                'runner_sha256': digest(Path(__file__)), 'timeout_seconds': timeout,
+                'selected_prompts': {case['id']: host_prompt(case, host) for case in corpus['cases'] if not cases or case['id'] in cases},
                 'limits': ['One native process per selected case, default host model/settings, no retries.', 'Other user/system skills may be visible; this is host activation, not an isolated model comparison.', 'Only observed tool/file reads count; unsupported/absent trace evidence is not a passing activation claim.']}
     (output / 'inputs.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for case in corpus['cases']:
+        if case['id'] not in manifest['selected_prompts']:
+            continue
         workspace = output / case['id'] / 'project'
         shutil.copytree(root / 'evals/activation/fixture', workspace)
         packages = workspace / ('.agents' if host == 'codex' else '.claude') / 'skills'
@@ -247,42 +295,49 @@ def prepare(root, output, host):
 
 
 def run(root, output, host, cases, timeout):
-    manifest = prepare(root, output, host)
+    manifest = prepare(root, output, host, cases, timeout)
     executable = shutil.which(host)
-    results = []
+    selected = manifest['selected_prompts']
+    expected = {key: value for key, value in manifest['input_sha256'].items() if key.startswith('skills/')}
+    results = [{'id': case['id'], 'mode': case['mode'], 'status': 'untested'} for case in manifest['corpus']['cases']]
+    report = {'host': host, 'cli_version': None, 'model': 'host default; not asserted from final prose', 'cases': results,
+              'limits': manifest['limits'], 'unrun_cases': list(selected)}
+
+    def save_report():
+        (output / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    save_report()
     if executable is None:
         raise ValueError(f'{host} executable unavailable; prepared inputs retained at {output}')
-    version = subprocess.run([executable, '--version'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=15).stdout.strip()
-    for case in manifest['corpus']['cases']:
-        if cases and case['id'] not in cases:
-            results.append({'id': case['id'], 'status': 'untested'})
+    report['cli_version'] = subprocess.run([executable, '--version'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=15).stdout.strip()
+    for case, row in zip(manifest['corpus']['cases'], results):
+        if case['id'] not in selected:
             continue
         directory = output / case['id']
         workspace = directory / 'project'
         package_root = workspace / ('.agents' if host == 'codex' else '.claude') / 'skills'
-        prompt = case['prompt']
-        if case['mode'] == 'explicit':
-            prefix = '$' if host == 'codex' else '/'
-            prompt = prefix + case['required_any'][0] + ' ' + prompt
+        prompt = selected[case['id']]
         if host == 'codex':
             command = [executable, 'exec', '--ephemeral', '--json', '--color', 'never', '--sandbox', 'workspace-write', '--skip-git-repo-check', '--cd', str(workspace), prompt]
         else:
             command = [executable, '-p', prompt, '--output-format', 'stream-json', '--verbose', '--no-session-persistence', '--strict-mcp-config']
-        status, exit_code = 'unobserved', None
+        status, observed = 'unobserved', set()
         stdout, stderr, exit_code = execute(command, workspace, timeout)
         trace = directory / 'trace.jsonl'
         trace.write_text(stdout, encoding='utf-8')
         (directory / 'stderr.log').write_text(stderr, encoding='utf-8')
-        paths = {p.name: [str(p / 'SKILL.md'), (p / 'SKILL.md').relative_to(workspace).as_posix()] for p in package_root.iterdir() if p.is_dir()}
-        try:
-            observed, completed = observed_skills(host, read_trace(trace), paths)
-            status = score(case, observed, completed, exit_code)
-        except (ValueError, TypeError, KeyError):
-            observed = set()
-        results.append({'id': case['id'], 'status': status, 'observed': sorted(observed), 'exit_code': exit_code, 'trace_sha256': digest(trace)})
-        report = {'host': host, 'cli_version': version, 'model': 'host default; not asserted from final prose', 'cases': results,
-                  'limits': manifest['limits'], 'unrun_cases': [c['id'] for c in manifest['corpus']['cases'] if c['id'] not in {r['id'] for r in results}]}
-        (output / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        paths = {p.parent.name: [str(p), p.relative_to(workspace).as_posix()] for p in package_root.glob('*/SKILL.md')}
+        if package_hashes(package_root) != expected:
+            row['error'] = 'Project packages differ from frozen inputs'
+        else:
+            try:
+                observed, completed = observed_skills(host, read_trace(trace), paths)
+                status = score(case, observed, completed, exit_code)
+            except (ValueError, TypeError, KeyError):
+                row['error'] = 'Malformed native trace'
+        row.update(status=status, observed=sorted(observed), exit_code=exit_code, trace_sha256=digest(trace))
+        report['unrun_cases'].remove(case['id'])
+        save_report()
         print(f'{case["id"]}: {status} {sorted(observed)}', flush=True)
         # Infrastructure/auth failure is not a design result: retain it and stop.
         if exit_code != 0:
@@ -309,7 +364,7 @@ def main():
         if args.output is None or not 1 <= args.timeout <= 600:
             raise ValueError('provide a fresh output path and a 1–600 second timeout')
         if args.action == 'prepare':
-            prepare(root, args.output.resolve(), args.host)
+            prepare(root, args.output.resolve(), args.host, set(args.case), args.timeout)
         else:
             result = run(root, args.output.resolve(), args.host, set(args.case), args.timeout)
             selected = [row for row in result if row['status'] != 'untested']

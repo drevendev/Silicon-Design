@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .test-*/
+/debug.log
 
 # Raw benchmark screenshots are retained in the local lab; publish JPEG evidence.
 benchmarks/2026-11-03/captures/*.png

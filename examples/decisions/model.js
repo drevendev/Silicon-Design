@@ -7,31 +7,56 @@
     ['Winter seed', 'Зимнее семечко']
   ];
   const clone = value => JSON.parse(JSON.stringify(value));
+  const count = n => Number.isSafeInteger(n) && n >= 0;
   function game() {
     return {format: 1, funds: 30, epoch: 0, offers: names.map((_, i) => ({id: 'copy-' + i, kind: i, revision: i === 1 ? 1 : 2, stock: 1, remaining: i === 1 ? 1 : 2})), draft: null, preview: null, accepted: [], hung: [], skipped: false};
   }
   function fact(copy, lang = 'en') {
     const ru = lang === 'ru', cost = 6 + copy.kind;
     const effect = copy.revision === 1 ? 2 : 3;
+    const uses = `${copy.remaining} ${copy.remaining === 1 ? 'use' : 'uses'}`;
     return {id: copy.id, revision: copy.revision, cost, effect, remaining: copy.remaining,
       name: names[copy.kind][ru ? 1 : 0],
-      short: ru ? `При подвешивании: +${effect} света (${copy.remaining} примен.)` : `When hung: +${effect} light (${copy.remaining} uses)`,
-      full: ru ? `Редакция ${copy.revision}. Эффект +${effect} света фиксируется при принятии заказа и срабатывает при подвешивании. Осталось применений у этого экземпляра: ${copy.remaining}. Цена: ${cost}.` : `Revision ${copy.revision}. The +${effect} light effect is captured when this order is accepted and triggers when hung. This physical copy has ${copy.remaining} uses remaining. Price: ${cost}.`};
+      short: ru ? `При подвешивании: +${effect} света (${copy.remaining} примен.)` : `When hung: +${effect} light (${uses})`,
+      full: ru ? `Редакция ${copy.revision}. Эффект +${effect} света фиксируется при принятии заказа и срабатывает при подвешивании. Осталось применений у этого экземпляра: ${copy.remaining}. Цена: ${cost}.` : `Revision ${copy.revision}. The +${effect} light effect is captured when this order is accepted and triggers when hung. This physical copy has ${uses} remaining. Price: ${cost}.`};
   }
   function restoreGame(raw) {
     try {
       const s = JSON.parse(raw), base = game();
-      if (s?.format !== 1 || !Number.isInteger(s.funds) || s.funds < 0 || !Number.isInteger(s.epoch) || s.epoch < 0 || typeof s.skipped !== 'boolean') return null;
+      if (s?.format !== 1 || !count(s.funds) || !count(s.epoch) || typeof s.skipped !== 'boolean') return null;
       if (!Array.isArray(s.offers) || s.offers.length !== base.offers.length || !Array.isArray(s.accepted) || !Array.isArray(s.hung)) return null;
-      if (!s.offers.every((x, i) => x.id === base.offers[i].id && x.kind === i && [1,2].includes(x.revision) && Number.isInteger(x.stock) && x.stock >= 0 && Number.isInteger(x.remaining) && x.remaining >= 0)) return null;
-      if (s.draft !== null && (!s.offers.some(x => x.id === s.draft?.id) || typeof s.draft.note !== 'string')) return null;
-      if (s.preview !== null && (!s.draft || s.preview.id !== s.draft.id || !Number.isInteger(s.preview.epoch) || !Number.isInteger(s.preview.cost))) return null;
-      if (!s.accepted.every((x, i) => x.id === 'accepted-' + (i+1) && x.copy && x.fact && x.copy.id === x.fact.id && x.fact.cost === fact(x.copy).cost && typeof x.note === 'string')) return null;
-      if (!s.hung.every(id => s.accepted.some(x => x.id === id)) || new Set(s.hung).size !== s.hung.length) return null;
+      if (!s.offers.every((x, i) => x.id === base.offers[i].id && x.kind === i && [1,2].includes(x.revision) && [0,1].includes(x.stock) && count(x.remaining))) return null;
+      const selected = s.offers.find(x => x.id === s.draft?.id);
+      if (s.draft !== null && (!selected || typeof s.draft.note !== 'string')) return null;
+      if (s.preview !== null && (!selected || s.preview.id !== selected.id || !count(s.preview.epoch) || s.preview.epoch > s.epoch || s.preview.cost !== fact(selected).cost)) return null;
+      // Each accepted order spends one physical copy. Hanging consumes one use in order.
+      if (s.accepted.length > s.offers.length || s.epoch < s.accepted.length || s.hung.length > s.accepted.length) return null;
+      const used = new Set();
+      let funds = base.funds;
+      for (const [i, order] of s.accepted.entries()) {
+        const {id, copy, fact: receipt, note} = order;
+        const item = s.offers.find(x => x.id === copy.id);
+        if (!item || used.has(item.id) || id !== 'accepted-' + (i+1) || typeof note !== 'string') return null;
+        if (item.stock !== 0 || copy.stock !== 0 || item.kind !== copy.kind || item.revision !== copy.revision || item.remaining !== copy.remaining) return null;
+        const hung = i < s.hung.length;
+        if (hung && s.hung[i] !== id) return null;
+        if (hung) base.offers[item.kind].remaining--;
+        const before = fact({...item, remaining: item.remaining + Number(hung)});
+        if (!before.remaining || !['id','cost','effect','revision','remaining'].every(k => receipt[k] === before[k])) return null;
+        used.add(item.id);
+        funds -= before.cost;
+      }
+      if (s.funds !== funds || s.offers.some((item,i) => item.remaining !== base.offers[i].remaining)) return null;
       return s;
     } catch { return null; }
   }
-  function guide(s) { return s.skipped ? 'skipped' : s.hung.length ? 'done' : s.accepted.length ? 'hang' : s.preview ? 'confirm' : s.draft ? 'preview' : 'choose'; }
+  function guide(s) {
+    if (s.skipped) return 'skipped';
+    if (s.preview) return 'confirm';
+    if (s.draft) return 'preview';
+    if (s.accepted.length > s.hung.length) return 'hang';
+    return s.hung.length ? 'done' : 'choose';
+  }
   function command(state, action) {
     const s = clone(state); let outcome = 'unchanged', event = null, reason = null;
     if (action.type === 'choose' && s.offers.some(x => x.id === action.id)) { s.draft = {id: action.id, note: action.note || ''}; s.preview = null; outcome = 'draft'; }
@@ -57,6 +82,31 @@
   }
   function desk() { return {format: 1, selected: 'A', scheduling: false, serial: 0, job: null, attempts: [], dismissed: [], config: 0, check: null, ready: false}; }
   const stages = ['preparing', 'processing', 'checking', 'saving'];
+  const scenarios = ['success','no_inputs','no_match','incompatible','draft','processing_error','save_error'];
+  function restoreDesk(raw) {
+    try {
+      const s = JSON.parse(raw);
+      const workspace = id => id === 'A' || id === 'B';
+      const job = (x, id) => x?.id === id && workspace(x.workspace) && scenarios.includes(x.scenario)
+        && (stages.includes(x.stage) || x.stage === 'stopping') && typeof x.input === 'string';
+      if (s?.format !== 1 || !workspace(s.selected) || typeof s.scheduling !== 'boolean' || typeof s.ready !== 'boolean' || !count(s.config)) return null;
+      if (!Array.isArray(s.attempts) || !Array.isArray(s.dismissed) || s.serial !== s.attempts.length + Number(s.job !== null)) return null;
+      if (s.job !== null && !job(s.job, s.serial)) return null;
+      for (const [i, a] of s.attempts.entries()) {
+        if (!job(a, i + 1)) return null;
+        if (a.stage === 'stopping') {
+          if (a.result !== 'stopped' || a.saved !== undefined || a.draft !== undefined) return null;
+        } else {
+          const draft = ['success','draft','save_error'].includes(a.scenario);
+          if (a.result !== a.scenario || a.saved !== (a.result === 'success') || (draft ? typeof a.draft !== 'string' : a.draft !== null)) return null;
+        }
+      }
+      if (!s.dismissed.every(id => count(id) && id > 0 && id <= s.attempts.length)) return null;
+      if (s.check !== null && (!count(s.check.id) || s.check.id > s.config || typeof s.check.pending !== 'boolean')) return null;
+      if (s.ready !== Boolean(s.check && !s.check.pending && s.check.id === s.config)) return null;
+      return s;
+    } catch { return null; }
+  }
   function work(state, action) {
     const s = clone(state); let outcome = 'unchanged';
     if (action.type === 'select') s.selected = action.id;
@@ -78,6 +128,73 @@
     if (action.type === 'checked' && s.check?.pending) { s.ready = s.check.id === s.config; s.check.pending = false; outcome = s.ready ? 'ready' : 'stale'; }
     return {state: s, outcome};
   }
-  const api = {game, restoreGame, fact, guide, command, desk, work};
+  // Compare before writes to avoid replacing a newer tab's state. Storage has no atomic compare-and-set.
+  function session(getStore, key, restore, archive = false) {
+    const backupKey = key + '-original';
+    const result = {state: null, original: null, issue: null, save, reset};
+    let expected, backup = null, invalid = false;
+    try {
+      const store = getStore();
+      const raw = store.getItem(key);
+      if (archive) backup = store.getItem(backupKey);
+      expected = raw;
+      if (raw !== null) {
+        result.state = restore(raw);
+        invalid = result.state === null;
+        if (invalid) result.issue = archive && (backup === null || backup === raw) ? 'preserving' : 'invalid';
+      }
+      result.original = invalid ? raw : backup;
+    } catch { result.issue = 'unavailable'; }
+    function current(store) {
+      if (expected === undefined) throw Error('Unread session');
+      if (store.getItem(key) !== expected || (archive && store.getItem(backupKey) !== backup)) {
+        result.issue = 'changed';
+        return false;
+      }
+      return true;
+    }
+    function save(state) {
+      try {
+        const store = getStore();
+        if (!current(store)) return false;
+        if (invalid) {
+          if (!archive || (backup !== null && backup !== expected)) {
+            result.issue = 'invalid';
+            return false;
+          }
+          if (backup === null) store.setItem(backupKey, expected);
+          backup = expected;
+        }
+        const raw = JSON.stringify(state);
+        store.setItem(key, raw);
+        expected = raw;
+        invalid = false;
+        result.issue = null;
+        return true;
+      } catch { result.issue = 'unavailable'; return false; }
+    }
+    function reset() {
+      try {
+        const store = getStore();
+        if (!current(store)) return false;
+        store.removeItem(key);
+        expected = null;
+        if (archive) store.removeItem(backupKey);
+        return true;
+      } catch { result.issue = 'reset'; return false; }
+    }
+    return result;
+  }
+  function storageNotice(issue, language) {
+    const messages = {
+      preserving: ['This save is unreadable. A new session can be saved only after keeping the original separately.', 'Не удалось прочитать данные. Новый сеанс можно сохранить только после отдельного сохранения исходной записи.'],
+      invalid: ['Unreadable local data retained. Changes stay in this tab until reset.', 'Не удалось прочитать данные. Исходная запись сохранена. До сброса изменения останутся в этой вкладке.'],
+      unavailable: ['Local saving is unavailable. Changes stay in this tab.', 'Локальное сохранение недоступно. Изменения останутся в этой вкладке.'],
+      changed: ['Saved data changed elsewhere. Changes stay in this tab. Reload to see the saved version.', 'Данные изменены в другой вкладке. Текущие изменения останутся здесь. Обновите страницу для загрузки сохранённой версии.'],
+      reset: ['Could not finish the reset. This session is still open.', 'Не удалось завершить сброс. Сеанс остаётся открытым.']
+    };
+    return issue ? messages[issue][language === 'ru' ? 1 : 0] : '';
+  }
+  const api = {game, restoreGame, fact, guide, command, desk, restoreDesk, work, session, storageNotice};
   if (typeof module !== 'undefined') module.exports = api; else root.Decisions = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -1,8 +1,20 @@
 'use strict';
 const $ = id => document.getElementById(id), key = 'silicon-nightjar-1';
-let state = Decisions.game(), language = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en', reader = null, returnOwner = null, returnY = 0, effects = 0, storageDenied = false;
+const session = Decisions.session(() => {
+  if ($('deny').checked) throw Error('Simulated storage denial');
+  return localStorage;
+}, key, Decisions.restoreGame, true);
+let state = session.state ?? Decisions.game(), language = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en', reader = null, returnOwner = null, returnY = 0, effects = 0;
+let downloadStatus = null;
 const historyNodes=new Map();
 const words = {
+  unreadable:['The original cannot be read','Не удалось прочитать исходную запись'],
+  recovery:['The exact original remains below for diagnosis. Its contents have not been validated.','Ниже приведена исходная запись для диагностики. Её содержимое не проверено.'],
+  diagnostic:['Request diagnostic download','Скачать запись для диагностики'],
+  denyDownload:['Simulate blocked download','Смоделировать блокировку скачивания'],
+  requested:['Diagnostic download requested. File saving is unverified.','Отправлен запрос на скачивание. Сохранение файла не проверено.'],
+  blocked:['Download blocked in this simulation. The exact original remains selectable above.','Скачивание заблокировано в симуляции. Точную копию записи можно выделить выше.'],
+  reset:['Reset synthetic session','Сбросить учебный сеанс'],
   title:['A light for the way home','Огонёк для дороги домой'], subtitle:['Choose a lantern. Keep its light on the path.','Выберите фонарик. Пусть он освещает дорогу.'],
   preview:['Preview','Предпросмотр'],hang:['Hang lantern','Подвесить фонарь'],choose:['Choose this copy','Выбрать экземпляр'],confirm:['Accept for','Принять за'],back:['Back','Назад'],cancel:['Cancel and keep draft','Отменить и оставить черновик'],
   chooseGuide:['Choose a lantern to inspect','Выберите фонарь и рассмотрите его'],previewGuide:['Your draft is ready to preview','Черновик готов к просмотру'],confirmGuide:['Review the exact price, then accept','Проверьте точную цену и примите заказ'],hangGuide:['Your lantern is ready. Hang it on the path.','Ваш фонарь готов. Подвесьте его на тропе.'],doneGuide:['A light stays on the path','На тропе остался огонёк'],skippedGuide:['Guide skipped; workshop remains available','Подсказки пропущены; мастерская доступна'],
@@ -17,13 +29,14 @@ function art(kind) {
     <svg viewBox="0 0 160 14"><g stroke="hsl(${hue} 48% 70%)" stroke-width="1.5" fill="none">
       <path d="M12 7H68M74 7L80 2L86 7L80 12ZM92 7H148"/></g></svg></span>`;
 }
-let original = null;
-try { original = localStorage.getItem(key); } catch { storageDenied = true; }
-if (original) { const saved=Decisions.restoreGame(original);if(saved)state=saved;else{$('recovery').hidden=false;$('raw').textContent=original;} }
-try{const preserved=localStorage.getItem(key+'-original');if(preserved&&$('recovery').hidden){$('recovery').hidden=false;$('recovery-title').textContent='Preserved unreadable original';$('raw').textContent=preserved;}}catch{}
-function persist() { try { if (storageDenied) throw Error();if(original&&!Decisions.restoreGame(original)){const previous=localStorage.getItem(key+'-original');if(previous&&previous!==original)throw Error();localStorage.setItem(key+'-original',original);original=null;}localStorage.setItem(key, JSON.stringify(state));$('storage-status').hidden=true;return true; } catch { $('storage-status').hidden=false;$('storage-status').textContent = language === 'ru' ? 'Сеанс остаётся открыт, но локальное сохранение недоступно.' : 'Session retained here; local saving is unavailable.'; return false; } }
+if (session.original !== null) {
+  $('recovery').hidden = false;
+  $('raw').textContent = session.original;
+  $('broken').disabled = true;
+}
+$('raw').style.whiteSpace = 'pre-wrap';
 function feedback(event) { if (!event) return; effects++; $('path').classList.remove('pulse'); void $('path').offsetWidth; $('path').classList.add('pulse'); }
-function send(action) { const result = Decisions.command(state,action); state = result.state; render(); persist(); if (result.event) feedback(result.event); return result; }
+function send(action) { const result = Decisions.command(state,action); state = result.state; session.save(state); render(); if (result.event) feedback(result.event); return result; }
 for (const item of state.offers) {
   const offer = document.createElement('article'); offer.className = 'offer'; offer.id = item.id;
   const button = document.createElement('button'); button.id = 'inspect-' + item.id; button.className = 'inspect';
@@ -32,6 +45,14 @@ for (const item of state.offers) {
 }
 function render() {
   document.documentElement.lang = language; $('lang').value = language;
+  $('storage-status').textContent = Decisions.storageNotice(session.issue, language);
+  $('storage-status').hidden = !session.issue;
+  $('recovery-title').textContent = t('unreadable');
+  $('recovery-copy').textContent = t('recovery');
+  $('diagnostic').textContent = t('diagnostic');
+  $('deny-download').textContent = t('denyDownload');
+  $('download-status').textContent = downloadStatus ? t(downloadStatus) : '';
+  $('reset').textContent = t('reset');
   $('title').textContent=t('title'); $('subtitle').textContent=t('subtitle'); $('funds').textContent=`${state.funds} ${t('tokens')}`;
   for (const item of state.offers) { const f=Decisions.fact(item,language), el=$('inspect-'+item.id); el.querySelector('strong').textContent=f.name;el.querySelector('.effect').textContent=f.short;el.querySelector('.price').textContent=f.cost+' ('+item.stock+' '+t('available')+')';el.setAttribute('aria-label',f.name+'. '+f.short+'. '+f.cost+' '+t('tokens'));$(item.id).classList.toggle('chosen',state.draft?.id===item.id); }
   const step=Decisions.guide(state);$('guide').textContent=t(step+'Guide');$('draft-summary').textContent=state.draft?Decisions.fact(state.offers.find(x=>x.id===state.draft.id),language).name:'';
@@ -67,10 +88,9 @@ $('rerender').onclick=render;$('skip').onclick=()=>send({type:'skip'});
 $('hint-toggle').onclick=()=>{const visible=$('hint').hidden;$('hint').hidden=!visible;$('hint-toggle').setAttribute('aria-pressed',String(visible));};
 $('layout').onchange=()=>{$('dock').classList.toggle('fixed',$('layout').value==='fixed');reserveDock();};
 function reserveDock(){document.body.style.paddingBottom=$('dock').classList.contains('fixed')?($('dock').getBoundingClientRect().height+20)+'px':'0px';}new ResizeObserver(reserveDock).observe($('dock'));
-$('deny').onchange=()=>storageDenied=$('deny').checked;
 $('broken').onclick=()=>{$('recovery').hidden=false;$('raw').textContent='{"format":1,"original":"Ёж / unreadable';};
-$('diagnostic').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([$ ('raw').textContent],{type:'text/plain'}));a.href=url;a.download='nightjar-original-diagnostic.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('download-status').textContent='Diagnostic download requested; file saving is not observed.';};
-$('deny-download').onclick=()=>$('download-status').textContent='Download blocked in this simulation. The exact original remains selectable above.';
-$('reset').onclick=()=>{localStorage.removeItem(key);localStorage.removeItem(key+'-original');location.reload();};
+$('diagnostic').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([$('raw').textContent],{type:'text/plain'}));a.href=url;a.download='nightjar-original-diagnostic.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);downloadStatus='requested';render();};
+$('deny-download').onclick=()=>{downloadStatus='blocked';render();};
+$('reset').onclick=()=>{if (session.reset()) location.reload(); else render();};
 window.exchangeQA={state:()=>JSON.parse(JSON.stringify(state)),effects:()=>effects,send,art};
 render();

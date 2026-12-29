@@ -12,3 +12,103 @@ test('all outcomes stay distinct; duplicate reply cannot append another attempt'
 test('old notice stays dismissed, new attempt has a distinct identity, and changed configuration rejects stale readiness',()=>{let s=D.work(D.desk(),{type:'start',scenario:'no_inputs'}).state;s=D.work(s,{type:'reply',id:1}).state;s=D.work(s,{type:'dismiss',id:1}).state;s=D.work(s,{type:'start',scenario:'no_inputs'}).state;s=D.work(s,{type:'reply',id:2}).state;assert.deepEqual(s.dismissed,[1]);assert.deepEqual(s.attempts.map(x=>x.id),[1,2]);s=D.work(s,{type:'check'}).state;s=D.work(s,{type:'config'}).state;s=D.work(s,{type:'checked'}).state;assert.equal(s.ready,false);s=D.work(s,{type:'check'}).state;s=D.work(s,{type:'checked'}).state;assert.equal(s.ready,true);});
 
 test('refusal names the actual unmet condition rather than inventing a change',()=>{let s=preview(choose(D.game()));s.funds=0;const r=D.command(s,{type:'commit'});assert.equal(r.reason,'funds');assert.equal(r.state.funds,0);assert.equal(r.state.accepted.length,0);assert.ok(r.state.draft);});
+
+test('only consistent physical orders and receipts resume, including spent legacy copies',()=>{
+  const restore = s => D.restoreGame(JSON.stringify(s));
+  const exhausted = D.game();
+  exhausted.offers[0].remaining = 0;
+  assert.equal(restore(exhausted),null);
+  let state = D.command(preview(choose(D.game())),{type:'commit'}).state;
+  for (const type of ['choose','preview','commit','hang','hang']) {
+    state = D.command(state,{type,id:'copy-1'}).state;
+    assert.deepEqual(restore(state),state);
+  }
+  for (const damage of [
+    s=>{s.accepted[0].copy.id=s.accepted[0].fact.id='missing';},
+    s=>{s.accepted[0].copy.kind='0';},
+    s=>{s.accepted[0].copy.remaining=-1;},
+    s=>{s.accepted[0].fact.effect=99;},
+    s=>{s.accepted[0].fact=null;},
+    s=>{s.accepted[1]={...s.accepted[0],id:'accepted-2'};},
+    s=>{s.hung.reverse();},
+    s=>{s.funds++;}
+  ]) {
+    const broken = structuredClone(state);
+    damage(broken);
+    assert.equal(restore(broken),null);
+  }
+  const quote = preview(choose(D.game()));
+  quote.preview.cost++;
+  assert.equal(restore(quote),null);
+});
+
+test('a later draft and unplaced orders take priority over a completed lantern',()=>{
+  let state = D.command(preview(choose(D.game())),{type:'commit'}).state;
+  for (const [type,id,step] of [
+    ['hang',null,'done'],['choose','copy-1','preview'],['preview',null,'confirm'],
+    ['commit',null,'hang'],['choose','copy-2','preview'],['preview',null,'confirm'],
+    ['commit',null,'hang'],['hang',null,'hang'],['hang',null,'done'],
+    ['skip',null,'skipped'],['choose','copy-3','skipped']
+  ]) {
+    state = D.command(state,{type,id}).state;
+    assert.equal(D.guide(D.restoreGame(JSON.stringify(state))),step);
+  }
+});
+
+test('desk resumes all reachable stages and rejects malformed jobs, attempts and notices',()=>{
+  const restore = s => D.restoreDesk(JSON.stringify(s));
+  let state = D.desk();
+  function apply(action) {
+    state = D.work(state,action).state;
+    assert.deepEqual(restore(state),state);
+  }
+  for (const scenario of ['success','no_inputs','no_match','incompatible','draft','processing_error','save_error']) {
+    apply({type:'start',scenario});
+    for(let i=0;i<4;i++) apply({type:'reply',id:state.serial});
+  }
+  apply({type:'dismiss',id:1});
+  apply({type:'check'}); apply({type:'config'}); apply({type:'checked'});
+  apply({type:'check'}); apply({type:'checked'});
+  apply({type:'start'}); apply({type:'pause'}); apply({type:'reply',id:state.serial,stopped:true});
+  apply({type:'start'});
+  for (const damage of [
+    s=>{s.attempts[0]=null;},s=>{s.attempts[0].result='missing';},
+    s=>{s.attempts[1].id=1;},s=>{s.attempts[1].workspace='C';},
+    s=>{s.dismissed.push(900);},s=>{s.job.stage='unknown';},
+    s=>{s.job.scenario='constructor';},s=>{s.check.pending=true;}
+  ]) {
+    const broken = structuredClone(state);
+    damage(broken);
+    assert.equal(restore(broken),null);
+  }
+  assert.equal(D.restoreDesk('{'),null);
+});
+
+test('saving never replaces a different original or a newer session already in storage',()=>{
+  const data = new Map();
+  const store = {
+    getItem:key=>data.get(key)??null,
+    setItem:(key,raw)=>data.set(key,raw),
+    removeItem:key=>data.delete(key)
+  };
+  const load = ()=>D.session(()=>store,'game',D.restoreGame,true);
+  data.set('game','{broken');
+  data.set('game-original','');
+  assert.equal(load().save(D.game()),false);
+  assert.equal(data.get('game'),'{broken');
+  assert.equal(data.get('game-original'),'');
+  data.clear();
+  const first=load(), second=load();
+  assert.ok(first.save(D.game()));
+  assert.ok(first.save(choose(D.game())));
+  assert.equal(second.save(D.game()),false);
+  assert.equal(second.issue,'changed');
+  assert.equal(second.reset(),false);
+  assert.deepEqual(load().state,choose(D.game()));
+  data.set('game','');
+  const denied=load();
+  store.setItem=()=>{throw Error('quota');};
+  assert.equal(denied.save(D.game()),false);
+  assert.equal(denied.issue,'unavailable');
+  assert.equal(data.get('game'),'');
+});

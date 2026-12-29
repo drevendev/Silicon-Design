@@ -8,6 +8,18 @@ import subprocess
 from pathlib import Path
 
 REFERENCE = re.compile(r'https://github\.com/drevendev/Silicon-Design/blob/([^/\s]+)/([^\s)]+)')
+VERSION = re.compile(r'[0-9A-Za-z][0-9A-Za-z._-]{0,63}')
+
+
+def depth_file(root, document):
+    """Only canonical repository-relative names can identify an immutable Git blob."""
+    if ('\\' in document or ':' in document or '\0' in document or
+            any(part in ('', '.', '..') for part in document.split('/'))):
+        raise ValueError(f'noncanonical optional depth: {document!r}')
+    target = (root / document).resolve()
+    if not target.is_relative_to(root.resolve()) or not target.is_file():
+        raise ValueError(f'missing or escaping optional depth: {document}')
+    return target
 
 
 def text_hash(source):
@@ -17,19 +29,17 @@ def text_hash(source):
 def pin(root, revision, version):
     """Validate every target before writing any package or release identity."""
     def git(*args):
-        return subprocess.check_output(['git', *args], cwd=root, stderr=subprocess.PIPE).decode('utf-8')
-    revision = git('rev-parse', '--verify', revision + '^{commit}').strip()
-    if not re.fullmatch(r'[0-9a-f]{40}', revision) or not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]{0,63}', version):
+        return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=root, stderr=subprocess.PIPE).decode('utf-8')
+    revision = git('rev-parse', '--verify', '--end-of-options', revision + '^{commit}').strip()
+    if not re.fullmatch(r'[0-9a-f]{40}', revision) or not VERSION.fullmatch(version):
         raise ValueError('invalid revision or version')
     references, writes = [], []
     for entry in sorted((root / 'skills').glob('*/SKILL.md')):
         source = entry.read_text(encoding='utf-8')
         def replace(match):
             document = match[2]
-            target = (root / document).resolve()
-            if not target.is_relative_to(root.resolve()) or not target.is_file():
-                raise ValueError(f'missing or escaping optional depth: {document}')
-            original = git('show', revision + ':' + document)
+            target = depth_file(root, document)
+            original = git('cat-file', 'blob', revision + ':' + document)
             if text_hash(original) != text_hash(target.read_text(encoding='utf-8')):
                 raise ValueError(f'{document}: selected revision does not match working handbook; commit the document first')
             url = f'https://github.com/drevendev/Silicon-Design/blob/{revision}/{document}'
@@ -38,6 +48,8 @@ def pin(root, revision, version):
         writes.append((entry, REFERENCE.sub(replace, source)))
     if not references:
         raise ValueError('no optional handbook references found')
+    if len({(row['skill'], row['document']) for row in references}) != len(references):
+        raise ValueError('duplicate optional reference in skill')
     manifest = {'format': 'silicon-skill-release-1', 'version': version, 'depth_revision': revision, 'optional_depth': references}
     for path, source in writes:
         path.write_text(source, encoding='utf-8', newline='\n')
@@ -46,17 +58,37 @@ def pin(root, revision, version):
 
 
 def check_release(root):
-    manifest = json.loads((root / 'skills-release.json').read_text(encoding='utf-8'))
+    try:
+        manifest = json.loads((root / 'skills-release.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        return [f'skills-release.json: {error}']
     issues = []
-    if manifest.get('format') != 'silicon-skill-release-1' or not manifest.get('version'):
+    if (not isinstance(manifest, dict) or manifest.get('format') != 'silicon-skill-release-1'
+            or not isinstance(manifest.get('version'), str) or not VERSION.fullmatch(manifest['version'])):
         return ['skills-release.json: unsupported release identity']
     revision = manifest.get('depth_revision', '')
-    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+    if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
         return ['skills-release.json: depth revision must be an immutable commit']
-    found = {(p.parent.name, m[2], m[0]) for p in (root / 'skills').glob('*/SKILL.md') for m in REFERENCE.finditer(p.read_text(encoding='utf-8'))}
+    if not isinstance(manifest.get('optional_depth'), list):
+        return ['skills-release.json: expected optional_depth list']
+    try:
+        kind = subprocess.check_output(['git', '--no-replace-objects', 'cat-file', '-t', revision],
+                                       cwd=root, stderr=subprocess.PIPE).strip()
+    except subprocess.CalledProcessError:
+        return ['skills-release.json: pinned Git source unavailable; fetch the release history before checking']
+    if kind != b'commit':
+        return ['skills-release.json: depth revision must identify a Git commit']
+    links = [(p.parent.name, m[2], m[0]) for p in (root / 'skills').glob('*/SKILL.md') for m in REFERENCE.finditer(p.read_text(encoding='utf-8'))]
+    found = set(links)
+    if len(links) != len(found):
+        issues.append('skills-release.json: duplicate optional reference in skill')
     declared = set()
     pinned_hashes = {}
-    for row in manifest['optional_depth']:
+    for index, row in enumerate(manifest['optional_depth']):
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k] for k in
+                                                ('skill', 'document', 'revision', 'sha256_lf_utf8', 'url')):
+            issues.append(f'skills-release.json: invalid optional_depth row {index}')
+            continue
         key = (row['skill'], row['document'], row['url'])
         if key in declared:
             issues.append('skills-release.json: duplicate reference')
@@ -64,9 +96,10 @@ def check_release(root):
         expected = f'https://github.com/drevendev/Silicon-Design/blob/{revision}/{row["document"]}'
         if row['revision'] != revision or row['url'] != expected:
             issues.append(f'{row["skill"]}: optional depth must use the release revision')
-        target = (root / row['document']).resolve()
-        if not target.is_relative_to(root.resolve()) or not target.is_file():
-            issues.append(f'{row["skill"]}: missing/escaping depth source')
+        try:
+            target = depth_file(root, row['document'])
+        except ValueError as error:
+            issues.append(f'{row["skill"]}: {error}')
             continue
         if text_hash(target.read_text(encoding='utf-8')) != row['sha256_lf_utf8']:
             issues.append(f'{row["document"]}: handbook changed; deliberately repin optional depth for a new release')
@@ -75,7 +108,7 @@ def check_release(root):
         document = row['document']
         if document not in pinned_hashes:
             try:
-                source = subprocess.check_output(['git', 'show', revision + ':' + document], cwd=root, stderr=subprocess.PIPE).decode('utf-8')
+                source = subprocess.check_output(['git', '--no-replace-objects', 'cat-file', 'blob', revision + ':' + document], cwd=root, stderr=subprocess.PIPE).decode('utf-8')
                 pinned_hashes[document] = text_hash(source)
             except subprocess.CalledProcessError:
                 issues.append(f'{document}: pinned Git source unavailable; fetch the release history before checking')
