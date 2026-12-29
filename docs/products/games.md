@@ -70,7 +70,9 @@ In [The last crossing](../../examples/decisions/harbour.html), the ship leaves i
 
 With **Empty hold**, the last shift starts at 6. This is the last chance to afford passage. With **Workshop closed**, extra supplies are the only gain. Check the real alternatives before warning about a loss. Commit by keyboard and touch, reload at the boundary and compare balances and legal actions. This decision needs no extra confirmation.
 
-Inspect a fitting, open its terms and return to the same selection, scroll and visible caller. Check the result heading below sticky chrome and the bottom of the first target after automatic scrolling. Settle early with Storm glass. Trace the payment and spent visit to lantern L2 and the spare S9 received and used before placement. S3 remains aboard. Compare the illustrated next objective with **Final port**, which ends the voyage. Keep opening, settled turn and completion at the same scale, plus one motion observation. Record clipped regions by exact state, locale and viewport.
+In **First port**, with one turn left and 8 supplies, inspect **Storm glass**, read its terms and return to the same selection, scroll and visible caller. Tab to **Long wick** without activating it. Which fitting will L2 receive if you book passage now? Compare these two frames at play size without colour. The check should stay with Storm glass and its rain protection while focus moves. Can you still find both prices, the oil warning and the cost of another shift?
+
+Book passage. Expect 1 supply left, one visit used and Storm glass on lantern L2. Spare S9 was received and used before placement. S3 remains aboard. Compare the illustrated next objective with **Final port**, which ends the voyage. Keep opening, settled turn and completion at the same scale, plus one motion observation. Check the result heading below sticky chrome and the bottom of the first target after automatic scrolling. Record clipped regions by exact state, locale and viewport.
 
 ## Run a night delivery shift
 
@@ -187,7 +189,9 @@ At phone width, try a drag and the move buttons. After each edit and Undo, open 
 
 ### Can you find your recruit after the hit?
 
-Try the [first exchange](../foundry.md#the-first-exchange). Compare a roster with a battlefield, then replay the same miss, shield break, fall and revival with and without the interruption. Distinguish a vacant socket from a lost recruit. Check grouped effects against their recipients before asking what each drawing conveys.
+Try the [first exchange](../foundry.md#the-first-exchange). Compare a roster with a battlefield, then replay the same miss, shield break, fall and revival with and without the interruption. Inspect Soot by keyboard before the sweep and again after the bell. Dismiss back to the same rear slot. The third socket stays empty even after Soot returns. With portraits unavailable, can you still distinguish the bow from the broken shield?
+
+For the [ribbon exercise](../foundry.md#read-the-ribbon), cover the legend and record the viewer's answer before opening the breakdown. Score direction and recipient separately. “Both healed” misreads a transfer. “Soot gained health and Ash lost it” gets both directions but swaps recipients. In a separate pass, ask the viewer to match the inline crystal to the moving target, identify the reward and point to the expiry cue.
 
 ## Input, motion and audio
 
@@ -197,7 +201,7 @@ When cleared art is available, choose the identity-bearing object rather than tr
 
 Make focus visible on controller/keyboard paths and map navigation explicitly in spatial menus. Provide a suitable non-drag route for drag interactions when feasible. Address UI scaling, safe areas, subtitles and input remapping according to the game's platform and audience.
 
-Review the primary action with touch and with Enter and Space. Tap artwork and its linked caption during first and repeated use, and verify each activates once. If you override native tap feedback, scope the change to the affected target and retain visible keyboard focus. Let a focused temporary action expire, then activate from the useful control that receives focus. Repeat through pause and resume. Record emulated touch and observations on a phone separately.
+Review the primary action with touch and with Enter and Space. Tap artwork and its linked caption during first and repeated use. Check for one activation and a clear response that leaves the object visible. If native feedback already works, keep it. Scope any override to the affected target and retain visible keyboard focus. Let a focused temporary action expire, then press the activation key without tabbing first. Record the visible focus destination and what actually fired. Repeat through pause and resume. Separate emulation from observations on a named phone and browser.
 
 Feedback should be immediate and truthful: animate authoritative cycle/route progress without restarting easing on each sample; cancel/rebase for pause, new cycle or visibility changes. Presentation never advances simulation or RNG. Celebration cannot conceal failure. Keep readable timing and distinguish refresh, event end and next check where those differ. Offer reduced motion, screen-shake adjustment and audio controls where relevant; essential events need more than sound or color.
 
@@ -207,7 +211,16 @@ In the crossing, watch W4 and H1 light in sequence before the signed breakdown. 
 
 In Dry dock, interrupt the reveal with reload. Glass G2 at B2 and Wick W4 at C2 each pay +1, then become Lamp L7. At the left edge, three reeds at A1–A3 pay +3 together and rank up to Reed II R8. Both results first contribute on turn 5. Ask which inputs formed each output and who already paid. Check centre and edge labels after the glow ends. Repeat with motion reduced and sound off. The durable turn record and next decision must survive without another payout or reroll. A same-object upgrade has a different history.
 
-For an upgrade chain, write the rule changed, the change visible on the currently playable object and the next beat that demonstrates it. For example, a courier lantern's first lens expands its usable signal and adds a fixed ring to the existing lens. Its next flash reaches the far post, even with audio off and reduced motion. Reload shows the earned lens without replaying the purchase. If the fully upgraded object leads into a finale, let the player use it before a deliberate start and keep the result and replay reachable on a short screen. Ask a player what they noticed when that study is in scope.
+### When does the last purchase get used?
+
+In this fictional exercise a courier lantern starts with one beam that reaches the near post. Buy the lens while the second beam is still locked.
+
+| Purchase | Changed rule | Visible immediately | Try next |
+| --- | --- | --- | --- |
+| Long lens | Signal reaches the far post | Brass ring on the existing lens | Flash once. The far post lights. |
+| Splitter | Signal also reaches the side channel | Forked reflector behind the lens | Flash again. Both distant posts light together. |
+
+Mute sound and reduce motion. Reload the completed lantern. Look for both fittings without a replay of either purchase. Signal again before choosing **Start the night watch**. Only that choice starts the finale. On a short screen check that the result and replay come into view when the watch ends. Ask which purchase the player noticed and whether they wanted more time with the finished lantern. Keep their answers separate from the save and input checks.
 
 ### Which kite just played?
 

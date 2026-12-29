@@ -12,27 +12,38 @@ const offers = [
   { name:'Oil', requires:'Lamp', makes:'Beacon' },
   { name:'Paint', requires:'Hull', makes:'Flagship' },
 ];
-let state = JSON.parse(sessionStorage.getItem(key)) || { balance:7, log:[], inventory:[oldReed] };
+const initial = () => ({ balance:7, log:[], inventory:[oldReed] });
+const progress = portProgress(key, saved => {
+  const replay = initial();
+  if (saved.log.length) resolveTurn(replay);
+  if (saved.pick) takeOffer(replay, offers.find(offer => offer.name === saved.pick));
+  return replay;
+});
+let state = progress.load() || initial();
 let inspected;
 let hovered;
 let focused;
 
-function resolve() {
-  if (state.log.length) return;
+function resolveTurn(run) {
   const results = [
     { id:'L7', name:'Lamp', kind:'replace', origins:supplies.slice(0,2) },
     { id:'R8', name:'Reed II', kind:'rank', origins:supplies.slice(2) },
   ];
-  state.balance += supplies.length;
-  state.inventory.push(...results);
-  state.log.push({ turn:4, gain:supplies.length, results });
+  run.balance += supplies.length;
+  run.inventory.push(...results);
+  run.log.push({ turn:4, gain:supplies.length, results });
+}
+
+function resolve() {
+  if (state.log.length) return;
+  resolveTurn(state);
   save();
   $('board').classList.add('show');
   $('heading').focus({ preventScroll:true });
 }
 
-function save() {
-  sessionStorage.setItem(key,JSON.stringify(state));
+function save(restart = false) {
+  progress.save(state, restart);
   render();
 }
 
@@ -152,15 +163,24 @@ for (const offer of offers) {
 const skip = document.createElement('button');
 skip.textContent = 'Skip offers';
 skip.onclick = () => commit(null);
+function takeOffer(run, offer) {
+  run.pick = offer?.name || 'No offer';
+  run.log.push(offer ? { take:offer.name } : { skip:true });
+}
 function commit(offer) {
   if (state.pick || !state.log.length) return;
-  state.pick = offer?.name || 'No offer';
-  state.log.push(offer ? { take:offer.name } : { skip:true });
+  takeOffer(state, offer);
   save();
   $('restart').focus();
 }
 $('offers').append(skip);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
 $('resolve').onclick = resolve;
-$('restart').onclick = () => { sessionStorage.removeItem(key); location.reload(); };
+$('restart').onclick = () => {
+  state = initial();
+  $('board').classList.remove('show');
+  clear();
+  save(true);
+  $('resolve').focus();
+};
 render();

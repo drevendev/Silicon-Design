@@ -16,17 +16,34 @@ const offers = [
   [t('Long wick', 'Удлинённый фитиль'), t('Light one more buoy.', 'Освещает ещё один буй.')]
 ];
 const key = 'nightjar-crossing-v1';
-let state, effect, caller;
+let state, effect;
 const fee = { sail: 7, repair: 8 };
 
-function start() {
-  const scenario = $('scenario').selectedIndex;
-  state = { scenario, left: 3, total: scenario === 1 ? 0 : 2, choice: 0, route: null, turns: [] };
-  save();
+function initial(scenario) {
+  return { scenario, left: 3, total: scenario === 1 ? 0 : 2, choice: 0, route: null, turns: [] };
 }
 
-function save() {
-  sessionStorage.setItem(key, JSON.stringify(state));
+const progress = portProgress(key, saved => {
+  const { scenario, choice, route, turns } = saved;
+  if (!Number.isInteger(scenario) || !scenarios[scenario] ||
+      !Number.isInteger(choice) || !offers[choice] || !Array.isArray(turns) || turns.length > 3) return null;
+  const replay = initial(scenario);
+  replay.choice = choice;
+  for (let i = 0; i < turns.length; i++) workShift(replay);
+  if (route !== null) {
+    if (typeof route !== 'string' || !Object.hasOwn(fee, route) || replay.total < fee[route]) return null;
+    depart(replay, route);
+  }
+  return replay;
+}, ru);
+
+function start(restart = false) {
+  state = initial($('scenario').selectedIndex);
+  save(restart);
+}
+
+function save(restart = false) {
+  progress.save(state, restart);
   paint();
 }
 
@@ -37,14 +54,18 @@ function stopEffect() {
   $('skip').disabled = true;
 }
 
+function workShift(run) {
+  const inputs = [['W4', 2], ['H1', 1]];
+  const gain = inputs.reduce((sum, [,amount]) => sum + amount, 0);
+  run.total += gain;
+  run.left--;
+  run.turns.push({ inputs, gain, total: run.total });
+}
+
 function gather() {
   if (!state.left || state.route) return;
   stopEffect();
-  const inputs = [['W4', 2], ['H1', 1]];
-  const gain = inputs.reduce((sum, [,amount]) => sum + amount, 0);
-  state.total += gain;
-  state.left--;
-  state.turns.push({ inputs, gain, total: state.total });
+  workShift(state);
   save();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('skip').disabled = false;
@@ -61,13 +82,17 @@ function gather() {
   }
 }
 
+function depart(run, route) {
+  run.route = route;
+  run.total -= fee[route];
+  run.visit = run.left > 0 && run.scenario !== 2;
+}
+
 function settle(route) {
   const price = fee[route];
   if (state.route || state.total < price) return;
   stopEffect();
-  state.route = route;
-  state.total -= price;
-  state.visit = state.left > 0 && state.scenario !== 2;
+  depart(state, route);
   save();
   $('arrival').focus();
   window.scrollTo(0, 0);
@@ -144,7 +169,7 @@ $('scenario').ariaLabel = t('Starting conditions', 'Начальные усло�
 $('scenario').onchange = () => { stopEffect(); start(); };
 $('restart').textContent = t('Restart', 'Начать заново');
 $('again').textContent = t('Replay', 'Повторить');
-$('again').onclick = $('restart').onclick = () => { stopEffect(); start(); $('restart').focus(); };
+$('again').onclick = $('restart').onclick = () => { stopEffect(); start(true); $('restart').focus(); };
 $('sail').textContent = t('Book passage for ', 'Оплатить проезд за ') + supplies(fee.sail);
 $('repair').textContent = t('Repair ship for ', 'Отремонтировать судно за ') + supplies(fee.repair);
 $('sail').onclick = () => settle('sail');
@@ -164,12 +189,11 @@ $('rule-copy').textContent = t('A visit includes a spare part. It is consumed on
 $('more').onclick = () => $('rule').showModal();
 $('back').onclick = () => $('reader').close();
 $('return').onclick = () => $('rule').close();
-$('reader').addEventListener('close', () => caller.focus({preventScroll:true}));
 for (const [i, [name, rule]] of offers.entries()) {
   const button = document.createElement('button');
   button.innerHTML = '<strong>' + name + '</strong>' + rule;
   button.onclick = () => {
-    caller = button;
+    button.focus({preventScroll:true});
     state.choice = i;
     save();
     $('name').textContent = name;
@@ -178,9 +202,10 @@ for (const [i, [name, rule]] of offers.entries()) {
   };
   $('offers').append(button);
 }
-$('scope').textContent = t('Fictional, silent exercise. Progress lasts in this tab. Changing the scenario starts over.',
-  'Учебный пример без звука. Прогресс хранится во вкладке. Смена условий начинает игру заново.');
+$('description').textContent = t('Fictional, silent exercise. Changing the scenario starts over.',
+  'Учебный пример без звука. Смена условий начинает игру заново.');
+$('persistence').textContent = t('Progress lasts in this tab.', 'Прогресс хранится во вкладке.');
 stopEffect();
-state = JSON.parse(sessionStorage.getItem(key));
+state = progress.load();
 if (state) paint();
 else start();

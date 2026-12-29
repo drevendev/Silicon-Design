@@ -23,6 +23,25 @@ Optional depth must match the release recorded in `skills-release.json`. After i
 
 The checker compares each digest with both the working document and the Git blob at the declared commit. Keep that commit's history available locally; CI uses a full-history checkout. Editing a document and its manifest digest together cannot certify an unchanged old URL.
 
+### Publishing portable skills
+
+A maintainer publishes the assets. CI has read-only access. Rehearse on a clean committed candidate with `python tools/skill_archive.py check`. This builds and verifies in temporary storage without creating a tag or retaining files. It also runs on pull requests. The release version uses `YYYY.MM.DD.N`. Merge the release PR with a merge commit and tag that commit with the exact version in `skills-release.json`. Fetch full history and tags before checking a release.
+
+From a clean checkout of that tag, run the handbook checks above and then the following commands. Set `VERSION` to the tag and use two fresh directories outside the checkout.
+
+```sh
+python tools/skill_archive.py build ../release-assets --tag "$VERSION"
+gh release create "$VERSION" --verify-tag --draft --notes-file ../release-notes.md ../release-assets/*
+gh release download "$VERSION" --dir ../release-download
+python tools/skill_archive.py verify ../release-download --tag "$VERSION"
+```
+
+Inspect the draft, publish it after verification, then repeat the download and verification in a fresh directory. Published releases also trigger a separate download in CI. The ZIP contains the tagged Git blobs for every complete folder under `skills/`, the license and the release identity. Its `package-manifest.json` records the merge SHA and payload hashes. The earlier handbook revision in `skills-release.json` only pins optional reading. The verifier checks the standalone identity and ZIP against `SHA256SUMS`, then compares each entry with Git and the regenerated inventory. Reproducibility covers unpacked bytes, sorted names, UTC release date at midnight, regular file mode 0644 and DEFLATE. Compressed bytes can vary between environments. Use the checksums shipped with that exact build.
+
+For a partial draft upload, keep the tag fixed. Upload missing assets from the original verified directory. If those files are unavailable, rebuild from the same clean tag and replace all three draft assets together. Download into a new directory and verify before publishing. If a public release needs a correction, document the affected release and ship a new version. Never move a published tag.
+
+### Further checks
+
 The [routing corpus](evals/activation/README.md) is validated in normal CI without model calls. Native executions are explicit, bounded checks with retained traces and meaningful untested rows; their result is distinct from package validation and design preference.
 
 The checker covers repository-owned inline Markdown destinations without fragments, local HTML destinations and same-document HTML fragments, required skill metadata, source revision records and declared sRGB palette pairs. It does not render Markdown, validate external URLs or Markdown fragments, inspect every CSS color combination, or certify design quality. Review those boundaries manually.

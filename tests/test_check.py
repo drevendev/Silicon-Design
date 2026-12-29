@@ -48,6 +48,17 @@ class CheckTests(unittest.TestCase):
         self.write('README.md', '[outside](../outside.md)')
         self.assertIn('escapes repository', check.check_markdown(self.root)[0])
 
+    def test_authored_links_include_references_and_titles_but_skip_local_dependencies(self):
+        self.write('docs/start.md', '[link](page.html "More")\n[missing]: bad.md\n')
+        self.write('docs/page.html', '<a href="missing.html">Link</a>')
+        for directory in ('.test-browser', 'node_modules', '.venv', 'tests/.test-demo'):
+            self.write(directory + '/README.md', '[unused](absent.md)')
+            self.write(directory + '/test.html', '<img src="absent.png">')
+        errors = check.check_markdown(self.root) + check.check_html(self.root)
+        self.assertEqual(len(errors), 2)
+        self.assertIn('bad.md', errors[0])
+        self.assertIn('missing.html', errors[1])
+
     def test_skill_name_matches_folder(self):
         self.write('skills/sample/SKILL.md', '---\nname: sample\ndescription: Review a particular surface.\n---\nBody.\n')
         self.assertEqual(check.check_skills(self.root), [])

@@ -6,6 +6,7 @@
   <title>Nightjar / The last crossing</title>
   <link rel="stylesheet" href="decisions.css">
   <link rel="stylesheet" href="harbour.css">
+  <script src="port-progress.js" defer></script>
   <script src="harbour.js" defer></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
     <select id="scenario"></select>
     <button id="restart"></button>
   </div>
+  <p role="status" id="storage-status" class="error" hidden></p>
   <div id="landscape">
     <img src="../assets/atelier/harbour.webp" alt="">
     <h1 id="port"></h1>
@@ -52,7 +54,7 @@
     <p id="next"></p>
     <button id="again"></button>
   </section>
-  <p class="muted" id="scope"></p>
+  <p class="muted" id="scope"><span id="description"></span> <span id="persistence"></span></p>
 </main>
 <dialog id="reader" aria-labelledby="name">
   <h2 id="name"></h2>

@@ -187,10 +187,11 @@ async function cross(width, lang) {
   await page.emulateMedia({reducedMotion:'reduce'});
   await el('work').tap();
   await expect(el('skip')).toBeDisabled();
+  await expect(el('report-title')).toBeFocused();
   assert.deepEqual(await snapshot(),first);
   await el('work').press('Space');
-  assert.equal((await snapshot()).left,1);
   await expect(el('work')).toHaveClass('primary last');
+  assert.equal((await snapshot()).left,1);
   await expect(el('cost')).toContainText(lang==='en'?'forfeits':'потеряете');
   await expect(el('risk')).toContainText('2');
   await visibleFocus(page,'#report-title');
@@ -210,6 +211,12 @@ async function cross(width, lang) {
   await expect(option).toHaveAttribute('aria-pressed','true');
   assert.equal(await page.evaluate(() => scrollY), y);
   await expect(option).toBeInViewport({ratio:1});
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#offers button').nth(2)).toBeFocused();
+  await expect(option).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#offers button').nth(2)).toHaveAttribute('aria-pressed','false');
+  await page.keyboard.press('Shift+Tab');
+  await expect(option).toBeFocused();
   await capture('boundary');
   const boundary = await snapshot();
   await page.reload();
@@ -313,7 +320,55 @@ async function dock(width) {
   checks.push({width, dock:'two results, mid-effect reload, reduced motion, preview, switch, close, reload, take and skip'});
 }
 
+async function recovery(name, width, lang, fault) {
+  const harbour = name === 'harbour';
+  const key = harbour ? 'nightjar-crossing-v1' : 'nightjar-dock-v1';
+  const page = await open(name, width, lang);
+  const action = page.locator(harbour ? '#work' : '#resolve');
+  const count = page.locator(harbour ? '#stock' : '#balance');
+  const notice = page.locator('#storage-status');
+  const read = () => page.evaluate(k => sessionStorage.getItem(k), key);
+  const bad = fault === 'syntax' ? '{broken' : JSON.stringify(harbour
+    ? {scenario:0, left:3, total:900, choice:0, route:null, turns:[]}
+    : {balance:12, log:[{results:[]}], inventory:[]});
+  const corrupt = fault === 'syntax' || fault === 'state';
+  if (corrupt) await page.evaluate(([k,v]) => sessionStorage.setItem(k,v), [key,bad]);
+  else await page.addInitScript(mode => {
+    if (mode === 'denied') Object.defineProperty(window, 'sessionStorage', {
+      get() { throw new DOMException('Denied', 'SecurityError'); }
+    });
+    else Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+  }, fault);
+  await page.reload();
+  await expect(count).toContainText(harbour ? '2' : '7');
+  await action.press('Enter');
+  await expect(count).toContainText(harbour ? '5' : '12');
+  await expect(notice).toBeVisible();
+  await expect(page.locator('#persistence')).toBeHidden();
+  await checkFit(page);
+  if (fault === 'state') await shot(page, name + '-recovery-' + lang + width);
+  if (corrupt) assert.equal(await read(), bad);
+  await page.locator('#restart').click();
+  await expect(count).toContainText(harbour ? '2' : '7');
+  await expect(notice).toBeVisible({visible:!corrupt});
+  if (corrupt) {
+    await page.reload();
+    await expect(notice).toBeHidden();
+    assert.equal(JSON.parse(await read())[harbour ? 'total' : 'balance'], harbour ? 2 : 7);
+  }
+  await action.click();
+  await expect(count).toContainText(harbour ? '5' : '12');
+  await page.close();
+  checks.push({name, width, lang, fault});
+}
+
 try {
+  for (const [width,lang] of [[320,'ru'],[1100,'en']]) {
+    for (const fault of ['syntax','state','denied','quota']) {
+      await recovery('harbour', width, lang, fault);
+      await recovery('drydock', width, 'en', fault);
+    }
+  }
   for (const width of [1100,320]) await dock(width);
   for (const [width,lang] of [[1100,'en'],[320,'ru'],[1100,'ru'],[320,'en']]) {
     await trade(width,lang);

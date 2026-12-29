@@ -27,7 +27,7 @@ Identify input, resolution, distance, UI scale, languages and safe areas. Choose
 
 When structural redesign is authorized, decide per affected screen what stays or is recomposed and why before styling. Across screens share semantic colours, typography/numbers, icons, density, chrome and component/state implementations; explain exceptions. Local repairs need no new kit or alternatives.
 
-Name the dominant object/decision. Shelf goods lead their frames; actions stay near costs. Prefer one enclosing boundary, deliberate alignment and dividers for uniform rows. Preserve useful backgrounds. Question each added read-out: would its absence lose a decision, or is it already on an existing control? Spend saved effort on composition, material and feedback rather than extra sentences. Subtract redundant labels/help within authorized scope, keeping necessary visible instructions, legends, deficits, accessible meaning and safeguards.
+Name the dominant object or decision. Put goods on the shelf and actions near costs. Inspect Remove at play size. Can you recognize the mark and hit its edges? Preserve useful backgrounds and alignment. Try one boundary and dividers for uniform rows. Cover a repeated label or explanation. Which decision gets harder? Cut repetition within scope and retain necessary instructions, legends, deficits, accessible meaning and safeguards.
 
 Entry/resume needs deliberate scene/type and a clear returning-run object when applicable. Inspect unreadable-save/storage failure states too. Edit weak copy when authorized; otherwise locate the limit. A short visual explanation can teach the loop without another paragraph. Offers need concise faces and discoverable, deliberately designed Inspect; per-offer disclosures need a decision benefit. Keep exact conditions reachable without enlarging every face.
 
@@ -37,7 +37,9 @@ After a reorder, who gains or loses support and where will attacks land? Disting
 
 Can players count stock once across a preview and see what stays? Show why work stopped and what restarts it. Withdraw early warnings when priorities change. Keep current quantities visible beside forecasts. Check input assumptions and the last action that still counts.
 
-For production, repeated slots, evolving maps and battle reports, use the relevant [transition exercises](references/transitions.md). Can a viewer track the chosen recruit from draft to impact and back to the same slot? Separate that answer from preference.
+For production, repeated slots, evolving maps and battle reports, use the relevant [transition exercises](references/transitions.md). Can a viewer track the chosen recruit from draft to impact and back to the same slot? Before showing the legend, ask who gained or lost what, even when the total held steady. Separate those answers from preference.
+
+Compare small resource, weather and action marks in context at play size. Match each moving target to its inline symbol beside the quantity, distinct from damage and reward. Move focus to another option without activating it. Can you identify the selection, exact cost and effect without colour?
 
 ## Material and feedback
 
@@ -61,6 +63,8 @@ Show exact payable totals visibly at commitment. Secondary precision may use rea
 
 Advance guidance on lasting results. In timed lessons, distinguish work time from decision pauses. Keep earned progress through skip and interruption. Check all affordable choices and the first unaided switch. Trace focus, presses, persistent selection and temporary overrides through release and pause.
 
+Tap the main action's art and caption on first and repeated use. Check one activation per press and visible feedback. Try Enter and Space after a focused bonus expires and after resume. Record where focus lands and what fires. Separate phone observations from emulation.
+
 Compact/full/help/accessible readers share authoritative revision, trigger, capture time and physical remaining uses; do not invent a second resolver or omit conditions to fit. Inspect identifies the selected physical copy. Back/Escape restores a mounted caller, choice, reading position and visible focus.
 
 Inspect minimum supported viewport with long locale as a delivery check, not proof of craft. Exercise relevant normal/adverse states, large/live values, capacity/detail, supported native input, real unforced clicks, focus, scaling and non-colour cues. Popups must leave the actual command reachable in fixed, sticky and in-flow modes. Check promised reload/interruption contracts and affected consumers.
@@ -69,4 +73,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/be20a5b0544e25ac952cf4d6356aa5b7208a1846/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/docs/products/games.md).

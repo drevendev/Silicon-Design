@@ -2,6 +2,7 @@
 """Bounded offline checks for Silicon Design's documented data contracts."""
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -55,13 +56,21 @@ def local_destination(root, owner, destination):
     return target
 
 
+def handbook_files(root, extension):
+    """Keep local test workspaces and installed dependencies out of authoring checks."""
+    for directory, folders, files in os.walk(root):
+        folders[:] = [name for name in folders if name not in {'.git', 'node_modules', '.venv'}
+                      and not name.startswith('.test-')]
+        for name in files:
+            if name.endswith(extension):
+                yield Path(directory) / name
+
+
 def check_markdown(root):
     issues = []
-    for path in sorted(root.rglob('*.md')):
+    for path in sorted(handbook_files(root, '.md')):
         source = path.read_text(encoding='utf-8')
-        source = re.sub(r'^```[^\n]*\n.*?^```\s*$', '', source, flags=re.M | re.S)
-        for match in re.finditer(r'!?\[[^\]\n]*\]\(([^)\n]+)\)', source):
-            destination = match.group(1).strip().strip('<>')
+        for destination in markdown_destinations(source):
             try:
                 target = local_destination(root, path, destination)
                 if target is not None and not target.exists():
@@ -224,7 +233,7 @@ class LocalHTMLLinks(HTMLParser):
 
 def check_html(root):
     issues = []
-    for path in sorted(root.rglob('*.html')):
+    for path in sorted(handbook_files(root, '.html')):
         parsed = LocalHTMLLinks()
         parsed.feed(path.read_text(encoding='utf-8'))
         # A bounded source check also recognizes literal HTML ids in directly

@@ -170,3 +170,13 @@ On 27 December 2026, [the browser journey](../tests/foundry.browser.mjs) exercis
 - Drag release left the root selected. Two emulated contact points changed node spacing. Keyboard selection, zoom, purchase, history and return preserved all three original centres across purchase and return. Explicit overview exposed the new child.
 
 These are synthetic checks. Root text scaling and resize do not simulate browser zoom or physical rotation. No physical phone, assistive technology, model activation, player understanding, preference or real-product adoption was tested. The separate recruit, grouped event and crystal exercises are paper prompts.
+
+## Recovery and return on 29 December 2026
+
+Playwright 1.62.1 drove Chromium 151.0.7922.34 on Windows. The examples use fictional data. The review included narrow and wide captures of the warnings and the controls that remain available.
+
+- [Last crossing and Dry dock](../tests/ports.browser.mjs) ran from local files at 320 and 1100 CSS pixels. A truncated JSON value previously left both pages blank. The 16 new combinations cover truncated data, an impossible record, denied access and a rejected write in each port at each width. One shift now reaches 5 supplies and one dock resolution reaches 12 even when saving fails. Invalid originals survive play until Restart. With storage available, restarting and reloading restores the starting balance. A tap followed by Space initially raced the focus transfer in one run. The test waits for the report heading to receive focus and checks the final shift before reading the balance.
+- [Lantern exchange and Document desk](../tests/decisions.browser.mjs) ran over loopback HTTP. The recovery cases used 320 px in Russian and 1100 px in English. A missing physical copy and a null attempt now surface a warning. The desk preserves the unreadable value in place. The exchange preserves its diagnostic before replacing a bad record. Denied storage and failed resets leave the current page usable. Checked nested dialog return and immediate movement to the next control.
+- In a fresh pair of pages, the first bought a wren for six tokens. The second chose a moth and tried to reset. The first page reloaded with 24 tokens, the accepted wren and a pending Hang. A similar stale edit and reset left the original desk worker in A. [Model tests](../tests/decisions-model.test.cjs) cover the next order after a completed one. The three self-contained material versions were rebuilt and exercised.
+
+The two-page check sequences writes. Simultaneous changes still need a [product decision](https://github.com/drevendev/Silicon-Design/issues/111). These results cover emulated input and synthetic data. They establish no device, participant, owner or model outcome.

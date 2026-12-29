@@ -3,6 +3,8 @@ name: Handbook quality
 on:
   push:
   pull_request:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -20,6 +22,15 @@ jobs:
         run: python3 -m pip install -r requirements-dev.txt
       - name: Check handbook contracts
         run: python3 tools/check.py
+      - name: Rehearse the portable release without publishing
+        run: python3 tools/skill_archive.py check
+      - name: Verify published assets against the tagged merge
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --dir "$RUNNER_TEMP/release-assets"
+          python3 tools/skill_archive.py verify "$RUNNER_TEMP/release-assets" --tag "$GITHUB_REF_NAME"
       - name: Test checker behavior
         run: python3 -m unittest discover -s tests -v
       - name: Test specimen state transitions

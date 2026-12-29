@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,6 +42,14 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(revision, original.decode())
             self.assertNotIn('/master/', original.decode())
             self.assertEqual(release.check_release(root), [])
+            identity = root / 'skills-release.json'
+            manifest_bytes = identity.read_bytes()
+            tree = git('rev-parse', 'HEAD^{tree}').encode()
+            entry.write_bytes(original.replace(revision.encode(), tree))
+            identity.write_bytes(manifest_bytes.replace(revision.encode(), tree))
+            self.assertIn('must identify a Git commit', release.check_release(root)[0])
+            entry.write_bytes(original)
+            identity.write_bytes(manifest_bytes)
             guide.write_text('Version two.\n', encoding='utf-8')
             self.assertEqual(entry.read_bytes(), original)
             self.assertTrue(release.check_release(root))
@@ -125,7 +134,7 @@ class ActivationTests(unittest.TestCase):
         self.paths = {'silicon-design-review': ['C:/fixture/.claude/skills/silicon-design-review/SKILL.md']}
         events = [{'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'id': 'skill-1', 'name': 'Skill', 'input': {'skill': 'silicon-design-review'}}]}}, {'type': 'result', 'is_error': False}]
         observed, completed = activation.observed_skills('claude', events, self.paths)
-        self.assertEqual(activation.score(self.case, observed, completed, 0), 'failed')
+        self.assertEqual(activation.score(self.case, observed, completed, 0), 'unobserved')
         events.insert(1, {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'skill-1', 'content': 'Base directory for this skill: C:/fixture/.claude/skills/silicon-design-review'}]}})
         observed, completed = activation.observed_skills('claude', events, self.paths)
         self.assertEqual(activation.score(self.case, observed, completed, 0), 'passed')
@@ -169,6 +178,76 @@ class ActivationTests(unittest.TestCase):
         observed, completed = activation.observed_skills('codex', events, self.paths)
         self.assertEqual(activation.score({'allowed': [], 'required_any': []}, observed, completed, 0), 'unobserved')
 
+    def test_partial_empty_and_unsupported_claude_reads_cannot_pass_either_control(self):
+        path = self.paths['silicon-design-review'][0]
+        for tool, data, content in (
+                ('Read', {'file_path': path, 'limit': 1}, '---'),
+                ('Read', {'file_path': path, 'offset': 42}, 'last line'),
+                ('Read', {'file_path': path}, ''),
+                ('Bash', {'command': 'cat ' + path}, 'contents'),
+                ('Skill', {'skill': 'silicon-design-review'}, 'unidentified package')):
+            with self.subTest(tool=tool, data=data):
+                events = [
+                    {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'id': 'r', 'name': tool, 'input': data}]}},
+                    {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'r', 'content': content}]}},
+                    {'type': 'result', 'is_error': False}]
+                self.assertEqual(activation.observed_skills('claude', events, self.paths), (set(), False))
+        events[0]['message']['content'][0].update(name='Read', input={'file_path': path})
+        events[1]['message']['content'][0]['content'] = 'skill instructions'
+        self.assertEqual(activation.observed_skills('claude', events, self.paths), ({'silicon-design-review'}, True))
+
+    def test_malformed_trace_is_unobserved(self):
+        for host, broken, finish in (
+                ('claude', {'type': 'assistant', 'message': None}, {'type': 'result', 'is_error': False}),
+                ('codex', {'type': 'item.completed', 'item': None}, {'type': 'turn.completed'}),
+                ('codex', {'type': 'item.completed', 'item': {'type': 'command_execution', 'command': None, 'exit_code': 0}}, {'type': 'turn.completed'}),
+                ('codex', [], {'type': 'turn.completed'})):
+            with self.subTest(host=host, broken=broken):
+                self.assertEqual(activation.observed_skills(host, [broken, finish], self.paths), (set(), False))
+
+    def test_all_shipped_packages_have_explicit_and_implicit_cases(self):
+        cases = activation.load_corpus(ROOT)['cases']
+        packages = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
+        for mode in ('explicit', 'implicit'):
+            self.assertEqual({name for case in cases if case['mode'] == mode for name in case['required_any']}, packages)
+
+    def test_subset_freezes_actual_prompts_and_distinguishes_unrun_from_unselected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'attempt'
+            with mock.patch.object(activation.shutil, 'which', return_value=sys.executable), \
+                    mock.patch.object(activation, 'execute', return_value=('[]\n', 'fixture failure', 1)) as execute:
+                activation.run(ROOT, output, 'codex', {'explicit-fix-ru', 'review-ru'}, 21)
+            frozen = json.loads((output / 'inputs.json').read_text(encoding='utf-8'))
+            prompts = frozen['selected_prompts']
+            self.assertEqual(set(prompts), {'explicit-fix-ru', 'review-ru'})
+            self.assertTrue(prompts['explicit-fix-ru'].startswith('$silicon-design-fix '))
+            self.assertTrue(prompts['review-ru'].startswith('Сделай'))
+            self.assertEqual(frozen['timeout_seconds'], 21)
+            execute.assert_called_once()
+            self.assertEqual(execute.call_args.args[0][-1], prompts['explicit-fix-ru'])
+            report = json.loads((output / 'results.json').read_text(encoding='utf-8'))
+            self.assertEqual(report['unrun_cases'], ['review-ru'])
+            rows = {case['id']: case for case in report['cases']}
+            self.assertEqual(len(rows), len(frozen['corpus']['cases']))
+            self.assertEqual(rows['explicit-fix-ru']['status'], 'unobserved')
+            self.assertEqual(rows['review-ru']['status'], 'untested')
+            self.assertEqual(rows['blind-review-en']['status'], 'untested')
+            self.assertFalse((output / 'blind-review-en').exists())
+
+    def test_changed_package_cannot_pass_negative_control(self):
+        def fake_turn(command, workspace, timeout):
+            entry = workspace / '.claude/skills/silicon-design-review/SKILL.md'
+            entry.write_text('fixture change', encoding='utf-8')
+            return '{"type":"result","is_error":false}\n', '', 0
+
+        with tempfile.TemporaryDirectory() as directory:
+            with mock.patch.object(activation.shutil, 'which', return_value=sys.executable), \
+                    mock.patch.object(activation, 'execute', side_effect=fake_turn):
+                rows = activation.run(ROOT, Path(directory) / 'attempt', 'claude', {'docs-ru'}, 21)
+            row = next(case for case in rows if case['id'] == 'docs-ru')
+            self.assertEqual(row['status'], 'unobserved')
+            self.assertIn('frozen inputs', row['error'])
+
     def test_corpus_and_frozen_project_preparation(self):
         corpus = activation.load_corpus(ROOT)
         self.assertEqual({c['mode'] for c in corpus['cases']}, {'explicit', 'implicit', 'negative'})
@@ -177,6 +256,7 @@ class ActivationTests(unittest.TestCase):
             output = Path(directory) / 'attempt'
             frozen = activation.prepare(ROOT, output, 'claude')
             self.assertEqual(frozen['corpus'], corpus)
+            self.assertTrue(frozen['selected_prompts']['explicit-game-ru'].startswith('/silicon-game-ui '))
             project = output / corpus['cases'][0]['id'] / 'project'
             self.assertTrue((project / '.claude/skills/silicon-design-review/references/interactive-checks.md').is_file())
             self.assertTrue((project / 'interface.html').is_file())
@@ -187,18 +267,24 @@ class ActivationTests(unittest.TestCase):
 
     def test_corpus_rejects_vacuous_positives_and_ill_typed_cases(self):
         valid = activation.load_corpus(ROOT)
-        variants = [[], {'format': 'silicon-activation-1', 'cases': ['not an object']}]
+        base = next(case for case in valid['cases'] if case['id'] == 'review-en')
+        valid = dict(valid, cases=[base])
+        variants = [[], dict(valid, version=''), dict(valid, cases=['not an object'])]
         for patch in ({'required_any': []}, {'allowed': 'silicon-design-review'}, {'prompt': 7},
                       {'allowed': ['silicon-design-review', 'silicon-design-review']},
                       {'required_any': [7]}, {'mode': 'explicit', 'required_any': ['silicon-design-review', 'silicon-interface-build'],
                                                'allowed': ['silicon-design-review', 'silicon-interface-build']}):
-            case = dict(valid['cases'][0], **patch)
+            case = dict(base, **patch)
             variants.append(dict(valid, cases=[case]))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'skills/silicon-design-review').mkdir(parents=True)
             (root / 'skills/silicon-interface-build').mkdir()
+            (root / 'skills/silicon-design-review/SKILL.md').touch()
+            (root / 'skills/silicon-interface-build/SKILL.md').touch()
             (root / 'evals/activation').mkdir(parents=True)
+            (root / 'evals/activation/cases.json').write_text(json.dumps(valid), encoding='utf-8')
+            self.assertEqual(activation.load_corpus(root), valid)
             for corpus in variants:
                 with self.subTest(corpus=corpus):
                     (root / 'evals/activation/cases.json').write_text(json.dumps(corpus), encoding='utf-8')

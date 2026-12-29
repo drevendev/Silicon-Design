@@ -31,6 +31,7 @@
     }
     @keyframes join { 40% { box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 24px #efd18d55 } }
   </style>
+  <script src="port-progress.js" defer></script>
   <script src="drydock.js" defer></script>
 </head>
 <body>
@@ -43,6 +44,7 @@
     <button id="restart">Restart</button>
     <strong id="balance"></strong>
   </div>
+  <p role="status" id="storage-status" class="error" hidden></p>
   <div id="board" role="group" aria-label="Turn 4 positions"></div>
   <section id="record" hidden>
     <h2 tabindex="-1" id="heading">Turn 4 record</h2>
@@ -53,7 +55,7 @@
     <div id="offers"></div>
     <p role="status" id="hint"></p>
   </section>
-  <p class="muted">Silent exercise. Progress survives reload in this tab. The exercise ends with your choice.</p>
+  <p class="muted">Silent exercise. <span id="persistence">Progress survives reload in this tab.</span> The exercise ends with your choice.</p>
 </main>
 </body>
 </html>
