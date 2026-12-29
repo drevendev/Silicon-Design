@@ -30,13 +30,15 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.12.27.2** / [Before and after](https://drevendev.github.io/Silicon-Design/examples/comparison/) / [Steam interface study](research/steam-interface-study.md)
+**Skill release 2026.12.29.1** / [Verify the archive](CONTRIBUTING.md#publishing-portable-skills) / [Release review and open work](research/release-2026-12-29.md)
+
+The skills archive now identifies its source merge and lists each file's hash. Try recovery in [the lantern exchange](https://drevendev.github.io/Silicon-Design/examples/decisions/exchange.html) or [the document desk](https://drevendev.github.io/Silicon-Design/examples/decisions/desk.html). The [activation corpus](evals/activation/README.md) covers all seven skills with 22 offline cases.
 
 Pick a [lantern](examples/decisions/exchange.html) and keep it through inspection and delivery. Review the [20 revised views](https://drevendev.github.io/Silicon-Design/examples/comparison/?view=mosslight) at two sizes. Create with the game and interface skills, audit with `silicon-design-review`, then use `silicon-design-fix` for one diagnosed defect.
 
 Spend the last ore in [Signal Foundry](https://drevendev.github.io/Silicon-Design/examples/foundry/), then switch the next order. [Shoot the last arrow](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html) and follow its score into the upgrade tree. The [exercises](docs/foundry.md) cover reuse, focus, stock and position across transitions. The six design skills reject U+00B7 throughout authored text.
 
-[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.2) &nbsp; [Release notes](research/release-2026-12-27-2.md) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json).
+[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.29.1) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json) &nbsp; [Previous gallery release](research/release-2026-12-27-2.md) &nbsp; [Steam interface study](research/steam-interface-study.md).
 
 Earlier releases cover [an itch.io page](research/release-2026-12-24.md), [a night shift in Glass Post](research/release-2026-12-22.md), [Kite Choir from store tile to credits](research/release-2026-12-18.md), [purchases, settlement and UI copy](research/release-2026-12-16.md), [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 
@@ -98,7 +100,7 @@ With Python 3.11+ and Node.js 20+, install the pinned verification dependency in
 python -m pip install -r requirements-dev.txt
 python tools/check.py
 python -m unittest discover -s tests -v
-node --test tests/specimen-model.test.cjs tests/field-notes.test.js tests/blind-unit.test.cjs
+node --test tests/specimen-model.test.cjs tests/field-notes.test.js tests/blind-unit.test.cjs tests/decisions-model.test.cjs
 python tools/activation.py validate
 ```
 

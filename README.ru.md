@@ -33,10 +33,14 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.27.2** / [20 экранов до и после](https://drevendev.github.io/Silicon-Design/examples/comparison/?lang=ru) / [Пять игр и разбор референсов](research/steam-interface-study.md)
+**Версия 2026.12.29.1** / [Проверка архива](CONTRIBUTING.md#publishing-portable-skills) / [Что вошло в релиз и что осталось открытым](research/release-2026-12-29.md)
+
+В архиве можно сверить каждый файл с коммитом релиза. В примерах исправили восстановление прогресса и добавили предупреждение, когда другая вкладка уже изменила запись. Для семи навыков подготовлены [22 сценария проверки выбора](evals/activation/README.md). Работу моделей на них ещё предстоит проверить.
+
+[20 экранов до и после](https://drevendev.github.io/Silicon-Design/examples/comparison/?lang=ru) / [Пять игр и разбор референсов](research/steam-interface-study.md)
 
 Выберите фонарь в [ночной лавке](https://drevendev.github.io/Silicon-Design/examples/decisions/exchange.html?lang=ru) и проследите за ним до тропы. Для аудита используйте [silicon-design-review](skills/silicon-design-review/SKILL.md), для исправления конкретной ошибки — [silicon-design-fix](skills/silicon-design-fix/SKILL.md).
 
 В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех шести навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.27.2) &nbsp; [Описание релиза](research/release-2026-12-27-2.md) &nbsp; [Предыдущий релиз](research/release-2026-12-27.md).
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.29.1) &nbsp; [Описание релиза](research/release-2026-12-29.md) &nbsp; [Предыдущий релиз](research/release-2026-12-27-2.md).

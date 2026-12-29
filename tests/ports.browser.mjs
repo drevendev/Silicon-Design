@@ -211,6 +211,12 @@ async function cross(width, lang) {
   await expect(option).toHaveAttribute('aria-pressed','true');
   assert.equal(await page.evaluate(() => scrollY), y);
   await expect(option).toBeInViewport({ratio:1});
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#offers button').nth(2)).toBeFocused();
+  await expect(option).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#offers button').nth(2)).toHaveAttribute('aria-pressed','false');
+  await page.keyboard.press('Shift+Tab');
+  await expect(option).toBeFocused();
   await capture('boundary');
   const boundary = await snapshot();
   await page.reload();

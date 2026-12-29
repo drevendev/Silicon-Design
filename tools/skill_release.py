@@ -53,7 +53,7 @@ def pin(root, revision, version):
     manifest = {'format': 'silicon-skill-release-1', 'version': version, 'depth_revision': revision, 'optional_depth': references}
     for path, source in writes:
         path.write_text(source, encoding='utf-8', newline='\n')
-    (root / 'skills-release.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    (root / 'skills-release.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     return manifest
 
 
