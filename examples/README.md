@@ -8,6 +8,8 @@
 
 The [Nightjar inspection bench](decisions/transition-review.md) now includes two timed shops, a board with simultaneous changes and a three-turn harbour crossing.
 
+In the [fictional board repair](board-repair.html), open Priority and then Owner at 390 px. Check where each menu starts and whether you can reach the last option. The [measurements and recovery checks](../research/interaction-2026-12-30.md) include controls that reproduce the earlier failures.
+
 ### Try the 30 December exercises
 
 - [Twill](kit/index.html) shares one loom, order list and role map across two lighting conditions. Compare the [deliberate glyph failures](kit/failures.html).

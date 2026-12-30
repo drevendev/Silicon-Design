@@ -142,3 +142,9 @@ The [portable guide](../skills/silicon-game-ui/references/itch-page.md) transfer
 ## Steam interface study
 
 The [five-game study](steam-interface-study.md) links 58 reviewed frames through their galleries, selected screenshots, English review snapshots and sales sources. The examples adapt visible relationships and use newly made assets.
+
+## 30 December 2026
+
+The [Ferry VN company presentation, page 8](https://ferry.vn/company-profile.pdf#page=8) shows a warning near the departure, load and manifest. The [dispatch planning case](direct-reference-2026-12-30.md) transfers that relationship to a fictional car queue. The presentation is mutable promotional material. No screenshot is included.
+
+The [branch-root Reader](https://github.com/drevendev/Scriptorium/tree/d556896def913632de8da0d2f9951b8bd1166ebc) and its [queue](https://github.com/drevendev/Scriptorium/blob/d556896def913632de8da0d2f9951b8bd1166ebc/project/STATE_AND_QUEUE.md) supply the [return and recovery case](reader-2026-12-30.md). A separate [local game exercise](density-2026-12-30.md) motivated checking the digits inside a value at enlarged sizes. Only the observations and procedure are public.

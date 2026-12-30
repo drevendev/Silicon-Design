@@ -33,7 +33,9 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.30.1** / [Проверка архива](CONTRIBUTING.md#publishing-portable-skills) / [Что вошло в релиз и что осталось открытым](research/release-2026-12-30.md)
+**Версия 2026.12.30.2** / [Проверка архива](CONTRIBUTING.md#publishing-portable-skills) / [Что вошло в релиз и что осталось открытым](research/release-2026-12-30-2.md)
+
+Откройте Owner на [исправленной доске](https://drevendev.github.io/Silicon-Design/examples/board-repair.html) при ширине 390 px. [Проверка](research/interaction-2026-12-30.md) ловит выход меню за край экрана только после открытия. В отдельных локальных копиях проверили [возврат к данным Scriptorium после сбоя](research/reader-2026-12-30.md) и [переносы чисел в игре](research/density-2026-12-30.md). [Протокол сравнения сайтов](evals/whole-product/README.md) подготовлен. Запуск отложен.
 
 В [«Сарже»](https://drevendev.github.io/Silicon-Design/examples/kit/?lang=ru) переключитесь со станка на заказы. В [«Зольных вратах»](https://drevendev.github.io/Silicon-Design/examples/encounter/?lang=ru) проследите за бойцом после найма и разберите [эффекты одного хода](https://drevendev.github.io/Silicon-Design/examples/signals/ribbon.html?lang=ru). В [«Ночной вахте»](https://drevendev.github.io/Silicon-Design/examples/signals/?lang=ru) поймайте кристалл и испытайте обе покупки до финала.
 
@@ -45,4 +47,4 @@
 
 В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех шести навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.30.1) &nbsp; [Описание релиза](research/release-2026-12-30.md) &nbsp; [Предыдущий релиз](research/release-2026-12-29.md).
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.30.2) &nbsp; [Описание релиза](research/release-2026-12-30-2.md) &nbsp; [Предыдущий релиз](research/release-2026-12-30.md).

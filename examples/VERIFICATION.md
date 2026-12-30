@@ -1,5 +1,9 @@
 # Specimen verification
 
+## 30 December 2026, second release
+
+On Windows with Playwright 1.62.1 and Chromium 151.0.7922.34, the [separate board repair](board-repair.html) kept the Owner menu inside 390 × 844 and 1280 × 844. At 390 px the earlier menu ran 27 px beyond the viewport. Priority used to cover the bottom 24 px of its trigger. The repair leaves a 12 px gap. The [browser checks](../tests/interaction.browser.mjs) exercise real activation, visible focus, recovery and the sticky corner after scrolling both axes. The [record](../research/interaction-2026-12-30.md) distinguishes the public examples and injected failures from the unavailable original applications.
+
 ## 30 December 2026
 
 Windows Chromium 151.0.7922.34 with Playwright 1.62.1. [Reproduction commands](../CONTRIBUTING.md#further-checks) and [release decisions](../research/release-2026-12-30.md).

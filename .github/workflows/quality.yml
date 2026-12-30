@@ -70,6 +70,7 @@ jobs:
       - name: Exercise craft and capacity fixtures
         run: |
           node tests/craft.browser.mjs "$RUNNER_TEMP/craft-evidence"
+          node tests/interaction.browser.mjs
           node tests/capacity.browser.mjs
           node tests/decisions.browser.mjs "$RUNNER_TEMP/decision-evidence"
           node tests/transition-review.browser.mjs "$RUNNER_TEMP/transition-evidence"

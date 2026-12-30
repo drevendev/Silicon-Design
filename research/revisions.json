@@ -1,5 +1,19 @@
 [
   {
+    "repository": "drevendev/Scriptorium",
+    "revision": "d556896def913632de8da0d2f9951b8bd1166ebc",
+    "reviewed_at": "2026-12-30",
+    "paths": [
+      "index.html",
+      "metrics.html",
+      "voice/index.html",
+      "assets/pages-reader.js",
+      "assets/pages-reader.css",
+      "project/STATE_AND_QUEUE.md"
+    ],
+    "review_scope": "Branch-root Reader, 16 local pages and supplied holds. A private patch and sanitized technical record. No product files imported."
+  },
+  {
     "repository": "anthropics/skills",
     "revision": "ca45fc496a3436251f191354091d557da31c15b5",
     "reviewed_at": "2026-11-03",
@@ -274,6 +288,13 @@
       ],
       "review_scope": "Bounded fictional-fixture authoring and actual browser checks for issue23. No product experiment data, comparative preference result or cost claim. Installed instructions and context size unchanged.",
       "validation_record": "research/skill-forward-validation-2026-11-07.json"
+    },
+    "direct_reference_observation": {
+      "reviewed_at": "2026-12-30",
+      "base_revision": "4bed6139cf10003bc71e752798beb8039fe1bc9e",
+      "record": "research/direct-reference-2026-12-30.md",
+      "source": "https://ferry.vn/company-profile.pdf#page=8",
+      "scope": "One first-party promotional screenshot of a ferry operator interface. No vendor assets imported."
     },
     "reference_capacity_implementation": {
       "base_revision": "75b7ba934f90b8655b8bfe047e6ac3bb1a80a7ed",

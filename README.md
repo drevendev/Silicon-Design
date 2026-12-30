@@ -30,7 +30,9 @@ Removing clichés leaves space. The design work is deciding what belongs in it.
 
 ## Use it on a project
 
-**Skill release 2026.12.30.1** / [Verify the archive](CONTRIBUTING.md#publishing-portable-skills) / [Release review and open work](research/release-2026-12-30.md)
+**Skill release 2026.12.30.2** / [Verify the archive](CONTRIBUTING.md#publishing-portable-skills) / [Release review and open work](research/release-2026-12-30-2.md)
+
+Open Owner on the [repaired board](https://drevendev.github.io/Silicon-Design/examples/board-repair.html) at 390 px. The [interaction checks](research/interaction-2026-12-30.md) catch a menu that only overflows when open. Two local product studies follow [a reader returning after a failed load](research/reader-2026-12-30.md) and [a stock count split over two lines](research/density-2026-12-30.md). The [whole-site protocol](evals/whole-product/README.md) remains on hold.
 
 Weave a pattern and check the same order in [Twill](https://drevendev.github.io/Silicon-Design/examples/kit/). Follow a recruit through [The Ash Gate](https://drevendev.github.io/Silicon-Design/examples/encounter/), inspect [grouped effects](https://drevendev.github.io/Silicon-Design/examples/signals/ribbon.html) or fit the last lens in [Night watch](https://drevendev.github.io/Silicon-Design/examples/signals/). All four fictional exercises work in English and Russian.
 
@@ -40,7 +42,7 @@ Pick a [lantern](examples/decisions/exchange.html) and keep it through inspectio
 
 Spend the last ore in [Signal Foundry](https://drevendev.github.io/Silicon-Design/examples/foundry/), then switch the next order. [Shoot the last arrow](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html) and follow its score into the upgrade tree. The [exercises](docs/foundry.md) cover reuse, focus, stock and position across transitions. The six design skills reject U+00B7 throughout authored text.
 
-[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.30.1) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json) &nbsp; [Previous release](research/release-2026-12-29.md) &nbsp; [Steam interface study](research/steam-interface-study.md).
+[Download the skills](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.30.2) &nbsp; [Adoption](docs/adoption.md) &nbsp; [Release identity](skills-release.json) &nbsp; [Previous release](research/release-2026-12-30.md) &nbsp; [Steam interface study](research/steam-interface-study.md).
 
 Earlier releases cover [an itch.io page](research/release-2026-12-24.md), [a night shift in Glass Post](research/release-2026-12-22.md), [Kite Choir from store tile to credits](research/release-2026-12-18.md), [purchases, settlement and UI copy](research/release-2026-12-16.md), [inspection and zoom](research/release-2026-11-29.md), [game decisions, material and returning use](research/release-2026-11-17.md) and [craft corrections and whole-site comparisons](research/release-2026-11-15.md).
 

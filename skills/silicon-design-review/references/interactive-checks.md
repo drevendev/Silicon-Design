@@ -22,6 +22,8 @@ For a moving tutorial, press while guided scroll is in progress, then release at
 
 Inspect important labels, opened menus and popovers in their actual scrolling and overflow context. Width/height checks suggest candidates but cannot settle deliberate truncation, multiline text or available detail.
 
+Open the last menu in a wrapped row. Check its trigger and last option for overlap or clipping. For long counts, compare the rendered lines of the first and last digit at enlarged text size. A card can fit while a single number breaks in two.
+
 Necessary full values must be reachable through the supported input paths. A labelled detail view may suffice; do not require a tooltip on every item. Verify overlay placement and focus with long content, including relevant narrow sizes.
 
 Protect the actual command region in each affected fixed, sticky and in-flow layout, including coaching, locale, resizing and scroll changes. An in-viewport overlay can still intercept the primary action. Observe real unforced activation while it is open; geometry or forced clicks cannot pass this case.
@@ -36,7 +38,7 @@ For a table with sticky headers and an identity column, scroll both axes. Observ
 
 ## Recovery and state truth
 
-For affected close/removal/undo paths, exercise the real controls, including last-item removal from a secondary surface when relevant. Check restored object/input, useful destination and active focus. The focused node must be connected, visible and reveal the task; BODY focus or a destroyed node is not successful restoration.
+Exercise close, removal, undo and retry where relevant. Include last-item removal from a secondary surface. Check the restored object, input and active focus against both viewport axes, clipping ancestors and overlays. If a retry removes its own button, follow focus to a usable next action. Preserve focus if the person moved elsewhere during the wait.
 
 Check repeated input and declared switching/reload persistence only where that contract is affected. Do not invent a notes field or save mechanism to supply a recovery example. Inspect pending/blocked/error/success states as applicable, without treating unknown data as zero or a partial result as success.
 
