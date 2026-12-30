@@ -7,6 +7,8 @@ description: Implement or refine website and application interfaces within their
 
 Inspect revision/UI, DESIGN.md, content/components, accepted changes and supplied arrangement/capacity/growth. Separate requirements from speculation; preserve scope/brand and explicit brief/DESIGN.md owner preferences across shared branding, navigation, content and pseudo-elements. Local fixes need one direction.
 
+Silicon Design forbids decorative diagonal arrows on links, even on hover or focus. Remove them from text, SVG, icon fonts, masks, backgrounds and pseudo-elements. Keep meaningful labels, real URLs, downloads, keyboard focus and names. Explain a new tab in words when relevant.
+
 Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
 
 Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.

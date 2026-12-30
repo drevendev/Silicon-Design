@@ -45,16 +45,16 @@
           <div class="shelf-heading"><h2>On the bench</h2><span class="open-count"><span id="open-jobs">3</span> OPEN</span></div>
           <button class="job-ticket" data-job="17" aria-pressed="true">
             <span class="ticket-top"><span class="ticket-id mono">017</span><span class="ticket-status">NEEDS A DECISION</span></span>
-            <strong>Blue enamel lamp</strong><span class="ticket-owner">Mina checks address</span><span class="ticket-line"><span>Delivery</span><span aria-hidden="true">↗</span></span>
-          </button>
+            <strong>Blue enamel lamp</strong><span class="ticket-owner">Mina checks address</span><span class="ticket-line"><span>Delivery</span></span>
+         </button>
           <button class="job-ticket" data-job="18" aria-pressed="false">
             <span class="ticket-top"><span class="ticket-id mono">018</span><span class="ticket-status">READY TO COLLECT</span></span>
-            <strong>Portable turntable</strong><span class="ticket-owner">Alex fitted belt</span><span class="ticket-line"><span>Collection</span><span aria-hidden="true">↗</span></span>
-          </button>
+            <strong>Portable turntable</strong><span class="ticket-owner">Alex fitted belt</span><span class="ticket-line"><span>Collection</span></span>
+         </button>
           <button class="job-ticket" data-job="19" aria-pressed="false">
             <span class="ticket-top"><span class="ticket-id mono">019</span><span class="ticket-status">WAITING FOR A PART</span></span>
             <strong>Kitchen radio</strong><span class="ticket-owner">Switch needed (you)</span><span class="ticket-line"><span>On hold</span><span aria-hidden="true">—</span></span>
-          </button>
+         </button>
           <p class="bench-scope">Three sample jobs. Edits stay here when you switch work orders; reloading starts a fresh bench.</p>
         </aside>
         <div class="work-order" id="work-order">
@@ -76,10 +76,10 @@
                     <label class="address-option"><input type="radio" name="address" value="corrected"><span><small>Customer’s correction</small><strong>18a High Street</strong></span></label>
                   </fieldset>
                   <p id="dispatch-error" class="form-error" role="alert" hidden></p>
-                  <button class="release-button" type="submit">Confirm address &amp; release <span aria-hidden="true">↗</span></button>
+                  <button class="release-button" type="submit">Confirm address &amp; release</button>
                 </form>
               </div>
-              <div id="collection-decision" hidden><h2>Ready for its next record.</h2><p class="decision-intro">The belt is fitted and playback checked. Mark this job collected when the customer takes it home.</p><div class="repair-note"><span class="mono">BENCH NOTE</span><p>New belt fitted. Speed checked at both settings. Old belt packed with the unit.</p></div><button id="collect-job" class="release-button" type="button">Mark collected <span aria-hidden="true">↗</span></button></div>
+              <div id="collection-decision" hidden><h2>Ready for its next record.</h2><p class="decision-intro">The belt is fitted and playback checked. Mark this job collected when the customer takes it home.</p><div class="repair-note"><span class="mono">BENCH NOTE</span><p>New belt fitted. Speed checked at both settings. Old belt packed with the unit.</p></div><button id="collect-job" class="release-button" type="button">Mark collected</button></div>
               <div id="waiting-decision" hidden><h2>A small part. A necessary pause.</h2><p class="decision-intro">The matching replacement switch has not arrived. Keep the radio on the bench until it can be fitted and tested.</p><div class="repair-note"><span class="mono">PARTS NOTE</span><p>The current switch cuts out under load. The repair has not passed its final check.</p></div><button class="release-button" type="button" disabled aria-describedby="waiting-reason">Release to delivery</button><p id="waiting-reason">Unavailable: replacement switch and final test are still needed.</p></div>
               <div id="order-receipt" hidden><div class="cleared-stamp">CLEARED<br><span id="cleared-ref">017 / TO DELIVERY</span></div><h2 id="receipt-title">A good repair, properly finished.</h2><p id="receipt-copy"></p><button id="undo-job" class="text-action" type="button">Undo this action</button></div>
             </div>
@@ -104,7 +104,7 @@
       <div class="craft-bench">
         <div class="recipe-side"><span class="recipe-tab">The making book</span><div class="recipe-heading"><img alt="" class="recipe-number" src="assets/atelier/signal.webp"><div><p class="mono">Leave a light for the next traveller</p><h2 id="recipe-title">A light for the bridge.</h2></div></div><p id="recipe-copy">Six pieces of timber. Two drops of resin.<br>Enough to make the dark a little smaller.</p></div>
         <div class="craft-controls"><div class="materials"><div><span class="material-icon" aria-hidden="true">▱</span><span>Timber <small>owned / needed</small></span><strong><span id="timber">8</span> / 6</strong></div><div><span class="material-icon resin-icon" aria-hidden="true">◒</span><span>Resin <small>owned / needed</small></span><strong><span id="resin">3</span> / 2</strong></div></div>
-          <div class="game-actions"><button id="craft-button" type="button">Make the lantern <span aria-hidden="true">↗</span></button><button id="hang-button" type="button" hidden>Hang it by the bridge <span aria-hidden="true">↗</span></button></div>
+          <div class="game-actions"><button id="craft-button" type="button">Make the lantern</button><button id="hang-button" type="button" hidden>Hang it by the bridge</button></div>
           <p id="craft-status" role="status">The materials are here. Let’s make something useful.</p>
         </div>
       </div>
@@ -112,7 +112,7 @@
       <div class="game-journal" id="game-journal" hidden><span aria-hidden="true">✧</span><div><strong>A light left for someone else.</strong><p>The bridge is lit. The path is open. That is enough for tonight.</p></div><span class="journal-entry mono">The bridge is lit</span></div>
     </section>
   </main>
-  <footer class="gallery-footer"><p id="specimen-caption">01 / Field Notes — a route, a record, a reason to look closer.</p><div><span>Fictional local prototypes. Changes reset on reload</span><a id="brief-link" href="https://github.com/drevendev/Silicon-Design/blob/master/examples/field-notes.DESIGN.md">Design decisions ↗</a></div></footer>
+  <footer class="gallery-footer"><p id="specimen-caption">01 / Field Notes — a route, a record, a reason to look closer.</p><div><span>Fictional local prototypes. Changes reset on reload</span><a id="brief-link" href="https://github.com/drevendev/Silicon-Design/blob/master/examples/field-notes.DESIGN.md">Design decisions</a></div></footer>
   <noscript><p class="noscript">These interactive specimens need JavaScript. Their source and design briefs remain available in this repository.</p></noscript>
 </body>
 </html>

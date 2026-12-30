@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The guard's watch</title>
+<link rel="stylesheet" href="coast.css">
+<link rel="stylesheet" href="ribbon.css">
+<script defer src="coast.js"></script>
+<script defer src="../encounter/art.js"></script>
+<script defer src="ribbon.js"></script>
+<header>
+  <h1 data-ru="Дозор у ворот">The guard's watch</h1>
+  <nav>
+    <a href="../encounter/index.html" data-ru="Зольные врата">The Ash Gate</a>
+    <a href="index.html" data-ru="Ночная вахта">Night watch</a>
+    <a href="?lang=ru" id="language" lang="ru">Русский</a>
+  </nav>
+</header>
+<main>
+  <div class="tools">
+    <button id="play" data-ru="Пуск">Play</button>
+    <button id="step" data-ru="Шаг">Step</button>
+    <button id="rewind" data-ru="Сначала">Restart</button>
+    <button id="dense" aria-pressed="false" data-ru="Плотно">Dense</button>
+    <button id="mono" aria-pressed="false" data-ru="Без цвета">Mono</button>
+    <button id="still" aria-pressed="false" data-ru="Без движения">Still</button>
+  </div>
+  <section id="court">
+    <div id="phase" role="status"></div>
+    <div id="party"></div>
+  </section>
+  <p id="question" data-ru="Что изменилось и у кого? Ответьте до разбора.">What changed, and for whom? Answer before opening the record.</p>
+  <table aria-describedby="question">
+    <thead><tr>
+      <th scope="col" data-ru="На очереди">Upcoming</th>
+      <th scope="col" data-ru="В момент действия">At contact</th>
+      <th scope="col" data-ru="Запись">Record</th>
+    </tr></thead>
+    <tbody id="events"></tbody>
+  </table>
+  <details id="key" hidden>
+    <summary data-ru="Как читать знаки">Read the marks</summary>
+    <div id="legend"></div>
+  </details>
+  <p class="note" data-ru="Учебная сцена без звука. Каждый шаг показывает замысел, действие или итог.">Fictional silent replay. Step through intent, contact and aftermath.</p>
+</main>
+</html>

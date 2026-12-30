@@ -84,13 +84,16 @@ test('desk resumes all reachable stages and rejects malformed jobs, attempts and
   assert.equal(D.restoreDesk('{'),null);
 });
 
-test('saving never replaces a different original or a newer session already in storage',()=>{
-  const data = new Map();
-  const store = {
+function storage(data = new Map()) {
+  return {
     getItem:key=>data.get(key)??null,
     setItem:(key,raw)=>data.set(key,raw),
     removeItem:key=>data.delete(key)
   };
+}
+
+test('saving never replaces a different original or a newer session already in storage',()=>{
+  const data = new Map(), store = storage(data);
   const load = ()=>D.session(()=>store,'game',D.restoreGame,true);
   data.set('game','{broken');
   data.set('game-original','');
@@ -111,4 +114,60 @@ test('saving never replaces a different original or a newer session already in s
   assert.equal(denied.save(D.game()),false);
   assert.equal(denied.issue,'unavailable');
   assert.equal(data.get('game'),'');
+});
+
+test('independent tabs copy a legacy order and diagnostic once and never write shared keys',()=>{
+  const order = D.command(preview(choose(D.game())),{type:'commit'}).state;
+  const raw = JSON.stringify(order), original = '{malformed';
+  const shared = new Map([['game',raw],['game-original',original]]);
+  const historic = {getItem:key=>shared.get(key)??null};
+  const open = store => D.session(()=>store,'game',D.restoreGame,true,()=>historic);
+  const a = storage(), b = storage();
+  const first = open(a), second = open(b);
+  assert.equal(first.imported,true);
+  assert.equal(first.original,original);
+  assert.deepEqual(second.state,order);
+  assert.ok(first.save(D.command(first.state,{type:'hang'}).state));
+  assert.ok(second.reset());
+  assert.equal(b.getItem('game-original'),null);
+  assert.equal(open(b).state,null);
+  assert.equal(open(b).imported,false);
+  assert.equal(open(a).imported,false);
+  assert.equal(open(a).original,original);
+  assert.deepEqual(open(a).state.hung,['accepted-1']);
+  assert.equal(shared.get('game'),raw);
+  assert.equal(shared.get('game-original'),original);
+});
+
+test('a failed migration retains the old record and a failed reset keeps the active data',()=>{
+  const historic = storage(), tab = storage(), set = tab.setItem;
+  const raw = JSON.stringify(choose(D.game()));
+  historic.setItem('game',raw);
+  historic.setItem('game-original','');
+  const load = ()=>D.session(()=>tab,'game',D.restoreGame,true,()=>historic);
+  tab.setItem=(key,value)=>{if(key==='game') throw Error('full'); set(key,value);};
+  const blocked = load();
+  assert.equal(blocked.issue,'unavailable');
+  assert.equal(blocked.state.draft.id,'copy-0');
+  assert.equal(tab.getItem('game-original'),null);
+  assert.equal(blocked.save(D.game()),false);
+  assert.equal(historic.getItem('game'),raw);
+  tab.setItem=set;
+  const session = load();
+  assert.equal(session.issue,null);
+  tab.setItem=()=>{throw Error('full');};
+  assert.equal(session.reset(),false);
+  assert.equal(session.issue,'reset');
+  assert.equal(tab.getItem('game'),raw);
+  assert.equal(tab.getItem('game-original'),'');
+});
+
+test('unavailable shared storage leaves the private tab operable',()=>{
+  const store=storage();
+  const load=()=>D.session(()=>store,'desk',D.restoreDesk,false,()=>{throw Error('denied');});
+  const started = D.work(D.desk(),{type:'start'}).state;
+  assert.ok(load().save(started));
+  assert.deepEqual(load().state,started);
+  assert.ok(load().reset());
+  assert.equal(load().state,null);
 });

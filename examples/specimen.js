@@ -117,7 +117,7 @@
     if (game.phase === 'unmade') {
       byId('recipe-title').textContent = 'A light for the bridge.';
       byId('recipe-copy').textContent = 'Six pieces of timber. Two drops of resin. Enough to make the dark a little smaller.';
-      byId('craft-button').innerHTML = 'Make the lantern <span aria-hidden="true">↗</span>';
+      byId('craft-button').textContent = 'Make the lantern';
       byId('craft-status').textContent = 'The materials are here. Let’s make something useful.';
       byId('game-location').textContent = 'Blue hour in the workshop';
       byId('world-caption').textContent = 'There is still a way home. It just needs a light.';

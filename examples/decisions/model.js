@@ -128,23 +128,53 @@
     if (action.type === 'checked' && s.check?.pending) { s.ready = s.check.id === s.config; s.check.pending = false; outcome = s.ready ? 'ready' : 'stale'; }
     return {state: s, outcome};
   }
-  // Compare before writes to avoid replacing a newer tab's state. Storage has no atomic compare-and-set.
-  function session(getStore, key, restore, archive = false) {
+  // Each top-level tab writes only its own sessionStorage. Older releases used
+  // localStorage. Copy their record once without changing either shared key.
+  function session(getStore, key, restore, archive = false, getLegacy = null) {
     const backupKey = key + '-original';
-    const result = {state: null, original: null, issue: null, save, reset};
+    const resetKey = key + '-reset';
+    const result = {state: null, original: null, issue: null, imported: false, save, reset};
     let expected, backup = null, invalid = false;
+    function previous() {
+      try {
+        const old = getLegacy();
+        return {raw: old.getItem(key), original: archive ? old.getItem(backupKey) : null};
+      } catch {
+        // A blocked historical store does not disable a working tab store.
+        return null;
+      }
+    }
     try {
       const store = getStore();
-      const raw = store.getItem(key);
+      let raw = store.getItem(key);
       if (archive) backup = store.getItem(backupKey);
-      expected = raw;
+      if (getLegacy && raw === null && backup === null && store.getItem(resetKey) === null) {
+        const old = previous();
+        if (old && (old.raw !== null || old.original !== null)) {
+          raw = old.raw;
+          backup = old.original;
+          result.imported = true;
+        }
+      }
       if (raw !== null) {
         result.state = restore(raw);
         invalid = result.state === null;
         if (invalid) result.issue = archive && (backup === null || backup === raw) ? 'preserving' : 'invalid';
       }
       result.original = invalid ? raw : backup;
+      if (result.imported) {
+        if (backup !== null) store.setItem(backupKey, backup);
+        try {
+          if (raw !== null) store.setItem(key, raw);
+        } catch (error) {
+          if (backup !== null) store.removeItem(backupKey);
+          throw error;
+        }
+      }
+      expected = raw;
     } catch { result.issue = 'unavailable'; }
+    // A previous page restored from the back/forward cache may be out of date
+    // within this same tab. This guard is separate from cross-tab isolation.
     function current(store) {
       if (expected === undefined) throw Error('Unread session');
       if (store.getItem(key) !== expected || (archive && store.getItem(backupKey) !== backup)) {
@@ -177,6 +207,8 @@
       try {
         const store = getStore();
         if (!current(store)) return false;
+        // Mark before deletion so a reset cannot reimport a previous release.
+        if (getLegacy) store.setItem(resetKey, '1');
         store.removeItem(key);
         expected = null;
         if (archive) store.removeItem(backupKey);
@@ -189,12 +221,19 @@
     const messages = {
       preserving: ['This save is unreadable. A new session can be saved only after keeping the original separately.', 'Не удалось прочитать данные. Новый сеанс можно сохранить только после отдельного сохранения исходной записи.'],
       invalid: ['Unreadable local data retained. Changes stay in this tab until reset.', 'Не удалось прочитать данные. Исходная запись сохранена. До сброса изменения останутся в этой вкладке.'],
-      unavailable: ['Local saving is unavailable. Changes stay in this tab.', 'Локальное сохранение недоступно. Изменения останутся в этой вкладке.'],
-      changed: ['Saved data changed elsewhere. Changes stay in this tab. Reload to see the saved version.', 'Данные изменены в другой вкладке. Текущие изменения останутся здесь. Обновите страницу для загрузки сохранённой версии.'],
+      unavailable: ['Local saving is unavailable. New changes will be lost on reload.', 'Локальное сохранение недоступно. При обновлении страницы новые изменения пропадут.'],
+      changed: ['The saved session changed. Copy any unsaved text, then reload to use the current version.', 'Сохранённый сеанс изменился. Скопируйте несохранённый текст и обновите страницу.'],
       reset: ['Could not finish the reset. This session is still open.', 'Не удалось завершить сброс. Сеанс остаётся открытым.']
     };
     return issue ? messages[issue][language === 'ru' ? 1 : 0] : '';
   }
-  const api = {game, restoreGame, fact, guide, command, desk, restoreDesk, work, session, storageNotice};
+  function tabNotice(session, language) {
+    const ru = language === 'ru';
+    if (session.imported) return ru
+      ? 'Во вкладке открыта копия прежнего сеанса. При закрытии вкладки новые изменения пропадут.'
+      : 'This tab opened a copy of an earlier session. Closing the tab ends this copy.';
+    return ru ? 'Сеанс длится до закрытия этой вкладки.' : 'This session lasts until you close this tab.';
+  }
+  const api = {game, restoreGame, fact, guide, command, desk, restoreDesk, work, session, storageNotice, tabNotice};
   if (typeof module !== 'undefined') module.exports = api; else root.Decisions = api;
 })(typeof window === 'undefined' ? globalThis : window);

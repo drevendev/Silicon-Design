@@ -17,7 +17,7 @@ Reference boundary: public text reports supply the failure classes; no source ga
 - [Offline control stress](controls.html): long EN/RU, native select/input/textarea/checkbox/disclosure/dialog, zero/unknown, ₽, dates, emoji, IDs, full source, error and scroll index. Compact preference interaction and category/recipe/disclosure examples preserve meaning. A large white control is explicitly an intentional negative example.
 - [Inspection bench](transition-review.html): compare glass against a fixed sky, press during guided motion, return to a nested record's opener and choose between two same-name saves. [Worked checks and receipts](transition-review.md).
 
-Local storage is scoped to the synthetic sessions. Reset controls clear only the named example session and preserved-original keys. The exchange validates saved structure and exposes an unreadable original without overwriting it on initial load; before a new action saves a fresh session, that exact original is durably preserved separately; failed preservation prevents replacement. The desk's saved state resumes the declared simulated stage; it does not reconnect to a real worker.
+Each tab has [independent progress](TABS.md). Reload in the same tab to resume an order or simulated job. Switching the exchange's visual treatment there keeps the order. Closing the tab ends the session. Reset clears that exercise and its diagnostic in this tab. The exchange keeps a separate copy of unreadable data before saving a new session. If that fails, the original stays in place. The desk preserves unreadable data until reset. Earlier shared saves remain untouched.
 
 ## State → feedback / next action
 

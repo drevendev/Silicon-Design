@@ -28,6 +28,10 @@ Choose a specific feeling and subject-grounded idea and keep it coherent across 
 
 Example: [Field Notes brief](../../examples/field-notes.DESIGN.md). Method sources: [BeautifulRepo](../../research/our-practice.md) and the [landing craft findings](https://github.com/drevendev/Silicon-Design/issues/19).
 
-## Contextual preferences across a website
+## Link labels
 
-Carry explicit brief/DESIGN.md preferences through linked branding, navigation, content links and shared CSS, then review all affected pages. Scriptorium’s rejection of decorative diagonal link markers is an owner/product preference (#48), not an accessibility rule or a ban on arrows that explain sorting, chart direction or disclosure. Use clear labels and real destinations; explain new-window or download behavior honestly. See the [bounded link example](../../examples/craft/links.html).
+Silicon Design forbids decorative diagonal arrows on links ([#113](https://github.com/drevendev/Silicon-Design/issues/113)). Use **Research** instead of **Research ↗**. This applies to internal and external destinations, linked branding, navigation, cards and footers. If a link opens a new tab and the reader needs that information, say so. Keep descriptive names, visible focus, real destinations and download behaviour.
+
+Check every consumer of the shared link at rest, on hover and on keyboard focus. Inspect nested text, icon fonts, SVG, background images, masks and generated CSS content. Removing a character while drawing the same arrow in CSS leaves the defect in place. Keep meaningful directions in a map or chart, sort order and real disclosure indicators.
+
+The [Scriptorium observation](https://github.com/drevendev/Silicon-Design/issues/48) first recorded this preference for one product. The owner extended it to Silicon Design. It is a house convention. Compare the [deliberate negative control](../../examples/craft/links-original.html) with the [corrected links](../../examples/craft/links.html).

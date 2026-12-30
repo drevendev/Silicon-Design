@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night watch</title>
+<link rel="stylesheet" href="coast.css">
+<link rel="stylesheet" href="watch.css">
+<script defer src="coast.js"></script>
+<script defer src="watch.js"></script>
+<header>
+  <h1 data-ru="Ночная вахта">Night watch</h1>
+  <nav><a href="ribbon.html" data-ru="События">Events</a><a id="language" href="?lang=ru" lang="ru">Русский</a></nav>
+</header>
+<main>
+  <div class="tools">
+    <button id="pause" data-ru="Пауза">Pause</button>
+    <button id="day" aria-pressed="false" data-ru="Рассвет">Dawn</button>
+    <button id="mono" aria-pressed="false" data-ru="Без цвета">Mono</button>
+    <button id="still" aria-pressed="false" data-ru="Без движения">Still</button>
+  </div>
+  <section id="bay">
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="tide" x2="0" y2="1">
+            <stop stop-color="var(--zenith)"/><stop offset=".73" stop-color="var(--horizon)"/>
+            <stop offset=".73" stop-color="var(--water)"/><stop offset="1" stop-color="var(--rock)"/>
+          </linearGradient>
+          <pattern id="stars" width="207" height="128" patternUnits="userSpaceOnUse">
+            <path fill="#fffada" d="M56 2l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM89 67h2v2h-2zm82-20h3v3h-3zM31 88h2v2h-2zm96-62h1v1h-1zm0 77h2v2h-2z"/>
+          </pattern>
+          <pattern id="ripple" width="180" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 3h42m8 0h8m11 10h52m12-5h10m0 7h25" stroke="#ffe0a6" opacity=".38" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="360" fill="url(#tide)"/>
+        <rect width="900" height="175" fill="url(#stars)"/>
+        <circle cx="527" cy="81" r="44" fill="#ffefb5"/>
+        <path fill="#ffeac3" opacity=".44" d="M463 107l77-5 22-6 71 3 26 6 50 2zM124 66l65-2 17-6 47 1 36 7zM231 145l136-10 9 2 70 8z"/>
+        <path fill="var(--ridge)" d="M0 138l70 17 42-19 39 15 38 29 82-21 26 14 10-4 64 34 31-13 13 3 39-30 65 34 39-16 30 16 26-28 25-8 64-49 57 29 18-7 44 31 88-15v113H0z"/>
+        <path fill="var(--rock)" d="M0 172l86 22 32-6 92 44 49-18 25 8 34-7 44 16 63 18 42-12 42 13 65-22 36 5 69-41 19 3 58-43 50 26 94-40v125H0z"/>
+        <path fill="url(#ripple)" d="M0 264h900v96H0z"/>
+        <path fill="#101d2d" d="M0 277l135 16 36 25 41-6 31 6 16 19 76-5 39-23 27 3 18-9 68-7 101 32 91 8 35-14 186-30v68H0z"/>
+      </svg>
+    </div>
+    <div id="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="posts" aria-hidden="true"><i></i><i></i><i></i></div>
+    <label id="drop" for="catch" hidden aria-hidden="true">
+      <svg viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="27" stroke="#112332" fill="#193852" stroke-width="5"/>
+        <circle id="timer" cx="30" cy="30" r="27" pathLength="100" stroke="#ffedac" fill="none" stroke-width="3" transform="rotate(-90 30 30)"/>
+        <path fill="#85fff3" stroke="#091f36" stroke-width="2" d="M30 7l12 12-9 6 13 3-16 25-17-26z"/>
+        <path fill="#fffae8" d="M30 9v20l-14-2z"/><path fill="#37aece" d="M30 29l14-1-14 22z"/>
+      </svg>
+    </label>
+    <div class="floats" aria-hidden="true"></div>
+    <button id="flash">
+      <svg viewBox="0 0 148 152" aria-hidden="true">
+        <g fill="#203549" stroke="#0a1a29" stroke-linejoin="round" stroke-width="4">
+          <path d="M49 138l10-53h30l10 53z" fill="#b7633b"/>
+          <path d="M58 106l34 10 2 12-39-11z" fill="#ffe9aa"/>
+          <path d="M42 135h64l6 13H36z"/>
+          <path id="fork" fill="#f3c470" d="M74 98L7 48l6-20 61 39 61-39 6 20z"/>
+          <path d="M74 3v26m-27 4L74 14l27 19v55l-27 22L47 88z"/>
+          <circle cx="74" cy="62" r="40"/>
+          <circle id="lens" cx="74" cy="62" r="35" stroke="#ffc968" stroke-width="7"/>
+          <circle id="glass" cx="74" cy="62" r="29" fill="#ffa55c"/>
+          <path d="M74 38l7 17 17 7-17 7-7 18-7-18-17-7 17-7z" fill="#fffac4" stroke="none"/>
+        </g>
+      </svg>
+      <span data-ru="Дать сигнал">Flash</span>
+    </button>
+  </section>
+  <div class="log">
+    <p id="message" role="status"></p>
+    <button id="catch" disabled aria-labelledby="verb object seconds"><span id="verb" data-ru="Поймать">Catch</span> <span id="object" hidden data-ru="осколок">shard</span> <span id="seconds"></span></button>
+  </div>
+  <div id="score"></div>
+  <section id="shop">
+    <p id="fittings"></p>
+    <button id="buy"></button>
+  </section>
+  <section id="result" hidden>
+    <h2 tabindex="-1" data-ru="Три огня на рассвете">Three lights at dawn</h2>
+    <p id="final"></p>
+    <button id="replay" data-ru="Повторить вахту">Replay watch</button>
+    <button id="return" data-ru="Вернуться к фонарю">Back to lantern</button>
+  </section>
+  <p id="storage" hidden data-ru="Нет доступа к памяти. Прогресс сохранится только до перезагрузки.">Storage unavailable. Progress lasts until reload.</p>
+  <details>
+    <summary data-ru="Правила и размеры знаков">Rules and symbol sizes</summary>
+    <p data-ru="За сигнал даётся монета. До следующего сигнала можно поймать осколок за две монеты. Новый сигнал заменяет падающий осколок. Снаряжение и счёт сохраняются во вкладке.">Each flash pays one coin. Catch the falling shard for two more before time runs out. A new flash replaces it. Gear and totals stay in this tab.</p>
+    <p data-ru="Примеры в трёх размерах. Осколки, удары и монеты идут в том же порядке, что и в счёте.">Size samples show shards, hits and coins in score order.</p>
+    <div id="sizes"></div>
+  </details>
+  <small data-ru="Учебная игра без звука. Прогресс хранится во вкладке.">Fictional silent game. Progress stays in this tab.</small>
+</main>
+</html>

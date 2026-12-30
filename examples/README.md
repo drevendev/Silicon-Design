@@ -8,6 +8,17 @@
 
 The [Nightjar inspection bench](decisions/transition-review.md) now includes two timed shops, a board with simultaneous changes and a three-turn harbour crossing.
 
+### Try the 30 December exercises
+
+- [Twill](kit/index.html) shares one loom, order list and role map across two lighting conditions. Compare the [deliberate glyph failures](kit/failures.html).
+- [The Ash Gate](encounter/index.html) follows a draft pick through a miss, a shielded hit, a fall and a return. [The event ribbon](signals/ribbon.html) keeps the recipients visible when a party total hides the change.
+- [Night watch](signals/index.html) pairs a falling shard with a text-size mark. Fit both upgrades and choose when to end the watch.
+- In the [exchange and desk](decisions/TABS.md), compare two drafts by opening two tabs. Reload the current tab to resume it.
+
+Each is a fictional example with an English and a Russian version. See [the release review](../research/release-2026-12-30.md) for what still requires a player or a phone.
+
+### Earlier examples
+
 In **[Signal Foundry](foundry/index.html)**, spend the last ore and switch the next recipe. [The range](foundry/range.html) takes an archer from inspection to a growing sight tree. Both are fictional EN/RU exercises. [Review paths](../docs/foundry.md) and [verification](VERIFICATION.md#signal-foundry).
 
 **[Glass Post](itch/index.html)** is a separate fictional itch.io project page study. Open the HTML directly or serve the folder. Compare the small browse cover, inspect the theme and run both deliveries. [Art and editor mapping](itch/ART.md) and [verification](VERIFICATION.md#glass-post-on-itchio).

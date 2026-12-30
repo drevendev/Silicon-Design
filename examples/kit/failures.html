@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twill / Negative controls</title>
+  <link rel="stylesheet" href="kit.css">
+  <style>
+    #dark .glyph { color: var(--ground) }
+    #cut span { display: flex; width: 10px; overflow: hidden }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Intentionally broken specimens</h1>
+    <p>These are static test controls. Both labels should read well. The first shuttle disappears and the second loses its nose.</p>
+    <div class="samples">
+      <button disabled id="dark">Weave 24 rows</button>
+      <button disabled id="cut">Weave 24 rows</button>
+      <button disabled id="reference">Weave 24 rows</button>
+    </div>
+    <p><a href="index.html?theme=night">Open the working loom</a></p>
+  </main>
+  <script src="kit.js"></script>
+</body>
+</html>
