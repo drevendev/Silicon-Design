@@ -75,4 +75,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/05203ddfd5a58929bcef2816a5e42249d0efbeb3/docs/products/games.md).
