@@ -49,7 +49,7 @@ body {font-variant-numeric:tabular-nums}
 .burst {
   position:absolute; pointer-events:none; z-index:-1;
   width:clamp(115px,20vw,235px); aspect-ratio:1; left:-5%; top:13%;
-  opacity:.8; animation:burst .45s ease-out both;
+  transform-origin:left center; opacity:.8; animation:burst .45s ease-out both;
 }
 @keyframes burst {from {transform:scale(.62);opacity:.2}}
 #court[data-phase=contact] .affected .art {animation:respond .4s ease-out}

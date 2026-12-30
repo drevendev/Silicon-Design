@@ -22,4 +22,6 @@ With the [browser dependency](../../CONTRIBUTING.md#further-checks) installed, r
 
 On 30 December 2026, Chromium 151.0.7922.34 on Windows passed four runs from local files, covering English and Russian at 320 and 1100 CSS pixels. Each run checked 15 frames, named recipients, signs, exact values and keyboard disclosure. It used the browser clock for the silent sequence, paused during inspection, then resumed at high density with monochrome and reduced motion. The test checked the expiry, clipped flash, visible marks and restart. An earlier narrow view split the Russian word for bleeding. We widened the label column and inspected both widths again.
 
+The [first Linux check to reach this clip](https://github.com/drevendev/Silicon-Design/actions/runs/52792308056) caught a timing error. At 320 px the glow started 7.05 px inside the edge and ended 14.80 px outside it. A centred transform let the effect escape the intended crop. A left origin now keeps that edge 14.80 px outside at 0, 225 and 450 ms. The test seeks those frames explicitly and checks the poison badge separately.
+
 These runs cover a deterministic clip and rendered controls. No participant gave a reading before the key, and no screen reader or physical device was tested. The viewer check in [#96](https://github.com/drevendev/Silicon-Design/issues/96) remains open.

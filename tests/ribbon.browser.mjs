@@ -84,9 +84,21 @@ async function journey(width,lang) {
     assert.ok(marks.length && marks.every(m=>m.named && m.width===16));
     if(i===1){
       assert.equal(await pick('#poisons .pip').textContent(),'0');
-      const court=await pick('#court').boundingBox(), flash=await pick('.burst').boundingBox();
+      const court=await pick('#court').boundingBox();
       const badge=await pick('#poisons').boundingBox();
-      assert.ok(flash.x<court.x && flash.x+flash.width>court.x && badge.x>=court.x);
+      assert.ok(badge.x>=court.x && badge.x+badge.width<=court.x+court.width,JSON.stringify({badge,court}));
+      // The scripted JS clock does not freeze CSS transforms. Seek both
+      // endpoints so a faster renderer cannot hide a clipping regression.
+      for (const fraction of [0,.5,1]){
+        const flash=await pick('.burst').evaluate((node,progress)=>{
+          const [motion]=node.getAnimations();
+          motion.pause();
+          motion.currentTime=motion.effect.getTiming().duration*progress;
+          const {x,width}=node.getBoundingClientRect();
+          return {x,width};
+        },fraction);
+        assert.ok(flash.x<court.x && flash.x+flash.width>court.x,JSON.stringify({fraction,flash,court}));
+      }
       assert.equal(await pick('#party .gain').count(),0);
     }
     if(i===4) assert.equal(await effects.locator('.unknown').count(),1);
