@@ -7,6 +7,8 @@ description: Establish or change a product's visual direction. Use for new ident
 
 Respect scope, brand and useful decisions. Carry explicit brief/DESIGN.md owner preferences into the chosen hierarchy, shared treatments and acceptance context; distinguish them from standards. A local fix needs one direction.
 
+Silicon Design forbids decorative diagonal arrows on links. Use the destination in the label. Carry this through linked marks, navigation, cards and footers, including hover and focus.
+
 Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
 
 ## Choose the work
@@ -35,4 +37,4 @@ Subtract redundant labels/help/frames within scope only when meaning stays visua
 
 Before delivery compare original/selected composition for noise and hierarchy when a baseline exists; otherwise inspect the selected frame and disclose the missing comparison. Record removals/justified retentions, changed roles and tradeoffs in DESIGN.md when needed. Sheets/states are conditional. Separate proposal/implementation, technical checks, craft judgment and owner acceptance. Invent no audience effects/checks; continue authorized reversible work without another approval sequence.
 
-Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/docs/workflow.md).
+Optional depth: [workflow](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/docs/workflow.md).

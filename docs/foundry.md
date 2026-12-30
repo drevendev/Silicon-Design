@@ -40,7 +40,7 @@ Compare manual and automatic order. Keep glass before the lens, group the blue l
 
 ## The first exchange
 
-This is a paper exercise with an answer key. No viewer answers have been collected. In a fictional foundry guard, offer four recruits with the same six comparison fields.
+Try [The Ash Gate](../examples/encounter/index.html) before reading the answer key. The four offers share six comparison fields. Use Ash for the matched sequence. Repeat with Flint to see what the shield prevented. No viewer answers have been collected.
 
 | Recruit | Gear | Health | Speed | Reach | Cost |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -66,7 +66,7 @@ Freeze before contact, at contact and after. Repeat at normal and faster speeds,
 
 ### Read the ribbon
 
-Lay out the markers at the actual ribbon size. Cover the right column first. Use the recipient names in the accessible expansion.
+Open [the event ribbon](../examples/signals/ribbon.html). Step to contact, name the recipients and describe what changed before expanding a record. Play the silent sequence and compare the same changes at higher density. Keep the answer key below out of view during the exercise.
 
 | Upcoming | Contact | Expanded record |
 | --- | --- | --- |
@@ -78,7 +78,9 @@ Lay out the markers at the actual ribbon size. Cover the right column first. Use
 
 Preview only known targets, never a hidden roll or value. Include two poison copies on one unit, an expiring count and a clipped overlay. Repeat monochrome, crowded, reduced motion and as a short silent clip. Ask what changed and for whom before showing a legend. Log a wrong direction as a meaning error even if the drawing was recognized.
 
-Try a separate falling-crystal probe. On light and dark fields give the target a chipped diamond silhouette and an expiry ring. Beside the number at 14, 16 and 18 px keep the chip, cut the glow and simplify the facets. Compare with a burst for a hit and a round coin for reward. Name the crystal in text. Ask a player to point from line to target, separate it from currency and identify the remaining time without colour. This recognition check remains open.
+### Match one object at two scales
+
+Flash the lantern in [Night watch](../examples/signals/index.html). Compare the chipped shard and its expiry ring at night and at dawn. The 14, 16 and 18 px samples keep the chip, cut the glow and simplify the facets. Compare the burst for a hit and round coin for a reward. In monochrome, ask a player to point from line to target, separate it from currency and identify the remaining time. [Input checks](../examples/signals/README.md) cover the interaction. This recognition check remains open.
 
 ## The last arrow
 

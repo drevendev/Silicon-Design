@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id), key = 'silicon-nightjar-1';
 const session = Decisions.session(() => {
   if ($('deny').checked) throw Error('Simulated storage denial');
-  return localStorage;
-}, key, Decisions.restoreGame, true);
+  return sessionStorage;
+}, key, Decisions.restoreGame, true, () => localStorage);
 let state = session.state ?? Decisions.game(), language = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en', reader = null, returnOwner = null, returnY = 0, effects = 0;
 let downloadStatus = null;
 const historyNodes=new Map();
@@ -14,7 +14,8 @@ const words = {
   denyDownload:['Simulate blocked download','Смоделировать блокировку скачивания'],
   requested:['Diagnostic download requested. File saving is unverified.','Отправлен запрос на скачивание. Сохранение файла не проверено.'],
   blocked:['Download blocked in this simulation. The exact original remains selectable above.','Скачивание заблокировано в симуляции. Точную копию записи можно выделить выше.'],
-  reset:['Reset synthetic session','Сбросить учебный сеанс'],
+  reset:['Reset exchange in this tab','Сбросить обмен в этой вкладке'],
+  changed:['The saved session changed. Nothing charged. Copy your note before reloading.','Сеанс изменился. Ничего не списано. Скопируйте записку и обновите страницу.'],
   title:['A light for the way home','Огонёк для дороги домой'], subtitle:['Choose a lantern. Keep its light on the path.','Выберите фонарик. Пусть он освещает дорогу.'],
   preview:['Preview','Предпросмотр'],hang:['Hang lantern','Подвесить фонарь'],choose:['Choose this copy','Выбрать экземпляр'],confirm:['Accept for','Принять за'],back:['Back','Назад'],cancel:['Cancel and keep draft','Отменить и оставить черновик'],
   chooseGuide:['Choose a lantern to inspect','Выберите фонарь и рассмотрите его'],previewGuide:['Your draft is ready to preview','Черновик готов к просмотру'],confirmGuide:['Review the exact price, then accept','Проверьте точную цену и примите заказ'],hangGuide:['Your lantern is ready. Hang it on the path.','Ваш фонарь готов. Подвесьте его на тропе.'],doneGuide:['A light stays on the path','На тропе остался огонёк'],skippedGuide:['Guide skipped; workshop remains available','Подсказки пропущены; мастерская доступна'],
@@ -36,7 +37,18 @@ if (session.original !== null) {
 }
 $('raw').style.whiteSpace = 'pre-wrap';
 function feedback(event) { if (!event) return; effects++; $('path').classList.remove('pulse'); void $('path').offsetWidth; $('path').classList.add('pulse'); }
-function send(action) { const result = Decisions.command(state,action); state = result.state; session.save(state); render(); if (result.event) feedback(result.event); return result; }
+function send(action) {
+  const result = Decisions.command(state,action);
+  const saved = session.save(result.state);
+  if (!saved && session.issue === 'changed' && result.event) {
+    render();
+    return {state, outcome:'refused', reason:'changed', event:null};
+  }
+  state = result.state;
+  render();
+  if (result.event) feedback(result.event);
+  return result;
+}
 for (const item of state.offers) {
   const offer = document.createElement('article'); offer.className = 'offer'; offer.id = item.id;
   const button = document.createElement('button'); button.id = 'inspect-' + item.id; button.className = 'inspect';
@@ -47,6 +59,8 @@ function render() {
   document.documentElement.lang = language; $('lang').value = language;
   $('storage-status').textContent = Decisions.storageNotice(session.issue, language);
   $('storage-status').hidden = !session.issue;
+  $('tab-note').textContent = Decisions.tabNotice(session, language);
+  $('tab-note').hidden = Boolean(session.issue);
   $('recovery-title').textContent = t('unreadable');
   $('recovery-copy').textContent = t('recovery');
   $('diagnostic').textContent = t('diagnostic');
@@ -69,7 +83,18 @@ function render() {
 function fillReader() {
   const copy=state.offers.find(x=>x.id===reader.id), f=Decisions.fact(copy,language);
   $('reader-title').textContent=f.name;$('reader-rule').textContent=f.full;$('reader-art').innerHTML=art(copy.kind);$('reader-note').textContent=`${f.id}, ${t('available')}: ${copy.stock}`;
-  const quote=reader.mode==='preview';$('draft-fields').hidden=!quote;$('choose').hidden=quote;$('confirm').hidden=!quote;$('choose').textContent=t('choose');$('close-reader').textContent=t(quote?'cancel':'back');$('note-label').textContent=t('note');
+  const quote = reader.mode === 'preview';
+  const conflict = quote && session.issue === 'changed';
+  $('draft-fields').hidden = !quote;
+  $('choose').hidden = quote;
+  $('confirm').hidden = !quote || conflict;
+  $('reader-art').hidden = conflict;
+  $('choose').textContent = t('choose');
+  $('close-reader').textContent = t(quote && !conflict ? 'cancel' : 'back');
+  $('note-label').textContent = t('note');
+  $('reader-storage').hidden = !quote || !session.issue;
+  $('reader-storage').textContent = conflict ? t('changed') : Decisions.storageNotice(session.issue,language);
+  if (conflict) $('refusal').textContent = '';
   $('confirm').textContent=t('confirm')+' '+(state.preview?.cost??f.cost)+' '+t('tokens');$('quote').textContent=(language==='ru'?'Точная сумма: ':'Exact total: ')+(state.preview?.cost??f.cost)+' '+t('tokens');
 }
 function openReader(mode,id,owner) { reader={mode,id};returnOwner=owner;returnY=scrollY;$('refusal').textContent='';fillReader();$('note').value=state.draft?.note||'';$('reader').showModal();$('close-reader').focus(); }
@@ -79,7 +104,17 @@ $('close-reader').onclick=closeReader;
 $('choose').onclick=()=>{send({type:'choose',id:reader.id});closeReader();$('preview').focus();};
 $('preview').onclick=()=>{send({type:'preview'});openReader('preview',state.draft.id,$('preview'));};
 $('note').oninput=()=>send({type:'note',note:$('note').value});
-$('confirm').onclick=()=>{const r=send({type:'commit'});if(r.outcome==='refused'){$('refusal').textContent=t(r.reason==='stale'?'refused':r.reason);}else if(r.outcome==='accepted'){closeReader();$('status').textContent=t('accepted');$('hang').focus();}};
+$('confirm').onclick=()=>{
+  const r=send({type:'commit'});
+  if (r.outcome==='refused') {
+    if (r.reason==='changed') $('note').select();
+    else $('refusal').textContent=t(r.reason==='stale'?'refused':r.reason);
+  } else if (r.outcome==='accepted') {
+    closeReader();
+    $('status').textContent=t('accepted');
+    $('hang').focus();
+  }
+};
 $('hang').onclick=()=>{const r=send({type:'hang'});if(r.event)$('status').textContent=t('hung');};
 $('lang').onchange=()=>{language=$('lang').value;render();};
 $('motion').onchange=()=>document.documentElement.classList.toggle('motion-off',!$('motion').checked);

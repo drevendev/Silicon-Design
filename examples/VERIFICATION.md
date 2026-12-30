@@ -1,5 +1,20 @@
 # Specimen verification
 
+## 30 December 2026
+
+Windows Chromium 151.0.7922.34 with Playwright 1.62.1. [Reproduction commands](../CONTRIBUTING.md#further-checks) and [release decisions](../research/release-2026-12-30.md).
+
+| Exercise | What the check establishes | Limit |
+| --- | --- | --- |
+| [Links](../tests/links.browser.mjs) | 320 and 1100 px. Research with a diagonal arrow fails. A hover pseudo-element, inline SVG and CSS mask reference fail. Plain Research receives focus and navigates to its fragment. Dispatch, Mosslight and Field Notes retain the three brief destinations, names and visible focus. All three journal structures open and leave the book. | The mask check reads computed styles. The test scans selected controls. The historical comparison and deliberate link failure remain intact. |
+| [Twill](kit/README.md) | Eight journeys across both languages and themes at 320 and 1280 px. Ten enlarged-text checks on two screens. The glyph detector catches the invisible and clipped shuttles. [Measured pairs and bounds](kit/evidence/kit.json). | Root text enlargement uses CSS. No native zoom or actual operator tested. |
+| [Tab recovery](decisions/TABS.md) | 32 checks across loopback and local files at 320 and 1100 px in English and Russian. Two purchases, intervening reset, worker ownership, dismissal, reload, denied storage and older records. | Independent top-level tab histories. Same-tab frames have no locking protocol. |
+| [The Ash Gate](encounter/README.md) | Both languages at 320 and 1100 px, 13 states per pass. Compare roster to field and illustration to held frame. Inspect, return, replay faster with reduced motion and hide art. The failed placement remains selectable. | Scripted sequence. No viewer answers. |
+| [Guard's watch](signals/ribbon.html) | Five groups at 320 and 1100 px in both languages. Contact, disclosure, expiry, clipped light, dense layout, monochrome and silent playback. | The scripted facts cannot measure how a viewer reads a symbol. |
+| [Night watch](signals/README.md) | Both languages at 320 and 1100 px. Verified symbol widths, bonus expiry and focus, pause and resume, two fittings across reload, voluntary finale, result and replay. Emulated touches at 320 and 390 px. | No physical phone, hosted Bellbloom retest or player responses. |
+
+These are checks of specific fictional examples. They establish neither accessibility compliance nor a preference result.
+
 [27 December illustrated revision and matched checks](../research/release-2026-12-27-2.md). See the [interactive comparison](comparison/index.html) for the current captures. Earlier checks below apply to the dates shown.
 
 ## 3 November 2026

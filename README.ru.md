@@ -33,9 +33,11 @@
 
 [Слепой тест](skills/blind-test/SKILL.md): автономные попарные сравнения, отдельное подтверждение после комментария и честный разбор результатов.
 
-**Версия 2026.12.29.1** / [Проверка архива](CONTRIBUTING.md#publishing-portable-skills) / [Что вошло в релиз и что осталось открытым](research/release-2026-12-29.md)
+**Версия 2026.12.30.1** / [Проверка архива](CONTRIBUTING.md#publishing-portable-skills) / [Что вошло в релиз и что осталось открытым](research/release-2026-12-30.md)
 
-В архиве можно сверить каждый файл с коммитом релиза. В примерах исправили восстановление прогресса и добавили предупреждение, когда другая вкладка уже изменила запись. Для семи навыков подготовлены [22 сценария проверки выбора](evals/activation/README.md). Работу моделей на них ещё предстоит проверить.
+В [«Сарже»](https://drevendev.github.io/Silicon-Design/examples/kit/?lang=ru) переключитесь со станка на заказы. В [«Зольных вратах»](https://drevendev.github.io/Silicon-Design/examples/encounter/?lang=ru) проследите за бойцом после найма и разберите [эффекты одного хода](https://drevendev.github.io/Silicon-Design/examples/signals/ribbon.html?lang=ru). В [«Ночной вахте»](https://drevendev.github.io/Silicon-Design/examples/signals/?lang=ru) поймайте кристалл и испытайте обе покупки до финала.
+
+Шесть навыков дизайна запрещают декоративную диагональную стрелку у ссылок. Лавка и стол подготовки документов хранят [отдельную историю в каждой вкладке](examples/decisions/TABS.md). При перезагрузке она сохраняется, при закрытии вкладки сеанс заканчивается.
 
 [20 экранов до и после](https://drevendev.github.io/Silicon-Design/examples/comparison/?lang=ru) / [Пять игр и разбор референсов](research/steam-interface-study.md)
 
@@ -43,4 +45,4 @@
 
 В [мастерской](https://drevendev.github.io/Silicon-Design/examples/foundry/?lang=ru) потратьте последнюю руду и смените следующий заказ. В [тире](https://drevendev.github.io/Silicon-Design/examples/foundry/range.html?lang=ru) проверьте, где останется мишень после выстрела и как откроется карта улучшений. Во всех шести навыках дизайна U+00B7 теперь блокирует сдачу авторского текста.
 
-[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.29.1) &nbsp; [Описание релиза](research/release-2026-12-29.md) &nbsp; [Предыдущий релиз](research/release-2026-12-27-2.md).
+[Скачать навыки](https://github.com/drevendev/Silicon-Design/releases/tag/2026.12.30.1) &nbsp; [Описание релиза](research/release-2026-12-30.md) &nbsp; [Предыдущий релиз](research/release-2026-12-29.md).

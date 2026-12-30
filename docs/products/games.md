@@ -213,7 +213,7 @@ In Dry dock, interrupt the reveal with reload. Glass G2 at B2 and Wick W4 at C2 
 
 ### When does the last purchase get used?
 
-In this fictional exercise a courier lantern starts with one beam that reaches the near post. Buy the lens while the second beam is still locked.
+In [Night watch](../../examples/signals/index.html) a courier lantern starts with one beam that reaches the near post. Flash twice to afford the lens while the second beam is still locked. Catching a shard pays another two coins. Missing it leaves the equipment within reach.
 
 | Purchase | Changed rule | Visible immediately | Try next |
 | --- | --- | --- | --- |

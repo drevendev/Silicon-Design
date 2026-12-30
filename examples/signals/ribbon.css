@@ -1,0 +1,107 @@
+[hidden] {display:none!important}
+body {font-variant-numeric:tabular-nums}
+#play {min-width:6em;background:var(--gold);color:var(--sea)}
+#play:enabled:hover {background:#ffe5ba}
+#dense {margin-left:auto}
+#court {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:#1b2635 url(../encounter/court.svg) center 38% / cover;
+  border-block:1px solid #ca8860;
+}
+#phase {
+  position:relative; z-index:1; width:fit-content; max-width:100%;
+  margin:auto; padding:.4rem 1rem; text-align:center;
+  background:#101a2cf2; color:#ffe3ab; font-weight:650;
+  border-bottom:2px solid #efb36c;
+}
+.announce {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+#step[aria-disabled=true] {opacity:.65; cursor:default}
+#party {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:end; padding:0 4% .8rem;
+  background:linear-gradient(transparent 40%,#091727d9 87%);
+}
+.fighter {display:grid; justify-items:center; gap:4px; min-width:0}
+.fighter .art {
+  width:min(90%,150px); display:block;
+  filter:drop-shadow(0 6px 3px #0008);
+}
+.fighter b {font:600 clamp(17px,2.4vw,23px)/1.2 Georgia,serif}
+.meter {display:flex; align-items:center; gap:5px; font-size:16px; font-weight:650}
+.meter svg {width:17px; height:17px; color:#ff978a}
+#moss .meter svg {color:var(--gold)}
+.track {width:min(72%,124px); height:5px; background:#546177; margin:2px 0}
+.track i {display:block; height:100%; background:#ff978a}
+#moss .track i {background:var(--gold)}
+.mark {display:inline-flex; align-items:center; gap:2px; vertical-align:middle}
+.mark svg,.badge svg,#legend svg {width:16px; height:16px; display:block; flex:none}
+.gain {color:#81ffce}
+.loss {color:#ffa388}
+.unknown {color:var(--gold)}
+.overhead {
+  height:36px; display:flex; align-items:center; justify-content:center;
+}
+.badge {
+  display:inline-flex; gap:3px; align-items:center; background:#0a192a;
+  border:1px solid var(--gold); padding:3px 6px; border-radius:14px;
+}
+.badge .pip {margin-left:3px; color:var(--gold)}
+.burst {
+  position:absolute; pointer-events:none; z-index:-1;
+  width:clamp(115px,20vw,235px); aspect-ratio:1; left:-5%; top:13%;
+  transform-origin:left center; opacity:.8; animation:burst .45s ease-out both;
+}
+@keyframes burst {from {transform:scale(.62);opacity:.2}}
+#court[data-phase=contact] .affected .art {animation:respond .4s ease-out}
+@keyframes respond {40% {transform:translateY(-5px);filter:brightness(1.3)}}
+#question {margin:.8rem 0; font-weight:600}
+table {border-collapse:collapse; width:100%; margin:auto; table-layout:fixed}
+thead {font-size:14px; color:var(--mist)}
+thead th:first-child {width:40%}
+thead th:last-child {width:7rem; text-align:center}
+th,td {padding:.25rem .75rem; text-align:left; overflow-wrap:anywhere}
+tbody tr {border-bottom:1px solid #3b5066}
+tbody th {font-weight:550}
+tbody tr[aria-current] {background:#233e51; box-shadow:inset 4px 0 var(--gold)}
+tbody tr[aria-current] th {color:var(--gold)}
+.forecast,.target,#legend span {display:flex; align-items:center; gap:8px}
+.forecast {min-height:44px}
+.forecast svg {width:22px; height:22px; color:var(--gold); flex:none}
+.targets {display:flex; gap:4px 24px; flex-wrap:wrap}
+.target {white-space:nowrap; line-height:1.35}
+td:last-child:not([colspan]) {text-align:center; padding-inline:4px}
+td button {background:none; color:var(--gold); border-color:transparent; text-decoration:underline; text-underline-offset:4px}
+td button[aria-expanded=true] {border-color:var(--gold); text-decoration:none}
+td[colspan] {padding-block:.65rem; background:#162f46}
+td ul {display:grid; gap:6px; list-style:none; padding:0; margin:.1rem 0}
+td li {display:flex; gap:4px 1.2em; flex-wrap:wrap}
+td li b {flex-basis:11em}
+td li span {white-space:nowrap; color:var(--mist)}
+td li span:last-child {color:var(--ink)}
+#key {margin-top:8px}
+#legend {display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; margin-top:10px}
+.note {color:var(--mist); font-size:.9rem}
+body.dense table {max-width:31rem; font-size:14px}
+body.dense td,body.dense th {padding-block:0; padding-inline:6px}
+body.dense td button {padding:2px 6px}
+body.dense .targets {column-gap:9px}
+body.dense .forecast svg {width:16px; height:16px}
+body.dense td li b {flex-basis:100%}
+@media(max-width:540px) {
+  #dense {margin:0}
+  #party {padding-inline:0}
+  .fighter .art {max-width:105px}
+  .meter {font-size:14px}
+  .badge {gap:1px; padding:3px}
+  #phase {font-size:14px}
+  table {font-size:14px}
+  th,td {padding-inline:6px}
+  thead th:first-child {width:44%}
+  thead th:last-child {width:4.7rem}
+  .forecast,.target {gap:4px}
+  .forecast svg {width:17px;height:17px}
+  td button {padding:3px}
+  td li b {flex-basis:100%}
+  body.dense td button {padding-inline:1px}
+  body.dense .overhead {height:29px}
+}

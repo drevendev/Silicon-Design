@@ -1,15 +1,18 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const session = Decisions.session(() => localStorage, 'silicon-desk-1', Decisions.restoreDesk);
+const session = Decisions.session(() => sessionStorage, 'silicon-desk-1', Decisions.restoreDesk, false, () => localStorage);
 let state = session.state ?? Decisions.desk(), lang = new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en', lastId = 0;
 const stageCopy={preparing:['Preparing input','Подготовка исходника'],processing:['Preparing the reading copy','Обработка материала'],checking:['Checking the copy','Проверка копии'],saving:['Saving the copy','Сохранение копии'],stopping:['Stop requested; waiting for worker release','Остановка запрошена; ожидается освобождение исполнителя']};
 const results={success:['Reading copy saved. Open copy.','Копия сохранена. Открыть копию.'],no_inputs:['No input. Add a source before another attempt.','Нет исходника. Добавьте источник перед новой попыткой.'],no_match:['No matching passage. Adjust the selection.','Совпадений нет. Измените выбор.'],incompatible:['Input is incompatible. Review supported text.','Исходник несовместим. Проверьте формат текста.'],draft:['Unreviewed draft retained. Open draft.','Черновик сохранён без проверки. Открыть черновик.'],processing_error:['Processing failed. Open attempt details.','Обработка не удалась. Открыть сведения о попытке.'],save_error:['Saving failed. Unsaved draft retained here. Open draft.','Сохранение не удалось. Несохранённый черновик остаётся здесь. Открыть черновик.'],stopped:['Stopped; no new copy. Open attempt.','Остановлено; новой копии нет. Открыть попытку.']};
 const text=pair=>pair[lang==='ru'?1:0];
 function send(action) {
   const r = Decisions.work(state,action);
+  if (!session.save(r.state) && session.issue === 'changed') {
+    render();
+    return {state, outcome:'unchanged'};
+  }
   state = r.state;
   if (state.job) lastId = state.job.id;
-  session.save(state);
   render();
   return r;
 }
@@ -24,7 +27,9 @@ function itemNode(a,notice){const el=document.createElement('article');el.classN
 function render(){document.documentElement.lang=lang;$('lang').value=lang;$('title').textContent=text(['The document desk','Стол подготовки документов']);$('simulation').textContent=text(['Deterministic simulation. Use Advance stage; no service is running.','Детерминированная симуляция. Этапы переключаются вручную; реального сервиса нет.']);$('selected').textContent=text(['Selected workspace ','Выбрано пространство '])+state.selected;
 $('storage-status').textContent = Decisions.storageNotice(session.issue, lang);
 $('storage-status').hidden = !session.issue;
-$('reset').textContent = text(['Reset desk','Сбросить состояние стола']);
+$('tab-note').textContent = Decisions.tabNotice(session, lang);
+$('tab-note').hidden = Boolean(session.issue);
+$('reset').textContent = text(['Reset desk in this tab','Сбросить состояние стола в этой вкладке']);
 for(const id of ['A','B'])$('workspace-'+id).setAttribute('aria-pressed',String(state.selected===id));$('schedule').checked=state.scheduling;$('schedule-label').textContent=text(['Automatic scheduling','Автоматическое расписание']);
 $('ownership').textContent=state.job?text(['Worker belongs to ','Исполнитель занят пространством '])+state.job.workspace+text(['. This selected command affects ','. Выбранная команда относится к '])+state.selected+'.':text(['Worker idle. Scheduling ','Исполнитель свободен. Расписание '])+text(state.scheduling?['enabled.','включено.']:['paused. Manual work runs once.','приостановлено. Ручная команда запускает одну попытку.']);
 $('start').textContent=text(['Prepare one copy','Подготовить одну копию']);$('start').disabled=Boolean(state.job);$('pause').textContent=text(['Request stop','Запросить остановку']);$('pause').disabled=!state.job||state.job.stage==='stopping';$('stage').textContent=state.job?`#${state.job.id} / ${state.job.workspace}: ${text(stageCopy[state.job.stage])}`:text(['Idle; outcomes remain below.','Ожидание; результаты попыток остаются ниже.']);$('history-label').textContent=text(['Attempt history','История попыток'])+', '+state.attempts.length;

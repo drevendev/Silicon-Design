@@ -7,6 +7,8 @@ description: Define typography, semantic roles, tokens and component contracts f
 
 Reuse current direction, token format and sound components, including explicit brief/DESIGN.md owner preferences in shared roles and states. Across screens share semantic roles, type/numbers, icons, density, chrome and control/state implementations; explain task exceptions. Local fixes need no kit/framework/specimen.
 
+Keep decorative diagonal arrows out of link components, including external links, linked marks and hover or focus styles. Preserve functional symbols for sorting, direction and disclosure.
+
 Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
 
 Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
@@ -39,4 +41,4 @@ Compact interactive glyphs may use larger unframed hit areas; interaction need n
 
 Report contracts, measured pairs and checked/failed/untested. Readability defects remain unresolved; technical passes establish neither craft quality, owner acceptance nor compliance.
 
-Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/docs/foundations/color.md).
+Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/docs/foundations/color.md).

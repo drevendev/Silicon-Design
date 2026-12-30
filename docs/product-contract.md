@@ -4,6 +4,11 @@ Use this procedure for multi-screen work or a reusable component change. Reuse
 the existing system first. A local correction does not require a new kit,
 framework, canvas, component sheet or documentation bundle.
 
+Try [Twill](../examples/kit/index.html). Weave 24 rows and open Orders.
+The same counter crosses ten million in both views. Switch to night lighting
+and check the locked order beside the active one. The [worked review](../examples/kit/README.md)
+retains two failed glyphs and an enlargement failure.
+
 ## Establish the working source
 
 Name the current revision and requested surfaces. Carry accepted changes, real

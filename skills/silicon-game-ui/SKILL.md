@@ -7,6 +7,8 @@ description: Design or refine game HUDs, menus and feedback for the playfield, r
 
 Inspect current revision, loop/world, contracts, accepted changes, text/assets and capacity/growth. Carry brief/DESIGN.md owner preferences through shared controls. Separate speculation; static work needs no invented flows/saves.
 
+Omit decorative diagonal arrows from links, including store pages, credits and hover or focus styles. Keep directional cues on maps and in gameplay.
+
 Block U+00B7 anywhere in authored text, including prose, docs, examples, standalone previews, formulas, units, accessible names and live UI. Use × for multiplication where appropriate. Separate facts by layout, never bullets, pipes or punctuation runs. Preserve user content and third-party notices. Before handoff and after edits, check decoded sources and rendered states (including tooltips, pseudo-elements and announcements) across locales and widths. Locate each hit by surface, language and state. Fix and retest.
 
 Find an existing consumer of the same decision. Reuse its component, formatter, state selector and interaction contract. Extend narrowly or explain a semantic difference. Compare both consumers in both locales, including keyboard and touch return. For costs show required and available, distinguish reservations from forecasts and keep a visible shortage and source route. Check zero, one short, enough, reserved, unknown and long counts.
@@ -73,4 +75,4 @@ At play size check the first decision and consequence, long names, compact revea
 
 Compare same-state original/result where available; disclose a missing baseline. Correct within budget; record removals/justified retentions and shared defects outside scope. Report checked/failed/untested separately from visual craft, owner preference, comprehension and listening. QA passes do not finish the design or prove improved generations/compliance.
 
-Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/docs/products/games.md).
+Optional depth: [games](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/docs/products/games.md).

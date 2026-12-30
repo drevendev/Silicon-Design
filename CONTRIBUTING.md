@@ -55,3 +55,14 @@ Before delivery and after edits, import `checkRenderedCopy` from [the browser he
 For runner or teaching-fixture changes, CI also runs the synthetic Chromium journeys (Playwright 1.62.1). Local reproduction and evidence boundaries are in [examples/craft](examples/craft/README.md) and [the synthetic whole-site demo](examples/blind-test-demo/README.md). Browser scripts accept `SILICON_BROWSER_PACKAGE` for an existing @playwright/test installation; the legacy runner script uses `BLIND_TEST_PLAYWRIGHT` pointing to its index.mjs. Run `node tests/craft.browser.mjs <report-directory>`, `node tests/blind_whole_site.browser.mjs <built-corpus-directory> <report-directory>` and `node tests/capacity.browser.mjs` from the repository root. For legacy coverage, build with `python tests/prepare_blind_runner_fixture.py <temporary-directory>` and run `node tests/blind_runner_browser.mjs <temporary-directory>/good/Blind-Test.html <temporary-directory>/broken/Blind-Test.html <report-directory>`. These are QA dependencies, not portable-skill runtime dependencies. For schema-2 locale/surface/coherence checks, build `python tests/prepare_runner_review_fixture.py <temporary-directory>` and run `node tests/blind_protocols.browser.mjs <temporary-directory> <report-directory>`. No model or human study runs in CI.
 
 Run `node tests/transition-review.browser.mjs <report-directory>` and `node tests/ports.browser.mjs <report-directory>` with the same Playwright installation for the inspection bench and port exercises. Both work offline. The port script also checks rendered labels and pseudo-elements on the new examples at 320 and 1100 CSS pixels.
+
+Use the same Chromium installation for the shared controls, two-tab recovery, encounter, lantern and event ribbon. Run from the repository root. The tab check serves its HTTP cases on loopback and also opens local files.
+
+```sh
+node tests/links.browser.mjs .test-qa/links
+node tests/kit.browser.mjs .test-qa/kit
+node tests/tabs.browser.mjs .test-qa/tabs
+node tests/encounter.browser.mjs .test-qa/encounter
+node tests/signals.browser.mjs .test-qa/signals
+node tests/ribbon.browser.mjs .test-qa/ribbon
+```

@@ -25,6 +25,8 @@ When the root cause requires a different workflow, product rule or new asset rig
 
 Repeat the failing path under the same conditions. Try the closest counterexample, including a different locale, edge size, cancelled action, missing asset or reduced motion where relevant. Compare the full bounding boxes of neighbouring controls and one unaffected path. If hidden text reserves space, check the accessible name for duplication. Add a regression test when practical. Keep the failed case demonstrable without shipping an active fault.
 
+For a link with a decorative diagonal arrow, remove the ornament at its shared source, including hover, focus, SVG, icon fonts, masks, backgrounds and pseudo-elements. Preserve the label, destination, keyboard focus, downloads and new-tab information. Leave functional directional symbols intact.
+
 Block U+00B7 anywhere in newly authored text, including snippets, docs, math, accessible names and live states. Use spacing instead of punctuation between facts. Check decoded source and the actual interaction after edits. Preserve supplied user content and notices.
 
 Return the location and cause, minimal change, comparable before and after evidence, regression result, and untested limits. Separate observed operation from appearance and owner acceptance. Never claim a fix from a changed source line alone.
