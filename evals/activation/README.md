@@ -44,7 +44,7 @@ Claude `Skill` results must report the exact project base directory. An empty or
 
 - Codex CLI 0.146.1: native metadata discovery observed for all six project-local packages.
 - Codex activation: the first explicit case was attempted once; the provider rejected configured `gpt-6.1-sol` before a model turn completed. It is unobserved; the remaining 11 cases were not launched.
-- Claude Code 2.1.259: installed, authentication expired. The owner requested a PR with activation explicitly untested; no Claude model request was launched.
+- Claude Code 2.1.259 remained untested. No Claude model request was launched.
 - Personal/global installations, other configurations and new human design acceptance remain untested.
 
 The [implementation record](../../research/skills-tooling-2026-11-14.md) separates deterministic checks, discovery and activation. Sources: [OpenAI skill evals](https://developers.openai.com/blog/eval-skills), [Claude authoring evaluations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). This corpus does not authorize an unattended generation batch or resume a blind comparison.
