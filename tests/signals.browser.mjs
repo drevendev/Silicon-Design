@@ -134,11 +134,15 @@ try{
   const narrow=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:320,height:480}});
   await narrow.clock.install();
   await narrow.goto(file.href+'?lang=ru');
+  // A wider face used to enlarge the action into the falling shard's lane.
+  await narrow.addStyleTag({content:'#flash span{letter-spacing:1.75px}'});
   await narrow.locator('#flash span').tap();
   await narrow.clock.runFor(3850);
   const target=await narrow.locator('#drop').boundingBox();
   const lamp=await narrow.locator('#flash').boundingBox();
-  assert.ok(target.x+target.width<lamp.x,'Falling shard covers the lantern');
+  assert.ok(target.x+target.width+6<=lamp.x,'Insufficient gap between '+JSON.stringify({target,lamp}));
+  const caption=await narrow.locator('#flash span').boundingBox();
+  assert.ok(caption.x>=lamp.x && caption.x+caption.width<=lamp.x+lamp.width);
   await narrow.touchscreen.tap(lamp.x+3,lamp.y+24);
   await counter(narrow,'hits',2);
   await counter(narrow,'shards',0);

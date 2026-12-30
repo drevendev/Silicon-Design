@@ -47,9 +47,11 @@ details,#storage{color:var(--mist)}
   #shop button:enabled{white-space:normal}
   #message,#score{font-size:14px}
   #flash svg{width:110px}
-  #flash{top:calc(58% - 55px)}
+  /* Reserve the outer quarters for moving targets regardless of font metrics. */
+  #flash{top:calc(58% - 55px);width:min(170px,50%);min-width:0;grid-template-columns:minmax(0,1fr)}
+  #flash span{padding-inline:8px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
   #catch{padding-inline:6px;min-width:112px}
   #sizes .term{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .floats svg+svg{left:39%;top:18%}
-  #drop{left:18%}
+  #drop{left:calc(25% - 30px)}
 }
