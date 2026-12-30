@@ -41,4 +41,4 @@ Compact interactive glyphs may use larger unframed hit areas; interaction need n
 
 Report contracts, measured pairs and checked/failed/untested. Readability defects remain unresolved; technical passes establish neither craft quality, owner acceptance nor compliance.
 
-Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/docs/foundations/color.md).
+Optional depth: [foundations](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/docs/foundations/color.md).

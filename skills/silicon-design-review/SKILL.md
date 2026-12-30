@@ -49,4 +49,4 @@ Compare same-state original/result for noise, hierarchy and action clarity when 
 
 Winners' criticism still matters: QA/preference is not acceptance. Separate input/asset/capture/adapter defects from implementation, source/native input, palette math/rendering, resize/zoom and screenshots/AT. Separate craft from operation/access; audience/compliance/superiority claims need evidence.
 
-Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/d3dce143d0cbc2d2154eeebc485f4cab0cd7735f/templates/REVIEW.md).
+Optional depth: [review template](https://github.com/drevendev/Silicon-Design/blob/a8fc9693840c9fa20b2bc3bcba781b0e567f94e0/templates/REVIEW.md).
