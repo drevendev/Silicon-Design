@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northstar workboard / narrow menu repair</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;color:#20332d;background:#faf8f1;margin:30px;max-width:880px}
+h1{font:normal 2.4rem Georgia,serif;margin:0}
+h1+p{max-width:69ch;margin:10px 0 24px}
+a{color:#14563d;text-underline-offset:.18em}
+.controls{--menu-width:180px;display:flex;flex-wrap:wrap;gap:20px;align-items:start}
+.controls>div{position:relative;min-width:calc(var(--menu-width) + 2px)}
+.controls>.filter{width:200px;padding:0 1px 10px}
+.filter-panel{padding:0 1px}
+button,input{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #71857a;border-radius:4px}
+button{cursor:pointer;width:100%;text-align:left}
+button:hover{background:#e5edde}
+button[aria-expanded]{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+button[aria-expanded=true]{background:#194f3b;color:white}
+:focus-visible{outline:3px solid #a34a15;outline-offset:2px}
+.menu{display:none;position:absolute;top:calc(100% + 2px);left:0;width:100%;background:white;border:1px solid #71857a;z-index:9;box-shadow:0 6px 12px #20332d24}
+.filter .menu,.filter-panel .menu{left:1px;width:calc(100% - 2px)}
+.menu.open{display:block}
+.menu button{border:0;border-radius:0}
+.menu button:focus-visible{outline-offset:-3px}
+.search{display:flex;align-items:center;gap:12px;margin:12px 0}
+.search label{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+input{min-width:0;width:100%}
+#count{min-width:6ch;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{height:220px;overflow:auto;border:1px solid #71857a}
+table{border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:13px 16px;white-space:nowrap;text-align:left;border-right:1px solid #bbc4bb;border-bottom:1px solid #bbc4bb;background:white}
+thead th{position:sticky;top:0;z-index:3;background:#e5edde}
+tbody th{position:sticky;left:0;z-index:2;background:#e5edde}thead .corner{left:0;z-index:4}
+.cards{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:18px;margin-top:24px}
+.card{padding:16px;background:#e5edde;border-top:3px solid #49775e}
+.card h2{font-size:1.1rem;margin:0}
+.card p{margin:6px 0 0}
+@media(max-width:650px){
+  body{margin:16px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .controls{gap:10px}
+  .controls>div,.controls>.filter{width:100%}
+}
+</style>
+<h1>Repair desk</h1><p>Open Priority here and on the <a href="../benchmarks/2026-11-07-forward/fictional/board-fixed.html">earlier board</a>. Can you still see the button? On this fictional desk the menus demonstrate placement. To filter jobs, use search.</p>
+<div class="controls">
+ <div class="filter"><button class="trigger" id="priority-trigger" aria-label="Priority" aria-expanded="false"><span>Priority</span><span class="trigger-icon" id="partial">⌄</span></button><div class="menu" id="priority"><button>All</button><button>High</button></div></div>
+ <div class="filter-panel"><button id="owner" aria-expanded="false">Owner <span>⌄</span></button><div class="menu" id="owners"><button>All owners</button><button>Mira</button><button>Oleg</button></div></div>
+ <div style="position:relative"><button id="working" aria-expanded="false">Stage <span>⌄</span></button><div class="menu" id="stages"><button>Any stage</button><button>Repair</button></div></div>
+</div>
+<p class="search"><label>Search jobs <input id="search" type="search"></label><span id="count" role="status">8 jobs</span></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Repair jobs"><table><thead><tr><th class="corner">Job</th><th>Owner</th><th>Customer</th><th>Stage</th><th>Due</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="cards"><article class="card"><h2>Today</h2><p>Three urgent repairs.</p></article><article class="card"><h2>Handover</h2><p>Check the repaired radio, packaging and power cable before collection.</p><p>The customer will arrive after 17:00.</p></article></div>
+<script>
+const body=document.querySelector('#rows');
+for(let i=1;i<=8;i++)body.insertAdjacentHTML('beforeend','<tr><th>N-'+(100+i)+'</th><td>Mira</td><td>Customer '+i+'</td><td>Repair</td><td>17:00</td><td>Awaiting part confirmation</td></tr>');
+for(const menu of document.querySelectorAll('.menu')){
+  const trigger=menu.previousElementSibling, group=menu.parentElement;
+  trigger.setAttribute('aria-controls',menu.id);
+  const show=open=>{
+    menu.classList.toggle('open',open);
+    trigger.setAttribute('aria-expanded',String(open));
+  };
+  const dismiss=()=>{show(false);trigger.focus()};
+  trigger.addEventListener('click',()=>show(!menu.classList.contains('open')));
+  menu.addEventListener('click',dismiss);
+  group.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && menu.classList.contains('open')) dismiss();
+  });
+  group.addEventListener('focusout',event=>{
+    if(!group.contains(event.relatedTarget)) show(false);
+  });
+}
+document.querySelector('#search').addEventListener('input',event=>{
+  const query=event.target.value.trim().toLowerCase();
+  let visible=0;
+  for(const row of body.rows){
+    row.hidden=![...row.cells].some(cell=>cell.textContent.toLowerCase().includes(query));
+    if(!row.hidden) visible++;
+  }
+  document.querySelector('#count').textContent=visible===1?'1 job':visible+' jobs';
+});
+</script></html>

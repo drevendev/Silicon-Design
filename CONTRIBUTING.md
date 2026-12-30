@@ -56,6 +56,8 @@ For runner or teaching-fixture changes, CI also runs the synthetic Chromium jour
 
 Run `node tests/transition-review.browser.mjs <report-directory>` and `node tests/ports.browser.mjs <report-directory>` with the same Playwright installation for the inspection bench and port exercises. Both work offline. The port script also checks rendered labels and pseudo-elements on the new examples at 320 and 1100 CSS pixels.
 
+Run `node tests/interaction.browser.mjs` to reproduce the clipped menu, covered corner, misplaced focus and shifting content before checking the repair. The [interaction record](research/interaction-2026-12-30.md) explains the optional local selector file for authorized copies. Keep private screens and traces outside this checkout.
+
 Use the same Chromium installation for the shared controls, two-tab recovery, encounter, lantern and event ribbon. Run from the repository root. The tab check serves its HTTP cases on loopback and also opens local files.
 
 ```sh

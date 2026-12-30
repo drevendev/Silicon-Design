@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-30",
+  "base_revision": "4bed6139cf10003bc71e752798beb8039fe1bc9e",
+  "open_pull_requests": [],
+  "issues": [
+    {
+      "number": 2,
+      "title": "Run a matched real-product trial of character, difficult states and returning use",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/2",
+      "updated": "2026-11-02T07:41:19Z",
+      "comments": 0,
+      "disposition": "close",
+      "evidence": "Real Reader retry and return flow, fixed content, native zoom and separate character hypothesis."
+    },
+    {
+      "number": 10,
+      "title": "Close the visual craft gap exposed by the Anti Slop comparison",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/10",
+      "updated": "2026-11-07T12:59:12Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Matched blind visual comparison and fresh feedback"
+    },
+    {
+      "number": 12,
+      "title": "Repeated-use operator screens: compact by default, and stop spending hierarchy on framing",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/12",
+      "updated": "2026-11-07T13:02:04Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Original seven operator screens and preference rerun"
+    },
+    {
+      "number": 13,
+      "title": "Status encoding: keep semantic colour, explain every code, show the success state",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/13",
+      "updated": "2026-11-07T13:02:07Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Actual document matrix and human reading of its codes"
+    },
+    {
+      "number": 14,
+      "title": "Add review checks for layout shift, full hit areas, clipping and sticky intersections",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/14",
+      "updated": "2026-11-07T13:02:10Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Original private board, reporting and matrix files unavailable. The public repair is a separate control."
+    },
+    {
+      "number": 15,
+      "title": "Scale exploration to the assignment: alternatives on established-brand work cost a third more without a better result",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/15",
+      "updated": "2026-11-07T13:02:14Z",
+      "comments": 2,
+      "disposition": "open",
+      "remaining": "Controlled cost and preference comparison"
+    },
+    {
+      "number": 19,
+      "title": "Finish landing-page type, option grouping and action cues with the actual content",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/19",
+      "updated": "2026-11-07T13:03:08Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Fresh matched landing-page briefs"
+    },
+    {
+      "number": 23,
+      "title": "Validate the merged lean skills: runtime cases and matched generation/cost evidence",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/23",
+      "updated": "2026-12-30T16:58:02Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Authorized consumer reruns, matched generations, human votes and cost"
+    },
+    {
+      "number": 31,
+      "title": "[Owner critical] Make compact layouts readable: balanced quantities, widths, actions and scrolling",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/31",
+      "updated": "2026-12-15T07:08:00Z",
+      "comments": 2,
+      "disposition": "close",
+      "evidence": "A shared job card on two real screens, large numbers, blocked actions and language checks."
+    },
+    {
+      "number": 32,
+      "title": "[Owner critical] Carry the current product revision and supplied content-growth constraints into redesign briefs",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/32",
+      "updated": "2026-11-14T07:42:55Z",
+      "comments": 1,
+      "disposition": "close",
+      "evidence": "Pinned Reader revision and held-source typography probe with current evidence intact."
+    },
+    {
+      "number": 33,
+      "title": "[Fix before retest] Rebuild the evaluation around shared product design and permitted structural work",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/33",
+      "updated": "2026-11-08T17:24:25Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Protocol prepared. No new comparison authorized or started."
+    },
+    {
+      "number": 35,
+      "title": "[Owner critical] Inspect task/genre references and determine screen capacity before composing",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/35",
+      "updated": "2026-11-14T07:42:47Z",
+      "comments": 1,
+      "disposition": "close",
+      "evidence": "Direct app invocation located and inspected a ferry operator screen before sizing the shift."
+    },
+    {
+      "number": 37,
+      "title": "[Owner v6 evidence] Game UI: remove redundant labels, prioritise shelf goods and separate quality from passing QA",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/37",
+      "updated": "2026-11-14T17:39:08Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Controlled shelf comparison and owner review"
+    },
+    {
+      "number": 44,
+      "title": "[P2] Add positive, negative and cross-skill activation cases for Claude and Codex",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/44",
+      "updated": "2026-11-14T18:41:25Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Host launch failed before any confirmed skill read. Claude unavailable. Recheck on working hosts."
+    },
+    {
+      "number": 47,
+      "title": "[Owner · Scriptorium] Fix the rejected visual outcome across home, metric guide and author voice",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/47",
+      "updated": "2026-11-15T08:11:10Z",
+      "comments": 0,
+      "disposition": "close",
+      "evidence": "Preserved the six historical pages and produced a separate home, glossary and voice correction on current source."
+    },
+    {
+      "number": 48,
+      "title": "[Owner · Scriptorium] Respect rejection of decorative diagonal arrows on links",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/48",
+      "updated": "2026-11-15T08:11:37Z",
+      "comments": 0,
+      "disposition": "close",
+      "evidence": "Scriptorium link and generated-content checks across 16 pages plus keyboard and export verification."
+    },
+    {
+      "number": 58,
+      "title": "Review the main game action across touch feedback and loss of keyboard focus",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/58",
+      "updated": "2026-12-30T16:58:58Z",
+      "comments": 2,
+      "disposition": "open",
+      "remaining": "Physical touch and keyboard focus observations for the actual game action."
+    },
+    {
+      "number": 85,
+      "title": "Game UI — can a player follow their draft pick through the first exchange of an auto-battle?",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/85",
+      "updated": "2026-12-30T16:58:55Z",
+      "comments": 2,
+      "disposition": "open",
+      "remaining": "New viewers follow a draft pick through the actual exchange."
+    },
+    {
+      "number": 95,
+      "title": "Game UI — keep the formation readable through an impact, a revival and the return to play",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/95",
+      "updated": "2026-12-30T16:58:53Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Player tracking under interruption and revival."
+    },
+    {
+      "number": 96,
+      "title": "Game UI — check compound effect symbols against what actually happened",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/96",
+      "updated": "2026-12-30T16:59:05Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Player recall of compound effects without a legend."
+    },
+    {
+      "number": 100,
+      "title": "[Игровой интерфейс] Сверять знак в действии с его миниатюрой в тексте",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/100",
+      "updated": "2026-12-30T16:59:02Z",
+      "comments": 1,
+      "disposition": "open",
+      "remaining": "Recognition of the same symbol at both use sizes."
+    },
+    {
+      "number": 103,
+      "title": "Raise the quality of the entire example gallery and the skills that design, audit and repair it",
+      "url": "https://github.com/drevendev/Silicon-Design/issues/103",
+      "updated": "2026-12-27T21:46:46Z",
+      "comments": 0,
+      "disposition": "open",
+      "remaining": "Owner-led review of individual gallery screens, currently paused"
+    }
+  ]
+}

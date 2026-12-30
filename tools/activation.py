@@ -134,6 +134,17 @@ def result_texts(content):
                 yield block['text']
 
 
+def codex_launch_failed(event):
+    """A failed host launch is distinct from a command returning a nonzero exit."""
+    if not isinstance(event, dict) or event.get('type') != 'item.completed':
+        return False
+    item = event.get('item')
+    return (isinstance(item, dict) and item.get('type') == 'command_execution'
+            and item.get('status') == 'failed' and item.get('exit_code') == -1
+            and isinstance(item.get('aggregated_output'), str)
+            and item['aggregated_output'].startswith('Failed to create unified exec process:'))
+
+
 def observed_skills(host, events, package_paths):
     """Only successful file-read commands or confirmed Skill/Read tool use count."""
     observed = set()
@@ -144,7 +155,7 @@ def observed_skills(host, events, package_paths):
     if host == 'codex':
         for event in events:
             completed |= event.get('type') == 'turn.completed'
-            if event['type'] == 'turn.failed':
+            if event['type'] == 'turn.failed' or codex_launch_failed(event):
                 return observed, False
             item = event.get('item', {})
             if not isinstance(item, dict):
@@ -219,7 +230,8 @@ def observed_skills(host, events, package_paths):
 def execute(command, workspace, timeout):
     """Stop the owned process on timeout and report tree-cleanup limits."""
     options = {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt' else {'start_new_session': True}
-    process = subprocess.Popen(command, cwd=workspace, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    # codex exec appends piped stdin to its argument. Only the frozen prompt is authorized.
+    process = subprocess.Popen(command, cwd=workspace, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                text=True, encoding='utf-8', errors='replace', **options)
     try:
         stdout, stderr = process.communicate(timeout=timeout)
@@ -327,20 +339,25 @@ def run(root, output, host, cases, timeout):
         trace.write_text(stdout, encoding='utf-8')
         (directory / 'stderr.log').write_text(stderr, encoding='utf-8')
         paths = {p.parent.name: [str(p), p.relative_to(workspace).as_posix()] for p in package_root.glob('*/SKILL.md')}
-        if package_hashes(package_root) != expected:
-            row['error'] = 'Project packages differ from frozen inputs'
-        else:
-            try:
-                observed, completed = observed_skills(host, read_trace(trace), paths)
+        launch_failed = False
+        try:
+            events = read_trace(trace)
+            launch_failed = host == 'codex' and any(map(codex_launch_failed, events))
+            if package_hashes(package_root) != expected:
+                row['error'] = 'Project packages differ from frozen inputs'
+            else:
+                observed, completed = observed_skills(host, events, paths)
                 status = score(case, observed, completed, exit_code)
-            except (ValueError, TypeError, KeyError):
-                row['error'] = 'Malformed native trace'
+                if launch_failed:
+                    row['error'] = 'Codex could not launch a command'
+        except (ValueError, TypeError, KeyError):
+            row['error'] = 'Malformed native trace'
         row.update(status=status, observed=sorted(observed), exit_code=exit_code, trace_sha256=digest(trace))
         report['unrun_cases'].remove(case['id'])
         save_report()
         print(f'{case["id"]}: {status} {sorted(observed)}', flush=True)
         # Infrastructure/auth failure is not a design result: retain it and stop.
-        if exit_code != 0:
+        if exit_code != 0 or launch_failed:
             break
     return results
 

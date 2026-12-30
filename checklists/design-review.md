@@ -23,7 +23,8 @@ Select applicable checks for the requested frame or flow; this is an inspection 
 - [ ] Changed decisions and relevant failure/recovery preserve useful input, state truth and context.
 - [ ] In short games the first choice, reveal, reader return, reward and retry fit at play size. Check entrance, impact and settlement, final-action loss, signed gains and actual contributing copies across motion modes. Locate clipping separately from command success and preference.
 - [ ] Composite controls activate from labels, icons and usable padding, with supported keyboard paths.
-- [ ] Important text and overlays are not accidentally clipped; necessary full values remain reachable.
+- [ ] Inspect long numbers for breaks between digits at enlarged sizes. Open the last menu in a wrapped row and check the trigger and final option. Full values and actions remain reachable.
+- [ ] When Retry disappears, focus reaches a visible next action unless the person moved elsewhere during loading. Check both axes and any covering layers.
 - [ ] Exact action totals are visible at commitment, not only in accessible names; long names/translations and large/live values work at minimum supported width.
 - [ ] Search/mode/inspector changes avoid disruptive unexpected movement; deliberate reflow or variable item height is not an automatic defect.
 - [ ] Sticky corner/header/identity-column intersections remain legible during two-axis scrolling where present.
