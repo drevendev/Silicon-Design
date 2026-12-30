@@ -201,6 +201,14 @@ async function check(browser, screens, width, testDismissal = false) {
     await el(board.search).fill(board.query);
     await stable(board.anchor, before, 'search-shift');
     if (count < 2 || await el(board.rows).count() !== 1) fail('search-result');
+    if (testDismissal) {
+      assert.equal(await el('#count').innerText(), '1 job');
+      await el(board.search).fill('N-101Mira');
+      assert.equal(await el('#count').innerText(), '0 jobs');
+      await el(board.search).press('Escape');
+      assert.equal(await el('#count').innerText(), '8 jobs');
+      await stable(board.anchor, before, 'clear-shift');
+    }
 
     await load(reports);
     if (!await el(reports.status).evaluate(readable)) fail('status-clip');

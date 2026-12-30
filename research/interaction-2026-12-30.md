@@ -8,10 +8,12 @@ Open the [earlier board](../benchmarks/2026-11-07-forward/fictional/board-fixed.
 
 | Viewport | Earlier menu bounds | Repaired menu bounds | Document width before and after |
 | --- | --- | --- | --- |
-| 390 × 844 | 237 to 417 | 17 to 197 | 417 to 390 |
+| 390 × 844 | 237 to 417 | 17 to 373 | 417 to 390 |
 | 1280 × 844 | 251 to 431 | 251 to 431 | 1280 to 1280 |
 
-The closed Owner control fit beside Priority, but opening the menu pushed 27 px beyond the narrow viewport. Reserving the menu width in the flex row lets the control wrap before it opens.
+The closed Owner control fit beside Priority, but opening the menu pushed 27 px beyond the narrow viewport. Reserve space in the flex row and match the menu to the wrapped trigger.
+
+An inspection found another issue. A single result read “1 jobs” and text spanning two cells could match a query. Check “N-101” for one job, “N-101Mira” for zero and Escape for all eight. The table stays in place.
 
 Open Priority on both pages. At both widths the earlier menu covered the bottom 24 px of its trigger. The repair anchors each popup below its container instead of using a fixed offset. The measured gap was 12 px for Priority and 2 px for Owner and Stage. Pressing Escape inside Priority closed it and returned focus to the trigger. Tabbing past the last option dismissed the popup and left Owner visible with focus. The menus demonstrate placement and activation only. They do not filter the table.
 
